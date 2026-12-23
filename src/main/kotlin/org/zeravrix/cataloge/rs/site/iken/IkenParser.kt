@@ -6,6 +6,7 @@ import org.json.JSONArray
 import org.zeravrix.cataloge.rs.MangaLoaderContext
 import org.zeravrix.cataloge.rs.config.ConfigKey
 import org.zeravrix.cataloge.rs.core.PagedMangaParser
+import org.zeravrix.cataloge.rs.exception.ContentUnavailableException
 import org.zeravrix.cataloge.rs.model.*
 import org.zeravrix.cataloge.rs.util.*
 import org.zeravrix.cataloge.rs.util.json.*
@@ -139,6 +140,7 @@ internal abstract class IkenParser(
 		val json = webClient.httpGet(url).parseJson().getJSONObject("post")
 		val slug = json.getStringOrNull("slug")
 		val data = json.getJSONArray("chapters").asTypedList<JSONObject>()
+			.filter { !it.optBoolean("isLocked") && it.optBoolean("isAccessible", true) }
 		val dateFormat = SimpleDateFormat(datePattern, Locale.ENGLISH)
 		return manga.copy(
 			chapters = data.mapChapters(reversed = true) { i, it ->
@@ -170,8 +172,8 @@ internal abstract class IkenParser(
 		val doc = webClient.httpGet(fullUrl).parseHtml()
 
 		if (doc.selectFirst("svg.lucide-lock") != null) {
-            throw Exception("Need to unlock chapter!")
-        }
+			throw ContentUnavailableException("Chapter is locked")
+		}
 
 		val imagesJson = doc.getNextJson("images")
 		val images = parseImagesJson(imagesJson)

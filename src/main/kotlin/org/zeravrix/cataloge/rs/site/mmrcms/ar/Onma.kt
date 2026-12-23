@@ -22,6 +22,14 @@ internal class Onma(context: MangaLoaderContext) :
 	override val selectAut = "h3:contains(المؤلف) .text"
 	override val selectTag = "h3:contains(التصنيفات) .text"
 
+	override suspend fun getListPage(page: Int, order: SortOrder, filter: MangaListFilter): List<Manga> {
+		// The latest-release endpoint has no query field. Use Onma's ranked search for filtered requests.
+		val sort = if (order == SortOrder.UPDATED && (!filter.query.isNullOrEmpty() || filter.tags.isNotEmpty())) {
+			SortOrder.POPULARITY
+		} else order
+		return super.getListPage(page, sort, filter)
+	}
+
 
 	override fun parseMangaList(doc: Document): List<Manga> {
 		return doc.select("div.chapter-container").map { div ->

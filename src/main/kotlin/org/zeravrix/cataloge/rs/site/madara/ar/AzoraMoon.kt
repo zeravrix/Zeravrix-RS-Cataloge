@@ -72,16 +72,21 @@ internal class AzoraMoon(context: MangaLoaderContext) :
 				))
 			}
 			offset += rows.length()
-			if (rows.length() == 0 && offset < total) throw ParseException("Incomplete Azora chapter list", url)
+			if (offset > total || (rows.length() == 0 && offset < total)) {
+				throw ParseException("Inconsistent Azora chapter count", url)
+			}
 		} while (offset < total)
 		return manga.copy(chapters = chapters.asReversed())
 	}
 
 	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
 		val doc = webClient.httpGet(chapter.url.toAbsoluteUrl(domain)).parseHtml()
+		val seen = HashSet<String>()
 		return doc.selectOrThrow("img[data-reader-page-image]").mapIndexed { i, img ->
 			if (img.attr("data-reader-index").toIntOrNull() != i) doc.parseFailed("Unexpected Azora page order")
-			MangaPage(id = generateUid("${chapter.url}/$i"), url = img.requireSrc(), preview = null, source = source)
+			val url = img.requireSrc()
+			if (!seen.add(url)) doc.parseFailed("Repeated Azora page")
+			MangaPage(id = generateUid("${chapter.url}/$i"), url = url, preview = null, source = source)
 		}
 	}
 }

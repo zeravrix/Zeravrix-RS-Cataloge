@@ -8,6 +8,7 @@ import org.zeravrix.cataloge.rs.MangaLoaderContext
 import org.zeravrix.cataloge.rs.MangaSourceParser
 import org.zeravrix.cataloge.rs.config.ConfigKey
 import org.zeravrix.cataloge.rs.core.PagedMangaParser
+import org.zeravrix.cataloge.rs.exception.ContentUnavailableException
 import org.zeravrix.cataloge.rs.model.*
 import org.zeravrix.cataloge.rs.util.*
 import org.zeravrix.cataloge.rs.Broken
@@ -136,8 +137,16 @@ internal class AComics(context: MangaLoaderContext) :
         return@withLock tagMap
     }
 
+    private suspend fun loadComic(url: String): Document {
+        val doc = webClient.httpGet(url.toAbsoluteUrl(domain)).parseHtml()
+        if (doc.selectFirst("section.serial-age-restriction") != null) {
+            throw ContentUnavailableException("AComics requires age confirmation")
+        }
+        return doc
+    }
+
     override suspend fun getDetails(manga: Manga): Manga {
-        val doc = webClient.httpGet(manga.url.toAbsoluteUrl(domain)).parseHtml()
+        val doc = loadComic(manga.url)
         val tagMap = getOrCreateTagMap()
         val tags = doc.select("p.serial-about-badges .category").mapNotNullToSet { tagMap[it.text()] }
         val author = doc.selectFirst("p:contains(Автор оригинала:)")?.text()?.replace("Автор оригинала: ", "")
@@ -162,7 +171,7 @@ internal class AComics(context: MangaLoaderContext) :
     }
 
     override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
-        val doc = webClient.httpGet(chapter.url + "1").parseHtml()
+        val doc = loadComic(chapter.url + "1")
         val totalPages = doc.selectFirstOrThrow("span.number-with-name span.number, span.issueNumber").text()
             .substringAfterLast('/').trim().toInt()
         return (1..totalPages).map {
@@ -177,7 +186,7 @@ internal class AComics(context: MangaLoaderContext) :
     }
 
     override suspend fun getPageUrl(page: MangaPage): String {
-        val doc = webClient.httpGet(page.url.toAbsoluteUrl(domain)).parseHtml()
+        val doc = loadComic(page.url)
         return doc.selectFirstOrThrow("img.issue, img#mainImage").requireSrc()
     }
 }

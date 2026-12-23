@@ -10,6 +10,11 @@ import org.zeravrix.cataloge.rs.util.urlEncoded
 @MangaSourceParser("MANGALEK", "LekManga", "ar")
 internal class LekManga(context: MangaLoaderContext) :
 	MadaraParser(context, MangaParserSource.MANGALEK, "mangaleknet.com", pageSize = 30) {
+	init {
+		// The public archive is one-based, unlike Madara's AJAX feed.
+		setFirstPage(1)
+	}
+
 	override val availableSortOrders = setOf(SortOrder.UPDATED)
 	override val filterCapabilities = MangaListFilterCapabilities(isSearchSupported = true)
 	override suspend fun getFilterOptions() = MangaListFilterOptions()

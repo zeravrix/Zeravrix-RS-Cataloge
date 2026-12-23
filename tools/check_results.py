@@ -4,7 +4,10 @@ from zipfile import ZipFile
 import csv
 import xml.etree.ElementTree as ET
 
-required = {"RequestContractTest", "RegistryTest", "PilotTest", "FamilyTest", "PagingContractTest", "PageValidationTest", "PaginatorTest"}
+required = {
+    "RequestContractTest", "RegistryTest", "PilotTest", "FamilyTest", "PagingContractTest",
+    "PageValidationTest", "PaginatorTest", "ArabicSourceTest", "RecoveryTest",
+}
 total = 0
 for path in Path("build/test-results/test").glob("TEST-*.xml"):
     suite = ET.parse(path).getroot()

@@ -40,7 +40,7 @@ internal class Normoyun(context: MangaLoaderContext) :
 	}
 
 	override suspend fun getDetails(manga: Manga): Manga {
-		val id = manga.url.removePrefix("/series/").toLongOrNull()
+		val id = manga.url.takeIf { it.startsWith("/series/") }?.removePrefix("/series/")?.toLongOrNull()
 			?: throw ParseException("Unrecognized Swat series link", manga.url)
 		val info = webClient.httpGet("$api/series/$id/").parseJson()
 		val chapters = ArrayList<MangaChapter>()
@@ -60,8 +60,12 @@ internal class Normoyun(context: MangaLoaderContext) :
 					volume = 0, uploadDate = 0L, scanlator = null, branch = null,
 				)
 			}
-			if (response.isNull("next")) break
-			if (before == chapters.size || chapters.size >= response.getInt("count")) {
+			val total = response.getInt("count")
+			if (response.isNull("next")) {
+				if (chapters.size != total) throw ParseException("Incomplete Swat chapter list", url)
+				break
+			}
+			if (before == chapters.size || chapters.size >= total) {
 				throw ParseException("Inconsistent Swat pagination", url)
 			}
 			page++
@@ -70,7 +74,7 @@ internal class Normoyun(context: MangaLoaderContext) :
 	}
 
 	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
-		val id = chapter.url.removePrefix("/chapter/").toLongOrNull()
+		val id = chapter.url.takeIf { it.startsWith("/chapter/") }?.removePrefix("/chapter/")?.toLongOrNull()
 			?: throw ParseException("Unrecognized Swat chapter link", chapter.url)
 		val url = "$api/chapters/$id/"
 		val data = webClient.httpGet(url).parseJson()
@@ -78,9 +82,10 @@ internal class Normoyun(context: MangaLoaderContext) :
 		if (images.isEmpty() || images.size != data.getInt("images_count")) {
 			throw ParseException("Incomplete Swat chapter", url)
 		}
+		val seen = HashSet<String>()
 		return images.mapIndexed { index, image ->
 			val src = image.getString("image")
-			if (image.getInt("order") != index + 1 || !src.startsWith("https://")) {
+			if (image.getInt("order") != index + 1 || !src.startsWith("https://") || !seen.add(src)) {
 				throw ParseException("Invalid Swat page", url)
 			}
 			MangaPage(id = generateUid("$id/$index"), url = src, preview = null, source = source)

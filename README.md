@@ -59,4 +59,6 @@ The [Phone integration guide](docs/phone-integration.md) shows how to test a pin
 
 ## Verification status
 
+See the [Arabic source checks](docs/arabic-recovery.md), [original audit of 374 flagged registrations](docs/live-2026-12-23.md) and [follow-up image tests](docs/live-follow-up.csv).
+
 The [registry](src/test/resources/registry.tsv) contains 1,256 source keys, including 374 historically flagged entries and 882 originally unflagged entries. These counts describe the snapshot. No website availability or Phone release is certified. See the [verification notes](docs/verification.md), [change log](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).

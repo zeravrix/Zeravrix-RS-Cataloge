@@ -13,7 +13,7 @@ import java.util.Locale
 
 @MangaSourceParser("TEAMXNOVEL", "TeamXNovel", "ar")
 internal class TeamXNovel(context: MangaLoaderContext) :
-	PagedMangaParser(context, MangaParserSource.TEAMXNOVEL, 10) {
+	PagedMangaParser(context, MangaParserSource.TEAMXNOVEL, 40, searchPageSize = 10) {
 
 	override val configKeyDomain = ConfigKey.Domain("fareeqx.com")
 	override val availableSortOrders = setOf(SortOrder.UPDATED, SortOrder.POPULARITY)
@@ -55,12 +55,13 @@ internal class TeamXNovel(context: MangaLoaderContext) :
 		var page = 1
 		do {
 			val doc = if (page == 1) first else webClient.httpGet("$base?page=$page").parseHtml()
-			val before = chapters.size
+			val before = seen.size
 			for (card in doc.select(".chapter-card")) {
-				if (card.selectFirst(".fa-lock") != null) continue
 				val link = card.selectFirst("a.chapter-link[href]") ?: continue
 				val path = link.attrAsRelativeUrl("href")
 				if (!path.startsWith("/series/") || !seen.add(path)) continue
+				// A whole page can be locked while older chapters are still public.
+				if (card.selectFirst(".fa-lock") != null) continue
 				chapters.add(MangaChapter(
 					id = generateUid(path), url = path, source = source,
 					title = card.selectFirst(".chapter-title")?.textOrNull(),
@@ -73,7 +74,7 @@ internal class TeamXNovel(context: MangaLoaderContext) :
 				it.attr("href").substringAfter("page=", "").substringBefore('&').toIntOrNull() == page + 1
 			}
 			if (!next) break
-			if (page > 1 && before == chapters.size) throw ParseException("Repeated Team X chapter page", base)
+			if (page > 1 && before == seen.size) throw ParseException("Repeated Team X chapter page", base)
 			page++
 		} while (true)
 		return manga.copy(
