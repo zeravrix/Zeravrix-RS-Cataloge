@@ -1,0 +1,1256 @@
+BATOTO	Bato.To		MANGA	false	bato.to|batocomic.com|batocomic.net|batocomic.org|batotoo.com|batotwo.com|battwo.com|comiko.net|comiko.org|mangatoto.com|mangatoto.net|mangatoto.org|readtoto.com|readtoto.net|readtoto.org|dto.to|hto.to|mto.to|wto.to|xbato.com|xbato.net|xbato.org|zbato.com|zbato.net|zbato.org|fto.to|jto.to	site.all.BatoToParser
+COMICK_FUN	ComicK		MANGA	true	comick.io	site.all.ComickFunParser
+EXHENTAI	ExHentai		HENTAI	false	e-hentai.org|exhentai.org	site.all.ExHentaiParser
+HITOMILA	Hitomi.La		HENTAI	false	hitomi.la	site.all.HitomiLaParser
+HOLOEARTH	HoloEarth		MANGA	false	holoearth.com	site.all.HoloEarthParser
+IMHENTAI	ImHentai		HENTAI	false	imhentai.xxx	site.all.ImHentai
+KOHARU	Schale.network		HENTAI	false	niyaniya.moe	site.all.Koharu
+LINEWEBTOONS_EN	LineWebtoons English	en	MANGA	false	webtoons.com	site.all.LineWebtoonsParser$English
+LINEWEBTOONS_ZH	LineWebtoons Chinese	zh	MANGA	false	webtoons.com	site.all.LineWebtoonsParser$Chinese
+LINEWEBTOONS_TH	LineWebtoons Thai	th	MANGA	false	webtoons.com	site.all.LineWebtoonsParser$Thai
+LINEWEBTOONS_ID	LineWebtoons Indonesian	id	MANGA	false	webtoons.com	site.all.LineWebtoonsParser$Indonesian
+LINEWEBTOONS_ES	LineWebtoons Spanish	es	MANGA	false	webtoons.com	site.all.LineWebtoonsParser$Spanish
+LINEWEBTOONS_FR	LineWebtoons French	fr	MANGA	false	webtoons.com	site.all.LineWebtoonsParser$French
+LINEWEBTOONS_DE	LineWebtoons German	de	MANGA	false	webtoons.com	site.all.LineWebtoonsParser$German
+MANGADEX	MangaDex		MANGA	false	mangadex.org	site.all.MangaDexParser
+MANGAFIRE_EN	MangaFire English	en	MANGA	false	mangafire.to	site.all.MangaFireParser$English
+MANGAFIRE_ES	MangaFire Spanish	es	MANGA	false	mangafire.to	site.all.MangaFireParser$Spanish
+MANGAFIRE_ESLA	MangaFire Spanish (Latim)	es	MANGA	false	mangafire.to	site.all.MangaFireParser$SpanishLatim
+MANGAFIRE_FR	MangaFire French	fr	MANGA	false	mangafire.to	site.all.MangaFireParser$French
+MANGAFIRE_JA	MangaFire Japanese	ja	MANGA	false	mangafire.to	site.all.MangaFireParser$Japanese
+MANGAFIRE_PT	MangaFire Portuguese	pt	MANGA	false	mangafire.to	site.all.MangaFireParser$Portuguese
+MANGAFIRE_PTBR	MangaFire Portuguese (Brazil)	pt	MANGA	false	mangafire.to	site.all.MangaFireParser$PortugueseBR
+MANGAPARK	MangaPark		MANGA	false	mangapark.net|mangapark.com|mangapark.org|mangapark.me|mangapark.io|mangapark.to|comicpark.org|comicpark.to|readpark.org|readpark.net|parkmanga.com|parkmanga.net|parkmanga.org|mpark.to	site.all.MangaPark
+MANGAPLUSPARSER_EN	MANGA Plus English	en	MANGA	false	mangaplus.shueisha.co.jp	site.all.MangaPlusParser$English
+MANGAPLUSPARSER_ES	MANGA Plus Spanish	es	MANGA	false	mangaplus.shueisha.co.jp	site.all.MangaPlusParser$Spanish
+MANGAPLUSPARSER_FR	MANGA Plus French	fr	MANGA	false	mangaplus.shueisha.co.jp	site.all.MangaPlusParser$French
+MANGAPLUSPARSER_ID	MANGA Plus Indonesian	id	MANGA	false	mangaplus.shueisha.co.jp	site.all.MangaPlusParser$Indonesian
+MANGAPLUSPARSER_PTBR	MANGA Plus Portuguese (Brazil)	pt	MANGA	false	mangaplus.shueisha.co.jp	site.all.MangaPlusParser$Portuguese
+MANGAPLUSPARSER_RU	MANGA Plus Russian	ru	MANGA	false	mangaplus.shueisha.co.jp	site.all.MangaPlusParser$Russian
+MANGAPLUSPARSER_TH	MANGA Plus Thai	th	MANGA	false	mangaplus.shueisha.co.jp	site.all.MangaPlusParser$Thai
+MANGAPLUSPARSER_VI	MANGA Plus Vietnamese	vi	MANGA	false	mangaplus.shueisha.co.jp	site.all.MangaPlusParser$Vietnamese
+MANGAPLUSPARSER_DE	MANGA Plus German	de	MANGA	false	mangaplus.shueisha.co.jp	site.all.MangaPlusParser$German
+MANGAREADERTO	MangaReader.To		MANGA	false	mangareader.to	site.all.MangaReaderToParser
+MANHWA210	Manhwa210		MANHWA	false	manhwa210.com	site.all.Manhwa210
+MISSKON	MissKon		OTHER	false	misskon.com	site.all.Misskon
+MULTPORN	Multporn		MANGA	false	multporn.net	site.all.Multporn
+MYREADINGMANGA	MyReadingManga		HENTAI	false	myreadingmanga.info	site.all.MyReadingManga
+NINEMANGA_EN	NineManga English	en	MANGA	false	www.ninemanga.com	site.all.NineMangaParser$English
+NINEMANGA_ES	NineManga Español	es	MANGA	false	es.ninemanga.com	site.all.NineMangaParser$Spanish
+NINEMANGA_RU	NineManga Русский	ru	MANGA	false	ru.ninemanga.com	site.all.NineMangaParser$Russian
+NINEMANGA_DE	NineManga Deutsch	de	MANGA	false	de.ninemanga.com	site.all.NineMangaParser$Deutsch
+NINEMANGA_BR	NineManga Brasil	pt	MANGA	false	br.ninemanga.com	site.all.NineMangaParser$Brazil
+NINEMANGA_IT	NineManga Italiano	it	MANGA	false	it.ninemanga.com	site.all.NineMangaParser$Italiano
+NINEMANGA_FR	NineManga Français	fr	MANGA	false	fr.ninemanga.com	site.all.NineMangaParser$Francais
+NINENINENINEHENTAI	AnimeH		HENTAI	true	animeh.to	site.all.NineNineNineHentaiParser
+WEBTOONS_EN	Webtoons English	en	MANGA	false	webtoons.com	site.all.WebtoonsParser$English
+WEBTOONS_ID	Webtoons Indonesia	id	MANGA	false	webtoons.com	site.all.WebtoonsParser$Indonesian
+WEBTOONS_ES	Webtoons Spanish	es	MANGA	false	webtoons.com	site.all.WebtoonsParser$Spanish
+WEBTOONS_FR	Webtoons French	fr	MANGA	false	webtoons.com	site.all.WebtoonsParser$French
+WEBTOONS_TH	Webtoons Thai	th	MANGA	false	webtoons.com	site.all.WebtoonsParser$Thai
+WEBTOONS_ZH	Webtoons Chinese	zh	MANGA	false	webtoons.com	site.all.WebtoonsParser$Chinese
+WEBTOONS_DE	Webtoons German	de	MANGA	false	webtoons.com	site.all.WebtoonsParser$German
+PAPSCAN	PapScan	fr	MANGA	true	papscan.com	site.animebootstrap.fr.PapScan
+KOMIKZOID	KomikzoId	id	MANGA	false	komikzoid.id	site.animebootstrap.id.KomikzoId
+NEUMANGA	NeuManga.xyz	id	MANGA	false	neumanga.xyz	site.animebootstrap.id.NeuManga
+SEKTEKOMIK	SekteKomik	id	MANGA	false	sektekomik.xyz	site.animebootstrap.id.SekteKomik
+FLIXSCANS	FlixScans.net	ar	MANGA	true	flixscans.net	site.ar.FlixScans
+HENTAMAN	Hentaman	ar	HENTAI	false	hentaman.net	site.ar.HentaMan
+MANGASTORM	MangaStorm	ar	MANGA	true	mangastorm.org	site.ar.MangaStorm
+TEAMXNOVEL	TeamXNovel	ar	MANGA	false	olympustaff.com	site.ar.TeamXNovel
+ANIBEL	Anibel	be	MANGA	true	anibel.net	site.be.AnibelParser
+MANGAHAUS	MangaHaus	de	MANGA	false	www.mangahaus.com	site.cupfox.de.MangaHaus
+ENLIGNEMANGA	EnLigneManga	fr	MANGA	true	www.enlignemanga.com	site.cupfox.fr.EnLigneManga
+FRMANGA	FrManga	fr	MANGA	true	www.frmanga.com	site.cupfox.fr.FrManga
+SEINEMANGA	SeineManga	fr	MANGA	false	www.seinemanga.com	site.cupfox.fr.SeineManga
+MANGAKOINU	MangaKoinu	ja	MANGA	false	www.mangakoinu.com	site.cupfox.ja.MangaKoinu
+OIOIVN	OioiVn	vi	MANGA	true	oioivn.com	site.cupfox.vi.OioiVn
+ASURASCANS	AsuraComic	en	MANGA	false	asuracomic.net	site.en.AsuraScansParser
+BATCAVE	BatCave	en	COMICS	false	batcave.biz	site.en.BatCave
+BEETOON	BeeToon.net	en	MANGA	false	bidmanga.com	site.en.BeeToon
+CLONEMANGA	CloneManga	en	MANGA	false	manga.clone-army.org	site.en.CloneMangaParser
+COMICEXTRA	ComicExtra	en	COMICS	true	azcomix.me	site.en.ComicExtra
+DEMONICSCANS	DemonicScans	en	MANGA	false	demonicscans.org	site.en.DemonicScans
+DYNASTYSCANS	DynastyScans	en	MANGA	false	dynasty-scans.com	site.en.DynastyScans
+FLAMECOMICS	FlameComics	en	MANGA	false	flamecomics.xyz	site.en.FlameComics
+FLIXSCANSORG	FlixScans.org	en	MANGA	true	flixscans.org	site.en.FlixScansOrg
+HENTALK	Hentalk	en	HENTAI	false	hentalk.pw|fakku.cc	site.en.Hentalk
+HEYTOON	HeyToon	en	HENTAI	false	heytoon.net	site.en.HeyToonParser
+KDTSCANS	KdtScans	en	MANGA	false	www.silentquill.net	site.en.KdtScans
+MANGAGEKO	MangaGeko	en	MANGA	false	www.mgeko.cc|www.mgeko.com|www.mangageko.com	site.en.MangaGeko
+MANGAKAWAII_EN	MangaKawaii En	en	MANGA	false	www.mangakawaii.io	site.en.MangaKawaiiEn
+MANGAOWL	MangaOwl.to	en	MANGA	true	mangaowl.to	site.en.Mangaowl
+MANGAPILL	MangaPill	en	MANGA	false	mangapill.com	site.en.MangaPill
+MANGATOWN	MangaTown	en	MANGA	false	www.mangatown.com	site.en.MangaTownParser
+MANHWA18COM	Manhwa18.com	en	HENTAI	false	manhwa18.com	site.en.Manhwa18Com
+MANHWA18	Manhwa18.net	en	HENTAI	false	manhwa18.net	site.en.Manhwa18Parser
+MANHWASMEN	ManhwasMen	en	HENTAI	false	manhwas.men	site.en.ManhwasMen
+SNOWMTL	SnowMTL	en	OTHER	true	snowmtl.ru	site.en.mtl.SnowMTL
+SOLARMTL	SolarMTL	en	MANGA	true	solarmtl.com	site.en.mtl.SolarMTL
+MYCOMICLIST	MyComicList	en	COMICS	false	mycomiclist.org	site.en.MyComicList
+PO2SCANS	Po2Scans	en	MANGA	true	po2scans.com	site.en.Po2Scans
+PURURIN	Pururin	en	HENTAI	true	pururin.to	site.en.Pururin
+READONEPIECE	ReadOnePiece	en	MANGA	false	ww11.readonepiece.com	site.en.ReadOnePiece
+ROLIASCAN	Rolia Scan	en	MANGA	false	roliascan.com	site.en.RoliaScan
+VIOLETSCANS	VioletScans	en	MANGA	false	violetscans.com	site.en.VioletScans
+VYMANGA	VyManga	en	MANGA	false	vymanga.net	site.en.VyManga
+WEEBCENTRAL	Weeb Central	en	MANGA	false	weebcentral.com	site.en.WeebCentral
+DRAGONTRANSLATION	Dragon Translation	es	MANGA	true	dragontranslation.net	site.es.DragonTranslationParser
+INMANGA	InManga	es	MANGA	false	inmanga.com	site.es.InMangaParser
+TEMPLESCANESP	TempleScanEsp	es	HENTAI	true	templescanesp.net	site.es.TempleScanEsp
+TUMANGAONLINE	TuMangaOnline	es	MANGA	false	zonatmo.com	site.es.TuMangaOnlineParser
+OLIMPOSCANS	OlimpoScans	es	MANGA	false	leerolimpo.com	site.fmreader.es.OlimpoScans
+KLZ9	Klz9	ja	MANGA	false	klz9.com	site.fmreader.ja.Klz9
+WELOMA	Weloma	ja	MANGA	false	weloma.art	site.fmreader.ja.Weloma
+WELOVEMANGA	WeLoveManga	ja	MANGA	false	welovemanga.one	site.fmreader.ja.WeLoveManga
+DEATHTOLLSCANS	DeathTollScans	en	MANGA	false	reader.deathtollscans.net	site.foolslide.en.Deathtollscans
+MANGATELLERS	Mangatellers	en	MANGA	false	reader.mangatellers.gr	site.foolslide.en.Mangatellers
+SEINAGI	Seinagi	en	MANGA	false	reader.seinagi.org.es	site.foolslide.en.Seinagi
+MENUDO_FANSUB	Menudo Fansub	es	MANGA	false	www.menudo-fansub.com	site.foolslide.es.MenudoFansub
+PZYKOSIS666HFANSUB	Pzykosis666h Fansub	es	HENTAI	false	lector.pzykosis666hfansub.com	site.foolslide.es.Pzykosis666hFansub
+SEINAGIADULTO	Seinagi Adulto	es	HENTAI	false	adulto.seinagi.org.es	site.foolslide.es.SeinagiAdulto
+POWERMANGA	PowerManga	it	MANGA	true	reader.powermanga.org	site.foolslide.it.PowerManga
+RAMAREADER	RamaReader	it	MANGA	false	www.ramareader.it	site.foolslide.it.Ramareader
+READNIFTEAM	ReadNifTeam	it	MANGA	false	read-nifteam.info	site.foolslide.it.ReadNifteam
+ANIMESAMA	AnimeSama	fr	MANGA	false	anime-sama.fr	site.fr.AnimeSama
+BENTOMANGA	BentoManga	fr	MANGA	true	bentomanga.com|www.bentomanga.com	site.fr.BentomangaParser
+FURYOSOCIETY	FuryoSociety	fr	MANGA	false	furyosociety.com	site.fr.FuryoSociety
+INOVASCANMANGA	InovaScanManga	fr	HENTAI	false	inovascanmanga.com	site.fr.InovaScanManga
+LEGACY_SCANS	LegacyScans	fr	MANGA	true	legacy-scans.com	site.fr.LegacyScansParser
+LIRESCAN	LireScan	fr	MANGA	true	lire-scan.me	site.fr.LireScan
+LUGNICASCANS	LugnicaScans	fr	MANGA	true	lugnica-scans.com	site.fr.LugnicaScans
+MANGAKAWAII	MangaKawaii Fr	fr	MANGA	false	www.mangakawaii.io	site.fr.MangaKawaii
+MANGAMANA	MangaMana	fr	MANGA	false	www.manga-mana.com	site.fr.MangaMana
+MANGAMOINS	MangaMoins	fr	MANGA	false	mangamoins.com	site.fr.MangaMoins
+PHENIXSCANS	PhenixScans	fr	MANGA	true	phenix-scans.com	site.fr.PhenixscansParser
+POSEIDONSCANS	Poseidon Scans	fr	MANGA	true	poseidonscans.com	site.fr.PoseidonScans
+SCANS_MANGAS_ME	ScansMangas.me	fr	MANGA	true	scansmangas.me	site.fr.ScansMangasMe
+SCANTRADUNION	ScantradUnion	fr	MANGA	false	scantrad-union.com	site.fr.ScantradUnion
+HENTAISLAYER	HentaiSlayer	ar	HENTAI	false	hentaislayer.net	site.fuzzydoodle.ar.HentaiSlayer
+SCYLLACOMICS	ScyllaComics	en	MANGA	false	scyllacomics.xyz	site.fuzzydoodle.en.ScyllaComics
+LELSCANVF	LelScanFr	fr	MANGA	false	lelscanfr.com	site.fuzzydoodle.fr.LelScanVf
+KIUTAKU	Kiutaku		OTHER	false	kiutaku.com	site.gallery.all.Kiutaku
+BUONDUA	Buon Dua	vi	OTHER	false	buondua.com|buondua.us	site.gallery.vi.BuonDua
+XIUTAKU	Xiutaku	zh	OTHER	false	xiutaku.com	site.gallery.zh.Xiutaku
+ASMHENTAI	AsmHentai		HENTAI	false	asmhentai.com	site.galleryadults.all.AsmHentai
+DOUJINDESUUK	DoujinDesu.uk		HENTAI	false	doujindesu.uk	site.galleryadults.all.DoujinDesuUk
+HENTAI3	3Hentai		HENTAI	false	3hentai.net	site.galleryadults.all.Hentai3
+HENTAIENVY	HentaiEnvy		HENTAI	false	hentaienvy.com	site.galleryadults.all.HentaiEnvy
+HENTAIERA	HentaiEra		HENTAI	false	hentaiera.com	site.galleryadults.all.HentaiEra
+HENTAIFORCE	HentaiForce		HENTAI	false	hentaiforce.net	site.galleryadults.all.HentaiForce
+HENTAIFOX	HentaiFox		HENTAI	false	hentaifox.com	site.galleryadults.all.HentaiFox
+HENTAIROX	HentaiRox		HENTAI	false	hentairox.com	site.galleryadults.all.HentaiRox
+NHENTAI	NHentai.net		HENTAI	false	nhentai.net	site.galleryadults.all.NHentaiParser
+NHENTAI_TO	NHentai.to		HENTAI	false	nhentai.to	site.galleryadults.all.NHentaiToParser
+NHENTAI_XXX	NHentai.xxx		HENTAI	false	nhentai.xxx	site.galleryadults.all.NHentaiXxxParser
+HENTAINEXUS	HentaiNexus	en	HENTAI	false	hentainexus.com	site.galleryadults.en.HentaiNexus
+HENTAIREAD	HentaiRead	en	HENTAI	false	hentairead.com	site.galleryadults.en.HentaiRead
+HENTAISEASON	HentaiSeason	pt	HENTAI	false	hentaiseason.com	site.gattsu.pt.HentaiSeason
+HENTAITOKYO	HentaiTokyo	pt	HENTAI	false	hentaitokyo.net	site.gattsu.pt.HentaiTokyo
+MUNDOHENTAIOFICIAL	MundoHentaiOficial	pt	HENTAI	false	mundohentaioficial.com	site.gattsu.pt.MundoHentaiOficial
+UNIVERSOHENTAI	UniversoHentai	pt	HENTAI	false	universohentai.com	site.gattsu.pt.UniversoHentai
+MAHOUSHOUJOBU	MahouShoujobu		MANGA	false	mahoushoujobu.com	site.guya.all.MahouShoujobu
+DANKE	DankeFursLesen	en	MANGA	false	danke.moe	site.guya.en.Danke
+GUYACUBARI	GuyaCubari	en	MANGA	false	guya.cubari.moe	site.guya.en.GuyaCubari
+HACHIRUMI	Hachirumi	en	HENTAI	false	hachirumi.com	site.guya.en.Hachirumi
+OMEGASCANS	OmegaScans	en	HENTAI	false	omegascans.org	site.heancms.en.OmegaScans
+REAPERCOMICS	ReaperComics	en	MANGA	true	reaperscans.com	site.heancms.en.ReaperComics
+TEMPLESCAN	TempleScan	en	MANGA	true	templetoons.com	site.heancms.en.TempleScan
+YUGEN_MANGAS_ES	YugenMangas.lat	es	HENTAI	true	lectorikigai.acamu.net	site.heancms.es.YugenMangasEs
+PERF_SCAN	PerfScan	fr	MANGA	false	perf-scan.xyz	site.heancms.fr.PerfScan
+MODESCANLATOR	ModeScanlator	pt	MANGA	true	site.modescanlator.net	site.heancms.pt.ModeScanlator
+BRAKEOUT	Brakeout	es	MANGA	true	brakeout.xyz	site.heancmsalt.es.Brakeout
+LEGIONSCANS	CerberusSeries	es	MANGA	true	legionscans.com	site.heancmsalt.es.CerberuSeries
+MANGAESP	MangaEsp	es	MANGA	true	mangaesp.topmanhuas.org	site.heancmsalt.es.MangaEsp
+TOOMICS	Toomics	de	MANGA	true	toomics.top/de	site.hotcomics.de.Toomics
+TOOMICSDE	TooMicsDe	de	MANGA	false	toomics.com/de	site.hotcomics.de.TooMicsDe
+DAYCOMICS	DayComics	en	MANGA	false	daycomics.me/en	site.hotcomics.en.DayComics
+HOTCOMICS	HotComics	en	MANGA	false	hotcomics.me/en	site.hotcomics.en.HotComics
+TOOMICSEN	TooMicsEn	en	MANGA	false	toomics.com/en	site.hotcomics.en.TooMicsEn
+TOOMICSES	TooMicsEs	es	MANGA	false	toomics.com/es	site.hotcomics.es.TooMicsEs
+TOOMICSESLA	TooMicsEsLa	es	MANGA	false	toomics.com/mx	site.hotcomics.es.TooMicsEsLa
+TOOMICSFR	TooMicsFr	fr	MANGA	false	toomics.com/fr	site.hotcomics.fr.TooMicsFr
+TOOMICSIT	TooMicsIt	it	MANGA	false	toomics.com/it	site.hotcomics.it.TooMicsIt
+TOOMICSJA	TooMicsJa	ja	MANGA	false	toomics.com/ja	site.hotcomics.ja.TooMicsJa
+TOOMICSPT	TooMicsPt	pt	MANGA	false	toomics.com/por	site.hotcomics.pt.TooMicsPt
+TOOMICSSC	TooMicsSc	zh	MANGA	false	toomics.com/sc	site.hotcomics.zh.TooMicsSc
+TOOMICSTC	TooMicsTc	zh	MANGA	false	toomics.com/tc	site.hotcomics.zh.TooMicsTc
+DOUJINDESU	DoujinDesu.tv	id	MANGA	false	doujindesu.tv	site.id.DoujinDesuParser
+HENTAICROT	HentaiCrot	id	HENTAI	false	hentaicrot.com	site.id.HentaiCrot
+IKIRU	Ikiru	id	MANGA	false	01.ikiru.wtf	site.id.Ikiru
+KUMAPAGE	Kumapage	id	MANGA	false	www.kumapage.com	site.id.Kumapage
+PIXHENTAI	PixHentai	id	HENTAI	false	pixhentai.com	site.id.PixHentai
+SHINIGAMI	Shinigami	id	MANGA	false	id.shinigami.asia	site.id.Shinigami
+HIVECOMIC	HiveComic	en	MANGA	false	hivetoons.org	site.iken.en.HiveComic
+MAGUSMANGA	MagusToon	en	MANGA	false	magustoon.org	site.iken.en.MagusToon
+MANGAGALAXY	MangaGalaxy	en	MANGA	true	vortexscans.org	site.iken.en.MangaGalaxyParser
+PHILIASCANS	PhiliaScans	en	MANGA	false	philiascans.org	site.iken.en.PhiliaScans
+VORTEXSCANS	VortexScans	en	MANGA	false	vortexscans.org	site.iken.en.VortexScans
+NICOVIDEO_SEIGA	NicoVideo Seiga	ja	MANGA	false	nicovideo.jp	site.ja.NicovideoSeigaParser
+SCANS4U	4uScans	ar	MANGA	false	4uscans.com	site.keyoapp.ar.Scans4u
+AGSCOMICS	AgsComics	en	MANGA	true	agrcomics.com	site.keyoapp.en.AgsComics
+ARVENSCANS	ArvenComics	en	MANGA	false	arvencomics.com	site.keyoapp.en.ArvenScans
+EZMANGA	EzManga	en	MANGA	false	ezmanga.org	site.keyoapp.en.EzManga
+KEWNSCANS	KewnScans	en	MANGA	false	kewnscans.org	site.keyoapp.en.KewnScans
+LAIDBACKSCANS	LaidBackScans	en	MANGA	true	laidbackscans.org	site.keyoapp.en.LaidBackScans
+LUASCANS	luaComic.net	en	MANGA	true	luacomic.org	site.keyoapp.en.LuaScans
+NECROSCANS	NecroScans	en	MANGA	false	necroscans.com	site.keyoapp.en.NecroScans
+RAISCANS	KenScans	en	MANGA	false	kenscans.com	site.keyoapp.en.RaiScans
+REZOSCANS	RezoScans	en	MANGA	false	rezoscans.com	site.keyoapp.en.RezoScans
+SURYASCANS	GenzToon	en	MANGA	false	genzupdates.com	site.keyoapp.en.SuryaScans
+ANTEIKUSCAN	AnteikuScan	fr	MANGA	true	anteikuscan.fr	site.keyoapp.fr.AnteikuScan
+ASTRAMES	Astrames	fr	MANGA	true	astrames.fr	site.keyoapp.fr.Astrames
+EDSCANLATION	EdScanlation	fr	MANGA	false	edscanlation.fr	site.keyoapp.fr.EdScanlation
+REAPERSCANS_FR	ReaperScans.fr	fr	MANGA	true	reaper-scans.fr	site.keyoapp.fr.ReaperScansFr
+STARBOUNDSCANS	StarboundScans	fr	MANGA	true	starboundscans.com	site.keyoapp.fr.StarboundScans
+LIKEMANGA	LikeManga	en	MANGA	false	likemanga.ink	site.likemanga.en.LikeManga
+MANGASECT	MangaSect	en	MANGA	false	mangasect.net	site.liliana.en.MangaSect
+MANHUAGOLD	ManhuaGold	en	MANGA	false	manhuagold.top	site.liliana.en.ManhuaGold
+MANHUAPLUSORG	ManhuaPlus.org	en	MANGA	false	manhuaplus.org	site.liliana.en.ManhuaPlusOrg
+MANGAKOMA01	MangaKoma01	ja	MANGA	false	mangakoma01.com	site.liliana.ja.MangaKoma01
+RAW1001	Raw1001	ja	MANGA	false	raw1001.net	site.liliana.ja.Raw1001
+DOCTRUYEN5S	DocTruyen5s	vi	MANGA	false	manga.io.vn	site.liliana.vi.DocTruyen5s
+ERO18X	Ero18x		HENTAI	false	ero18x.com	site.madara.all.Ero18x
+EROMANHWA	EroManhwa		HENTAI	true	eromanhwa.org	site.madara.all.EroManhwa
+MANGA18FX	Manga18Fx		HENTAI	false	manga18fx.com	site.madara.all.Manga18Fx
+MANGACRAZY	MangaCrazy		HENTAI	false	mangacrazy.net	site.madara.all.MangaCrazy
+MANGATOP	MangaTop		HENTAI	true	mangatop.site	site.madara.all.MangaTop
+MANHWA18CC	Manhwa18.cc		HENTAI	false	manhwa18.cc	site.madara.all.Manhwa18Cc
+MANHWARAW	ManhwaRaw		HENTAI	false	manhwa-raw.com	site.madara.all.ManhwaRaw
+MANYTOON_CLUB	ManyToon.club		HENTAI	false	manytoon.club	site.madara.all.ManyToonClub
+ARABSHENTAI	Arabs Hentai	ar	HENTAI	false	arabshentai.com	site.madara.ar.ArabsHentai
+ARABTOONS	ArabToons	ar	HENTAI	false	arabtoons.net	site.madara.ar.ArabToons
+ASQORG	3Asq	ar	MANGA	false	3asq.org	site.madara.ar.Asq
+AZORAMOON	AzoraMoon	ar	MANGA	false	azoramoon.com	site.madara.ar.AzoraMoon
+COMICARAB	ComicArab	ar	MANGA	true	comicarab.com	site.madara.ar.ComicArab
+CROWSCANS	Hadess	ar	MANGA	false	www.hadess.xyz	site.madara.ar.CrowScans
+GATEMANGA	GateManga	ar	MANGA	true	gatemanga.com	site.madara.ar.GateManga
+GMANGA	Gmanga	ar	MANGA	false	gmanga.site	site.madara.ar.Gmanga
+MANGALEK	LekManga	ar	MANGA	false	lekmanga.net	site.madara.ar.LekManga
+LEKMANGACOM	LekMangaCom	ar	MANGA	false	lekmanga.com	site.madara.ar.LekMangaCom
+LEKMANGAORG	LekManga.org	ar	MANGA	false	lekmanga.org	site.madara.ar.LekMangaOrg
+LIKEMANGANET	Like-Manga.net	ar	MANGA	false	like-manga.net	site.madara.ar.LikeMangaNet
+MANGALEKO	Manga-Leko.org	ar	MANGA	false	manga-leko.org	site.madara.ar.MangaLeko
+MANGALINKNET	Link-Manga.com	ar	MANGA	false	link-manga.com	site.madara.ar.MangaLinkNet
+MANGALIONZ	Manga-Lionz	ar	MANGA	false	manga-lionz.com	site.madara.ar.MangaLionz
+MANGAPEAK	MangaPeak	ar	MANGA	true	mangapeak.org	site.madara.ar.MangaPeak
+MANGARBIC	MangaArabic	ar	MANGA	true	lekmanga.net	site.madara.ar.Mangarbic
+MANGAROSE	MangaRose	ar	MANGA	false	mangarose.net	site.madara.ar.MangaRose
+MANGASPARK	Manga-Spark	ar	MANGA	true	manga-spark.com	site.madara.ar.Mangaspark
+MANGASTARZ	Manga-Starz	ar	MANGA	false	manga-starz.com	site.madara.ar.MangaStarz
+MANGATIME	MangaTime	ar	MANGA	true	mangatime.org	site.madara.ar.MangaTime
+MANHATIC	Manhatic	ar	HENTAI	false	manhatic.com	site.madara.ar.Manhatic
+NIJITRANSLATIONS	Niji Translations	ar	HENTAI	false	niji-translations.com	site.madara.ar.NijiTranslations
+NOVELSTOWN	NovelsTown	ar	MANGA	true	novelstown.com	site.madara.ar.Novelstown
+OLAOE	Olaoe	ar	MANGA	false	olaoe.cyou	site.madara.ar.Olaoe
+ROCKSMANGA	RocksManga	ar	MANGA	false	rockscans.org	site.madara.ar.RocksManga
+SHADOWXMANGA	ShadowXManga	ar	MANGA	true	www.shadowxmanga.com	site.madara.ar.ShadowxManga
+WEBTOONEMPIRE	WebtoonEmpire	ar	HENTAI	false	webtoonempire-bl.com	site.madara.ar.WebtoonEmpire
+YONABAR	YonaBar	ar	MANGA	false	yonabar.xyz	site.madara.ar.YonaBar
+MANGALESEN	MangaLesen	de	MANGA	true	mangalesen.net	site.madara.de.MangaLesen
+ADULT_WEBTOON	AdultWebtoon	en	HENTAI	false	adultwebtoon.com	site.madara.en.AdultWebtoon
+ALLPORN_COMIC	AllPornComic	en	HENTAI	false	allporncomic.com	site.madara.en.AllPornComic
+ANISASCANS	AnisaScans	en	MANGA	false	anisascans.in	site.madara.en.AnisaScans
+ANSHSCANS	AnshScans	en	MANGA	true	anshscans.org	site.madara.en.AnshScans
+AQUAMANGA	AquaManga	en	MANGA	false	aquareader.net	site.madara.en.AquaManga
+ARCANESCANS	ArcaneScans	en	MANGA	true	arcanescans.com	site.madara.en.ArcaneScans
+ARYASCANS	AryaScans	en	MANGA	false	aryascans.com	site.madara.en.AryaScans
+ASURASCANSGG	AsuraScansGg	en	MANGA	false	asurascans.us	site.madara.en.AsuraScansGg
+ASURASCANS_US	AsuraScans.us	en	MANGA	false	asurascans.us	site.madara.en.AsuraScansUs
+BABELWUXIA	Babelwuxia	en	MANGA	false	babelwuxia.com	site.madara.en.Babelwuxia
+BANANA_MANGA	BananaManga	en	MANGA	false	bananamanga.net	site.madara.en.BananaManga
+BESTMANHUACOM	BestManhua.com	en	MANGA	true	bestmanhua.com	site.madara.en.BestManhuaCom
+BIBIMANGA	BibiManga	en	HENTAI	true	bibimanga.com	site.madara.en.BibiManga
+BOOKMANGA	BookManga	en	MANGA	false	bookmanga.com	site.madara.en.BookManga
+BOYS_LOVE	BoysLove	en	HENTAI	true	boyslove.me	site.madara.en.BoysLove
+COCOMIC	CoComic	en	HENTAI	true	cocomic.co	site.madara.en.CoComic
+COFFEE_MANGA	CoffeeManga	en	MANGA	false	coffeemanga.io	site.madara.en.CoffeeManga
+COLORED_MANGA	ColoredManga	en	MANGA	true	coloredmanga.net	site.madara.en.ColoredManga
+COMICSVALLEY	ComicsValley	en	HENTAI	false	comicsvalley.com	site.madara.en.ComicsValley
+COMIZ	Comiz	en	HENTAI	false	v2.comiz.net	site.madara.en.Comiz
+CREEPYSCANS	CreepyScans	en	MANGA	true	creepyscans.com	site.madara.en.CreepyScans
+DARKSCAN	Dark-Scan	en	MANGA	true	dark-scan.com	site.madara.en.DarkScan
+DARK_SCANS	DarkScans	en	MANGA	false	darkscans.net	site.madara.en.DarkScans
+DECADENCESCANS	DecadenceScans	en	HENTAI	false	reader.decadencescans.com	site.madara.en.DecadenceScans
+DRAGONTEA	DragonTea	en	MANGA	false	dragontea.ink	site.madara.en.DragonTea
+DUCKMANGA	DuckManga	en	HENTAI	true	duckmanga.com	site.madara.en.DuckManga
+ELITEMANGA	EliteManga	en	MANGA	true	www.beinmanga.com	site.madara.en.EliteManga
+FACTMANGA	FactManga	en	MANGA	false	factmanga.com	site.madara.en.FactManga
+FIRESCANS	FireScans	en	MANGA	false	firescans.xyz	site.madara.en.FireScans
+FIRSTKISSMANHUA	FirstKissManhua	en	MANGA	false	1stkissmanhua.net	site.madara.en.FirstKissManhua
+FREECOMICONLINE	FreeComicOnline	en	HENTAI	true	freecomiconline.me	site.madara.en.FreeComicOnline
+FREEMANGA	FreeManga	en	MANGA	false	freemanga.me	site.madara.en.FreeManga
+FREEMANGATOP	FreeMangaTop	en	MANGA	false	freemangatop.com	site.madara.en.FreeMangaTop
+FREEWEBTOONCOINS	FreeWebtoonCoins	en	MANGA	true	freewebtooncoins.com	site.madara.en.FreeWebtoonCoins
+GDSCANS	GdScans	en	MANGA	false	gdscans.com	site.madara.en.GdScans
+GEDECOMIX	GedeComix	en	HENTAI	false	gedecomix.com	site.madara.en.GedeComix
+GOODGIRLS	GoodGirls	en	MANGA	true	goodgirls.moe	site.madara.en.GoodGirls
+GOURMETSCANS	GourmetScans	en	MANGA	false	gourmetsupremacy.com	site.madara.en.GourmetScans
+GRABBER	Grabber	en	COMICS	false	grabber.zone	site.madara.en.Grabber
+HARIMANGA	HariManga	en	MANGA	false	harimanga.me	site.madara.en.HariManga
+HENTAI3Z	Hentai3z	en	HENTAI	true	manga18h.xyz	site.madara.en.Hentai3z
+HENTAI_4FREE	Hentai4Free	en	HENTAI	false	hentai4free.net	site.madara.en.Hentai4Free
+HENTAIMANGA	HentaiManga	en	HENTAI	false	hentaimanga.me	site.madara.en.HentaiManga
+HENTAIWEBTOON	HentaiWebtoon	en	HENTAI	false	hentaiwebtoon.com	site.madara.en.HentaiWebtoon
+HENTAIXCOMIC	Hentai x Comic	en	HENTAI	false	hentaixcomic.com	site.madara.en.HentaixComic
+HENTAIXDICKGIRL	Hentai x Dickgirl	en	HENTAI	false	hentaixdickgirl.com	site.madara.en.Hentaixdickgirl
+HENTAIXYURI	HentaiXYuri	en	HENTAI	false	hentaixyuri.com	site.madara.en.HentaixYuri
+HIPERDEX	HiperToon	en	HENTAI	false	hiperdex.com	site.madara.en.HiperDex
+HUNLIGHT	HunLight	en	MANGA	true	hunlight.com	site.madara.en.HunLight
+HUNTERSSCANEN	EnHuntersScan	en	MANGA	true	en.huntersscan.xyz	site.madara.en.HuntersScanEn
+IMMORTALUPDATES	ImmortalUpdates	en	MANGA	true	immortalupdates.com	site.madara.en.ImmortalUpdates
+INFAMOUSSCANS	InfamousScans	en	MANGA	true	infamous-scans.com	site.madara.en.InfamousScans
+INSTAMANHWA	InstaManhwa	en	HENTAI	true	www.manhwaden.com	site.madara.en.InstaManhwa
+ISEKAISCAN	IsekaiScan.top	en	MANGA	false	www.isekaiscan.top	site.madara.en.IsekaiScan
+ISEKAISCAN_EU	ParagonScans	en	MANGA	false	paragonscans.com	site.madara.en.IsekaiScanEuParser
+ITSYOURIGHTMANHUA	ItsYouRightManhua	en	MANGA	false	itsyourightmanhua.com	site.madara.en.Itsyourightmanhua
+JIMANGA	S2Manga.io	en	MANGA	false	s2manga.io	site.madara.en.JiManga
+KIARA18	Kiara18	en	HENTAI	true	18.kiara.cool	site.madara.en.Kiara18
+KISSMANGA	KissManga	en	MANGA	false	kissmanga.in	site.madara.en.KissManga
+KSGROUPSCANS	KsGroupScans	en	MANGA	false	ksgroupscans.com	site.madara.en.KsGroupScans
+KUMASCANS	Retsu	en	MANGA	false	retsu.org	site.madara.en.KumaScans
+KUNMANGA	KunManga	en	MANGA	false	kunmanga.com	site.madara.en.KunManga
+LEVIATANSCANS	LsComic	en	MANGA	true	lscomic.com	site.madara.en.LeviatanScans
+LHTRANSLATION	LhTranslation	en	MANGA	false	lhtranslation.net	site.madara.en.LhTranslation
+LIKEMANGAIN	LikeManga.in	en	MANGA	false	likemanga.in	site.madara.en.LikeMangaIn
+LILYMANGA	LilyManga	en	HENTAI	false	lilymanga.net	site.madara.en.LilyManga
+LOLICONMOBI	LoliconMobi	en	HENTAI	true	lolicon.mobi	site.madara.en.LoliconMobi
+LUFFYMANGA	LuffyManga	en	MANGA	true	luffymanga.com	site.madara.en.LuffyManga
+LUXMANGA	LuxManga	en	MANGA	true	luxmanga.net	site.madara.en.LuxManga
+MADARADEX	MadaraDex	en	HENTAI	false	madaradex.org	site.madara.en.MadaraDex
+MANGA1001	Manga1001	en	MANGA	true	manga-1001.com	site.madara.en.Manga1001
+MANGA18H	Manga18h	en	HENTAI	true	manga18h.xyz	site.madara.en.Manga18h
+MANGA18X	Manga18x	en	HENTAI	false	manga18x.net	site.madara.en.Manga18x
+MANGA18XYZ	Manga18.xyz	en	HENTAI	true	manga18.xyz	site.madara.en.Manga18Xyz
+MANGA1K	Manga1k	en	HENTAI	true	manga1k.com	site.madara.en.Manga1k
+MANGA1ST	Manga1st	en	MANGA	false	manga1st.online	site.madara.en.Manga1st
+MANGA68	Manga68	en	MANGA	true	manga68.com	site.madara.en.Manga68
+MANGAACTION	MangaAction	en	MANGA	true	mangaaction.com	site.madara.en.MangaAction
+MANGABEE	MangaBee	en	HENTAI	false	mangazin.org	site.madara.en.MangaBee
+MANGABOB	MangaBob	en	MANGA	true	mangabob.com	site.madara.en.MangaBob
+MANGACLASH	ToonClash	en	MANGA	false	toonclash.com	site.madara.en.Mangaclash
+MANGACULTIVATOR	MangaCultivator	en	MANGA	true	mangacultivator.com	site.madara.en.MangaCultivator
+MANGADASS	MangaDass	en	HENTAI	false	mangadass.com	site.madara.en.MangaDass
+MANGA_DISTRICT	MangaDistrict	en	HENTAI	false	mangadistrict.com	site.madara.en.MangaDistrict
+MANGADNA	MangaDna	en	HENTAI	false	mangadna.com	site.madara.en.MangaDna
+MANGAECLIPSE	MangaEclipse	en	MANGA	false	mangaeclipse.com	site.madara.en.MangaEclipse
+MANGAEFFECT	MangaEffect	en	MANGA	true	www.mangaread.org	site.madara.en.MangaEffect
+MANGAFASTNET	MangaFast.net	en	MANGA	false	manhuafast.net	site.madara.en.MangaFastNet
+MANGAFORFREE	MangaForFree	en	HENTAI	false	mangaforfree.com	site.madara.en.MangaForFree
+MANGAFOXFULL	MangaFoxFull	en	MANGA	false	mangafoxfull.com	site.madara.en.MangaFoxFull
+MANGAFREAK	MangaFreak	en	MANGA	false	mangafreak.online	site.madara.en.MangaFreak
+MANGAGG	MangaGg	en	MANGA	false	mangagg.com	site.madara.en.Mangagg
+MANGAHALL	MangaHolic	en	HENTAI	true	mangaholic.org	site.madara.en.MangaHall
+MANGAHENTAI	MangaHentai	en	HENTAI	false	mangahentai.me	site.madara.en.MangaHentai
+MANGAKISS	MangaKiss	en	MANGA	false	mangakiss.org	site.madara.en.MangaKiss
+MANGA_KOMI	MangaKomi	en	MANGA	false	mangakomi.io	site.madara.en.MangaKomi
+MANGALEVELING	MangaLeveling	en	MANGA	false	mangaleveling.com	site.madara.en.MangaLeveling
+MANGA_MANHUA	MangaManhua	en	MANGA	false	mangaonlineteam.com	site.madara.en.MangaManhua
+MANGAMANIACS	MangaManiacs	en	HENTAI	false	mangamaniacs.org	site.madara.en.MangaManiacs
+MANGAONLINETEAM	MangaOnlineTeam	en	MANGA	false	mangaonlineteam.com	site.madara.en.MangaOnlineTeam
+MANGAOWLBLOG	MangaOwlnet.com	en	MANGA	true	mangaowlnet.com	site.madara.en.MangaOwlBlog
+MANGAOWL_IO	MangaOwl.io	en	MANGA	false	mangaowl.io	site.madara.en.MangaOwlIo
+MANGAOWL_ONE	MangaOwl.one	en	HENTAI	true	mangaowl.one	site.madara.en.MangaowlOne
+MANGAOWL_US	MangaOwlYaoi	en	HENTAI	true	mangaowlyaoi.com	site.madara.en.MangaOwlUs
+MANGAPURE	MangaPure	en	MANGA	true	mangapure.net	site.madara.en.MangaPure
+MANGA_QUEEN	MangaQueen	en	MANGA	true	mangaqueen.com	site.madara.en.MangaQueen
+MANGAREAD	MangaRead	en	MANGA	false	www.mangaread.org	site.madara.en.MangaRead
+MANGAREADCO	MangaRead.co	en	MANGA	false	mangaread.co	site.madara.en.MangaReadCo
+MANGAROCK	MangaRock	en	MANGA	false	mangarockteam.com	site.madara.en.MangaRock
+MANGAROCKTEAM	MangaRock.team	en	MANGA	false	mangarockteam.com	site.madara.en.MangaRockTeam
+MANGAROLLS	MangaRolls	en	MANGA	false	mangarolls.net	site.madara.en.MangaRolls
+MANGAROSIE	Toon69	en	MANGA	true	toon69.com	site.madara.en.MangaRosie
+MANGARUBY	MangaRuby	en	MANGA	true	mangaruby.com	site.madara.en.MangaRuby
+MANGARYU	MangaRyu	en	HENTAI	true	mangaryu.com	site.madara.en.MangaRyu
+MANGASUSHI	MangaSushi	en	MANGA	false	mangasushi.org	site.madara.en.MangaSushi
+MANGASY	Mangasy	en	MANGA	true	www.mangasy.com	site.madara.en.Mangasy
+MANGATX_GG	MangaTx.gg	en	MANGA	false	mangatx.gg	site.madara.en.MangaTxGg
+MANGATXUNOFFICIAL	MangaEmpress	en	MANGA	false	mangaempress.com	site.madara.en.MangaTxUnofficial
+MANGATYRANT	MangaTyrant	en	MANGA	false	mangatyrant.com	site.madara.en.MangaTyrant
+MANGAUS	Mangaus	en	MANGA	true	mangaus.xyz	site.madara.en.Mangaus
+MANGAWEEBS	MangaWeebs	en	MANGA	false	mangaweebs.in	site.madara.en.MangaWeebs
+MANGAZIN	MangaZin	en	MANGA	false	mangazin.org	site.madara.en.MangaZin
+MANHUAES	ManhuaEs	en	MANGA	false	manhuaes.com	site.madara.en.Manhuaes
+MANHUAFAST	ManhuaFast	en	MANGA	false	manhuafast.com	site.madara.en.Manhuafast
+MANHUAGA	ManhuaGa	en	MANGA	false	manhuaga.com	site.madara.en.Manhuaga
+MANHUAHOT	ManhuaHot	en	MANGA	false	manhuahot.com	site.madara.en.Manhuahot
+MANHUAMANHWA	ManhuaManhwa	en	MANGA	false	manhuamanhwa.com	site.madara.en.ManhuaManhwa
+MANHUAPLUS	ManhuaPlus	en	MANGA	false	manhuaplus.com	site.madara.en.Manhuaplus
+MANHUASY	ManhuaSy	en	MANGA	true	www.manhuasy.com	site.madara.en.Manhuasy
+MANHUAUS	ManhuaUs	en	MANGA	false	manhuaus.com	site.madara.en.Manhuaus
+MANHUAUSS	Manhuauss	en	MANGA	false	manhuauss.com	site.madara.en.Manhuauss
+MANHUAZONE	ManhuaZone	en	MANGA	false	manhuazone.org	site.madara.en.ManhuaZone
+MANHUAZONGHE	ManhuaZonghe	en	MANGA	false	www.manhuazonghe.com	site.madara.en.ManhuaZonghe
+MANHWA18APP	Manhwa18.app	en	HENTAI	true	manhwa18.app	site.madara.en.Manhwa18App
+MANHWA18ORG	Manhwa18.org	en	HENTAI	false	manhwa18.org	site.madara.en.Manhwa18Org
+MANHWA68	Manhwa68	en	HENTAI	false	manhwa68.com	site.madara.en.Manhwa68
+MANHWACLAN	ManhwaClan	en	MANGA	false	manhwaclan.com	site.madara.en.ManhwaClan
+MANHWADEN	ManhwaDen	en	HENTAI	false	www.manhwaden.com	site.madara.en.Manhwaden
+MANHWAFULL	ManhwaFull	en	MANGA	false	manhwafull.com	site.madara.en.ManhwaFull
+MANHWAHENTAI	ManhwaHentai	en	HENTAI	false	manhwahentai.me	site.madara.en.ManhwaHentai
+MANHWAHENTAITO	ManhwaHentai.to	en	HENTAI	false	manhwahentai.to	site.madara.en.ManhwaHentaiTo
+MANHWAMANHUA	ManhwaManhua	en	MANGA	false	manhwamanhua.com	site.madara.en.ManhwaManhua
+MANHWANEW	ManhwaNew	en	MANGA	true	manhwanew.com	site.madara.en.ManhwaNew
+MANHWARAW_COM	ManhwaRaw.com	en	HENTAI	false	manhwaraw.com	site.madara.en.ManhwaRawCom
+MANHWASCO	ManhwaSco	en	MANGA	false	manhwasco.net	site.madara.en.Manhwasco
+MANHWATOON	ManhwaToon	en	HENTAI	false	www.manhwatoon.com	site.madara.en.ManhwaToon
+MANHWATOP	ManhwaTop	en	MANGA	false	manhwatop.com	site.madara.en.ManhwaTop
+MANHWAZ	ManhwaZ	en	MANGA	false	manhwaz.com	site.madara.en.Manhwaz
+MANYCOMIC	ManyComic	en	HENTAI	true	manycomic.com	site.madara.en.ManyComic
+MANYTOON	ManyToon	en	HENTAI	false	manytoon.org	site.madara.en.ManyToon
+MANYTOONME	ManyToon.me	en	HENTAI	false	manytoon.me	site.madara.en.ManyToonMe
+MILFTOON	MilfToon	en	HENTAI	false	milftoon.xxx	site.madara.en.MilfToon
+MMSCANS	MmScans	en	MANGA	true	mm-scans.org	site.madara.en.MmScans
+MORTALSGROOVE	MortalsGroove	en	MANGA	true	mortalsgroove.com	site.madara.en.MortalsGroove
+MSYPUBLISHER	MsyPublisher	en	MANGA	true	msypublisher.com	site.madara.en.MsyPublisher
+MURIMSCAN	InkReads	en	MANGA	false	inkreads.com	site.madara.en.MurimScan
+NEATMANGA	NeatManga	en	MANGA	false	neatmangas.com	site.madara.en.NeatManga
+NEWMANHUA	NewManhua	en	MANGA	true	newmanhua.com	site.madara.en.NewManhua
+NIGHTCOMIC	Night Comic	en	MANGA	true	www.nightcomic.com	site.madara.en.NightComic
+NITROMANGA	NitroManga	en	MANGA	false	nitroscans.net	site.madara.en.NitroManga
+NOVELCROW	NovelCrow	en	HENTAI	false	novelcrow.com	site.madara.en.Novelcrow
+NOVELMIC	NovelMic	en	MANGA	false	novelmic.com	site.madara.en.Novelmic
+NVMANGA	NvManga	en	MANGA	true	1manhwa.com	site.madara.en.NvManga
+ONLYMANHWA	OnlyManhwa	en	MANGA	true	onlymanhwa.org	site.madara.en.OnlyManhwa
+PARITEHABER	Paritehaber	en	HENTAI	false	www.paritehaber.com	site.madara.en.Paritehaber
+PAWMANGA	PawManga	en	HENTAI	false	pawmanga.com	site.madara.en.PawManga
+PETROTECHSOCIETY	Petrotech Society	en	HENTAI	false	www.petrotechsociety.org	site.madara.en.PetrotechSociety
+PIANMANGA	PianManga	en	MANGA	true	pianmanga.me	site.madara.en.PianManga
+PLATINUMSCANS	PlatinumScans	en	MANGA	false	platinumscans.com	site.madara.en.PlatinumScans
+PONYMANGA	PonyManga	en	HENTAI	true	ponymanga.com	site.madara.en.PonyManga
+PORNCOMIXONLINE	PornComix.online	en	HENTAI	false	porncomix.online	site.madara.en.PornComixOnline
+READER_EVILFLOWERS	EvilFlowers	en	MANGA	false	evilflowers.com	site.madara.en.ReaderEvilflowers
+READFREECOMICS	ReadFreeComics	en	MANGA	true	readfreecomics.com	site.madara.en.ReadFreeComics
+READMANHUA	ReadManhua (Broken)	en	HENTAI	true	readmanhua.net	site.madara.en.ReadManhua
+RESETSCANS	Resetscans	en	MANGA	false	reset-scans.org	site.madara.en.ResetScans
+RIO2MANGANET	ZinchanManga.mobi	en	MANGA	false	zinchanmanga.mobi	site.madara.en.Rio2MangaNet
+S2MANGA	S2Manga	en	MANGA	false	s2manga.com	site.madara.en.S2Manga
+SCANSRAW	AquaScans.com	en	MANGA	true	aquascans.com	site.madara.en.Scansraw
+SECTSCANS	SectScans	en	MANGA	false	sectscans.com	site.madara.en.SectScans
+SETSUSCANS	SetsuScans	en	MANGA	false	setsuscans.com	site.madara.en.SetsuScans
+SHIBAMANGA	ShibaManga	en	MANGA	false	shibamanga.com	site.madara.en.ShibaManga
+SHOOTINGSTARSCANS	Shooting Star Scans	en	MANGA	false	shootingstarscans.com	site.madara.en.ShootingStarScans
+SITEMANGA	SiteManga	en	MANGA	false	sitemanga.com	site.madara.en.SiteManga
+SLEEPYTRANSLATIONS	Sleepy Translations	en	MANGA	false	sleepytranslations.com	site.madara.en.SleepyTranslations
+STKISSMANGABLOG	1StKissManga.net	en	MANGA	true	1stkissmanga.org	site.madara.en.StkissMangaBlog
+STKISSMANGA_COM	1stKissManga.com	en	MANGA	true	1stkissmanga.mom	site.madara.en.StkissMangaCom
+STONESCAPE	StoneScape	en	MANGA	false	stonescape.xyz	site.madara.en.StoneScape
+SUMMANGA	SumManga	en	HENTAI	false	summanga.com	site.madara.en.SumManga
+TCBSCANSMANGA	TcbScansManga	en	MANGA	false	tcbscans-manga.com	site.madara.en.TcbScansManga
+TEENMANHUA	TeenManhua	en	MANGA	true	teenmanhua.com	site.madara.en.TeenManhua
+THEBLANK	TheBlank	en	HENTAI	false	theblank.net	site.madara.en.TheBlank
+THEGUILDSCANS	TheGuildScans	en	MANGA	true	theguildscans.com	site.madara.en.Theguildscans
+TOONCHILL	ToonChill	en	MANGA	true	toonchill.com	site.madara.en.ToonChill
+TOONGOD	ToonGod	en	HENTAI	false	www.toongod.org	site.madara.en.ToonGod
+TOONILY	Toonily	en	MANGA	false	toonily.com	site.madara.en.Toonily
+TOONIZY	Toonizy	en	HENTAI	false	toonizy.com	site.madara.en.Toonizy
+TOPMANHUA	ManhuaTop	en	MANGA	false	manhuatop.org	site.madara.en.TopManhua
+TOPREADMANHWA	TopReadManhwa	en	MANGA	false	topreadmanhwa.com	site.madara.en.TopReadManhwa
+TREE_MANGA	TreeManga	en	MANGA	true	treemanga.com	site.madara.en.TreeManga
+TRITINIA	Tritinia	en	MANGA	false	tritinia.org	site.madara.en.Tritinia
+UTOON	UToon	en	MANGA	false	utoon.net	site.madara.en.UToon
+VYVYMANGA	VyvyManga	en	MANGA	true	vyvymanga.org	site.madara.en.VyvyManga
+WEBDEXSCANS	WebDexScans	en	MANGA	false	webdexscans.com	site.madara.en.WebDexScans
+WEBTOON	Webtoon.uk	en	MANGA	true	webtoon.uk	site.madara.en.Webtoon
+WEBTOONSCAN	WebtoonScan	en	HENTAI	false	webtoonscan.com	site.madara.en.WebtoonScan
+WEBTOONXYZ	Webtoon.xyz	en	HENTAI	false	www.webtoon.xyz	site.madara.en.WebtoonXyz
+WHALEMANGA	WhaleManga	en	MANGA	false	whalemanga.com	site.madara.en.WhaleManga
+WOOPREAD	Woopread	en	MANGA	false	woopread.com	site.madara.en.Woopread
+YAOIHUB	YaoiHub	en	HENTAI	false	yaoihub.com	site.madara.en.YaoiHub
+YAOIMOBI	Yaoi.Mobi	en	HENTAI	true	yaoi.mobi	site.madara.en.YaoiMobi
+YAOISCAN	YaoiScan	en	HENTAI	false	yaoiscan.com	site.madara.en.YaoiScan
+ZANDYNOFANSUB	Zandyno Fansub	en	MANGA	false	zandynofansub.aishiteru.org	site.madara.en.ZandynoFansub
+ZINCHANMANGA	ZinChanManga.Com	en	HENTAI	false	zinchangmanga.net	site.madara.en.ZinChanManga
+ZINCHANMANGA_NET	ZinchanManga.net	en	MANGA	false	zinchangmanga.net	site.madara.en.ZinchanMangaNet
+ZINMANGA	ZinManga.net	en	MANGA	false	zinmanga.net	site.madara.en.Zinmanga
+ZINMANGA_CC	ZinManga.cc	en	MANGA	true	zinmanga.cc	site.madara.en.ZinMangaCc
+ZIN_MANGA_COM	Zin-Manga.com	en	MANGA	false	zin-manga.com	site.madara.en.ZinMangaCom
+ZINMANGA_MS	ZinManga.ms	en	MANGA	true	zinmanga.ms	site.madara.en.ZinMangaMS
+APOLL_COMICS	ApollComics	es	MANGA	false	apollcomics.es	site.madara.es.ApollComics
+ARTESSUPREMAS	ArtesSupremas	es	MANGA	true	artessupremas.com	site.madara.es.ArtesSupremas
+ATLANTISSCAN	AtlantisScan	es	MANGA	true	scansatlanticos.com	site.madara.es.AtlantisScan
+BARMANGA	BarManga	es	MANGA	false	barmanga.com	site.madara.es.BarManga
+BEGATRANSLATION	BegaTranslation	es	MANGA	false	begatranslation.com	site.madara.es.BegaTranslation
+BOKUGENTS	Bokugents	es	MANGA	false	bokugents.com	site.madara.es.Bokugents
+COCORIP	Cocorip	es	MANGA	true	cocorip.net	site.madara.es.Cocorip
+COPYPASTESCAN	CopyPasteScan	es	MANGA	true	copypastescan.xyz	site.madara.es.Copypastescan
+DAPROB	Daprob	es	MANGA	true	daprob.com	site.madara.es.Daprob
+DARKNEBULUS	Darknebulus	es	MANGA	true	www.darknebulus.com	site.madara.es.Darknebulus
+DOUJIN_HENTAI_NET	DoujinHentai.net	es	HENTAI	false	doujinhentai.net	site.madara.es.DoujinHentaiNet
+DOUJINSHELL	DoujinShell	es	HENTAI	false	www.doujinshell.com	site.madara.es.DoujinShell
+DRAGONTRANSLATIONORG	DragonTranslation.org	es	MANGA	false	dragontranslation.org	site.madara.es.DragonTranslationOrg
+EMPERORSCAN	EmperorScan	es	MANGA	false	emperorscan.mundoalterno.org	site.madara.es.EmperorScan
+HADESNOFANSUB	HadesNoFansub	es	MANGA	false	hadesnofansub.com	site.madara.es.HadesNoFansub
+HAREMSCANN	HaremScann	es	MANGA	true	haremscann.es	site.madara.es.HaremScann
+HERENSCAN	HerenScan	es	MANGA	false	herenscan.com	site.madara.es.HerenScan
+HOUSEMANGAS	HouseMangas	es	MANGA	true	visormanga.com	site.madara.es.HouseMangas
+HOUSEOFOTAKUS	HouseOfOtakus	es	MANGA	true	houseofotakus.xyz	site.madara.es.HouseOfOtakus
+INFRAFANDUB	InfraFandub	es	MANGA	false	infrafandub.com	site.madara.es.Infrafandub
+INMORALNOFANSUB	InmoralNoFansub	es	MANGA	true	inmoralnofansub.xyz	site.madara.es.InmoralNoFansub
+JEAZTWOBLUESCANS	Lector HUB	es	MANGA	false	lectorhub.j5z.xyz	site.madara.es.JeazTwoBlueScans
+KENHUAV2SCANK	Kenhuav2Scan	es	MANGA	true	kenhuav2scan.com	site.madara.es.Kenhuav2Scan
+KNIGHTNOSCANLATION	Lector KNS	es	MANGA	false	lectorknight.com	site.madara.es.KnightnoScanlation
+KOINOBORISCAN	KoinoboriScan	es	MANGA	true	visorkoi.com	site.madara.es.KoinoboriScan
+LECTORMANGA	LectorManga	es	MANGA	false	lectormangaa.com	site.madara.es.LectorManga
+LECTORUNITOON	LectoruniToon	es	MANGA	true	lectorunitoon.com	site.madara.es.Lectorunitoon
+LECTORUNM	Lectorunm.life	es	MANGA	true	lectorunm.life	site.madara.es.Lectorunm
+LEGENDSCANLATIONS	LegendScanlations	es	MANGA	false	escaneodeleyendas.com	site.madara.es.LegendScanlations
+LKSCANLATION	LkScanlation	es	MANGA	true	lkscanlation.com	site.madara.es.LkScanlation
+LMTOS	Lmtos	es	MANGA	true	lmtos.com	site.madara.es.Lmtos
+MANGA_CRAB	MangaCrab	es	MANGA	false	mangacrab.org	site.madara.es.MangaCrab
+MANGALAND	MangaLand	es	HENTAI	false	mangaland.net	site.madara.es.MangaLand
+MANGAMUNDODRAMA	InmortalScan	es	MANGA	false	scaninmortal.com	site.madara.es.MangaMundoDrama
+MANGASNOSEKAI	MangasNoSekai	es	MANGA	false	mangasnosekai.com	site.madara.es.MangasNoSekai
+MANGAXICO	MangaXico	es	HENTAI	false	mangagojo18.com	site.madara.es.Mangaxico
+MANHWA_ES	Manhwa-Es	es	MANGA	false	manhwa-es.com	site.madara.es.ManhwaEs
+MANHWALATINO	ManhwaLatino	es	MANGA	false	manhwa-latino.com	site.madara.es.ManhwaLatino
+MANHWAS_ES	Manhwas.es	es	HENTAI	false	manhwas.es	site.madara.es.Manhwas
+MANTRAZSCAN	MantrazScan	es	MANGA	false	mantrazscan.org	site.madara.es.MantrazScan
+MARMOTA	Marmota	es	COMICS	false	marmota.me	site.madara.es.Marmota
+MHSCANS	MhScans	es	MANGA	false	mhscans.mundoalterno.org	site.madara.es.MhScans
+MI2MANGAES	Mi2MangaEs	es	MANGA	false	mi2manga.lat	site.madara.es.Mi2MangaEs
+MMDAOS	Mmdaos	es	MANGA	true	mmdaos.com	site.madara.es.Mmdaos
+MONARCAMANGA	MonarcaManga	es	MANGA	true	visormonarca.com	site.madara.es.MonarcaManga
+MUNDO_MANHWA	MundoManhwa	es	MANGA	false	mundomanhwa.com	site.madara.es.MundoManhwa
+NOBLESSETRANSLATIONS	NoblesseTranslations	es	MANGA	false	nobledicion.yoveo.xyz	site.madara.es.NoblesseTranslations
+PANCONCOLA	Panconcola	es	MANGA	true	artessupremas.com	site.madara.es.Panconcola
+RAGNAROKSCAN	RagnarokScan	es	MANGA	true	ragnarokscan.com	site.madara.es.RagnarokScan
+RAGNAROKSCANLATION	RagnarokScanlation	es	MANGA	false	ragnarokscanlation.org	site.madara.es.RagnarokScanlation
+RICHTOSCAN	RichtoScan	es	MANGA	false	r1.richtoon.top	site.madara.es.RichtoScan
+RIGHTDARKSCAN	RightDarkScan	es	MANGA	true	rsdleft.com	site.madara.es.RightdarkScan
+SAMURAISCAN	SamuraiScan	es	MANGA	false	samuraiscan.com	site.madara.es.SamuraiScan
+SAPPHIRESCAN	SapphireScan	es	MANGA	false	sapphirescan.com	site.madara.es.SapphireScan
+SCAMBERTRASLATOR	ScamberTraslator	es	MANGA	true	scambertraslator.com	site.madara.es.Scambertraslator
+STICKHORSE	StickHorse	es	MANGA	true	www.stickhorse.cl	site.madara.es.Stickhorse
+TAURUSMANGA	TaurusManga	es	MANGA	false	taurus.topmanhuas.org	site.madara.es.TaurusManga
+TECNOPROJECTS	TecnoProjects	es	MANGA	true	tecnoprojects.xyz	site.madara.es.TecnoProjects
+TERRITORIOLEAL	TerritorioLeal	es	MANGA	false	territorioleal.com	site.madara.es.TerritorioLeal
+TMOMANGA	TmoManga	es	MANGA	true	tmomanga.com	site.madara.es.TmoManga
+TOPCOMICPORNO	TopComicPorno	es	HENTAI	false	topcomicporno.net	site.madara.es.TopComicPorno
+TRADUCCIONESAMISTOSAS	TraduccionesAmistosas	es	MANGA	false	traduccionesamistosas.topmanhuas.org	site.madara.es.TraduccionesAmistosas
+VERMANHWA	Vermanhwa	es	HENTAI	false	vermanhwa.com	site.madara.es.Vermanhwa
+YAOIMANGA	YaoiManga	es	MANGA	false	yaoimanga.es	site.madara.es.YaoiManga
+ZEVEP	Zevep	es	MANGA	true	zevep.com	site.madara.es.Zevep
+ASTRALMANGA	AstralManga	fr	MANGA	true	astral-manga.fr	site.madara.fr.AstralManga
+BLUESOLO	BlueSolo	fr	MANGA	true	www1.bluesolo.org	site.madara.fr.BlueSolo
+EPSILONSCAN	EpsilonScan	fr	HENTAI	true	epsilonscan.to	site.madara.fr.EpsilonscanParser
+EPSILONSOFT	EpsilonSoft	fr	MANGA	true	epsilonsoft.to	site.madara.fr.EpsilonSoft
+FRSCAN	Fr-Scan	fr	MANGA	true	fr-scan.com	site.madara.fr.FrScan
+HARMONYSCAN	HarmonyScan	fr	MANGA	false	harmony-scan.fr	site.madara.fr.HarmonyScan
+HENTAIORIGINES	HentaiOrigines	fr	HENTAI	false	hentai-origines.fr	site.madara.fr.HentaiOrigines
+HENTAISCANTRADVF	Hentai-Scantrad	fr	HENTAI	false	hentai.scantrad-vf.cc	site.madara.fr.HentaiScantradVf
+HENTAIZONE	HentaiZone	fr	HENTAI	false	hentaizone.xyz	site.madara.fr.Hentaizone
+HHENTAIFR	H-Hentai	fr	HENTAI	false	hhentai.fr	site.madara.fr.HhentaiFr
+MANGAHUB	MangaHub	fr	HENTAI	false	mangahub.fr	site.madara.fr.MangaHub
+MANGA_SCANTRAD	MangaScantrad.io	fr	MANGA	false	manga-scantrad.io	site.madara.fr.MangaScantrad
+MANGASORIGINES	MangasOrigines.fr	fr	MANGA	false	mangas-origines.fr	site.madara.fr.MangasOrigines
+MANGASORIGINESUNOFFICIAL	CrunchyScan	fr	MANGA	true	crunchyscan.fr	site.madara.fr.MangasOriginesUnofficial
+PANTHEONSCAN	PantheonScan.com	fr	MANGA	false	pantheon-scan.com	site.madara.fr.PantheonScan
+RAIJINSCANS	RaijinScans	fr	MANGA	true	raijin-scans.fr	site.madara.fr.RaijinScans
+READERGEN	ReaderGen	fr	MANGA	true	fr.readergen.fr	site.madara.fr.Readergen
+SCANHENTAI	ScanHentai	fr	HENTAI	true	scan-hentai.fr	site.madara.fr.ScanHentai
+SCANHENTAIMENU	ScanHentai.Menu	fr	HENTAI	false	x-manga.org	site.madara.fr.ScanHentaiMenu
+SCANTRADVF	Scantrad-Vf	fr	MANGA	true	scantrad-vf.me	site.madara.fr.ScantradVf
+TOONFR	ToonFr	fr	HENTAI	false	toonfr.com	site.madara.fr.ToonFr
+BIRDTOON	BirdToon	id	HENTAI	false	birdtoon.shop	site.madara.id.BirdToon
+HWAGO	Hwago	id	MANGA	true	hwago01.xyz	site.madara.id.Hwago
+INDO18H	Indo18h	id	HENTAI	true	indo18h.com	site.madara.id.Indo18h
+KLIKMANGA	KlikManga	id	HENTAI	true	klikmanga.com	site.madara.id.KlikManga
+LUMOSKOMIK	LumosKomik	id	MANGA	false	lumos01.com	site.madara.id.LumosKomik
+MANHWAHUB	ManhwaHub	id	HENTAI	false	manhwahub.net	site.madara.id.ManhwaHub
+MGKOMIK	MgKomik	id	MANGA	false	id.mgkomik.cc	site.madara.id.Mgkomik
+POJOKMANGA	PojokManga	id	MANGA	false	pojokmanga.info	site.madara.id.PojokManga
+WORLDMANHWAS	WorldManhwas	id	HENTAI	true	worldmanhwas.zone	site.madara.id.WorldManhwas
+XMANHWA	XManhwa	id	HENTAI	false	www.manhwaden.com	site.madara.id.XManhwa
+YUBIKIRI	Yubikiri	id	MANGA	true	yubikiri.my.id	site.madara.id.Yubikiri
+BEYONDTHEATARAXIA	Beyond The Ataraxia	it	MANGA	false	www.beyondtheataraxia.com	site.madara.it.Beyondtheataraxia
+MANGAFENXI	MangaFenxi	ja	MANGA	true	mangafenxi.net	site.madara.ja.MangaFenxi
+RAWMANGA	RawManga	ja	MANGA	true	rawmanga.su	site.madara.ja.RawManga
+RAWXZ	RawXz	ja	MANGA	true	rawxz.ac	site.madara.ja.RawXz
+RAWDEX	RawDex	ko	HENTAI	false	rawdex.net	site.madara.ko.RawDex
+MANGAHONA	MangaHona	pl	MANGA	false	mangahona.pl	site.madara.pl.MangaHona
+ALONESCANLATOR	AloneScanlator	pt	MANGA	false	alonescanlator.com.br	site.madara.pt.AloneScanlator
+ANCIENTCOMICS	AncientComics	pt	MANGA	true	ancientcomics.com.br	site.madara.pt.AncientComics
+APENASMAISUMYAOI	Apenasmaisum Yaoi	pt	HENTAI	false	apenasmaisumyaoi.com	site.madara.pt.ApenasmaisumYaoi
+ARCTICSCAN	ArcticScan	pt	MANGA	false	arcticscan.top	site.madara.pt.ArcticScan
+ARGOSCOMICS	ArgosComics	pt	MANGA	true	argoscomic.com	site.madara.pt.ArgosComics
+ARTHUR_SCAN	ArthurScan	pt	MANGA	false	arthurscan.xyz	site.madara.pt.ArthurScan
+ATEMPORAL	Atemporal	pt	MANGA	false	atemporal.cloud	site.madara.pt.Atemporal
+BORUTOEXPLORER	BorutoExplorer	pt	MANGA	false	leitor.borutoexplorer.com.br	site.madara.pt.BorutoExplorer
+BRMANGASTOP	BrMangasTop	pt	MANGA	false	brmangas.top	site.madara.pt.BrMangasTop
+BURNINGSCANS	BurningScans	pt	MANGA	true	burningscans.com	site.madara.pt.BurningScans
+CABAREDOWATAME	DessertScan	pt	MANGA	true	cabaredowatame.site	site.madara.pt.Cabaredowatame
+CAFECOMYAOI	CafecomYaoi	pt	HENTAI	false	cafecomyaoi.com.br	site.madara.pt.CafecomYaoi
+CERISE_SCANS	CeriseScans	pt	MANGA	true	cerise.leitorweb.com	site.madara.pt.CeriseScans
+CRYSTALSCAN	CrystalComics	pt	MANGA	false	crystalcomics.com	site.madara.pt.CrystalScan
+CVNSCAN	CvnScan	pt	HENTAI	false	covendasbruxonas.com	site.madara.pt.CvnScan
+DIANXIATRADS	DianxiaTrads	pt	MANGA	false	dianxiatrads.com	site.madara.pt.DianxiaTrads
+DREAMSCAN	DreamScan	pt	MANGA	false	fairydream.com.br	site.madara.pt.DreamScan
+EUPHORIASCAN	EuphoriaScan	pt	HENTAI	false	euphoriascan.com	site.madara.pt.EuphoriaScan
+FAYSCANS	FayScans	pt	MANGA	false	fayscans.net	site.madara.pt.FayScans
+FBSQUADS	FbSquads	pt	HENTAI	false	fbsquadx.com	site.madara.pt.Fbsquads
+FENIXPROJECT	FenixProject	pt	MANGA	false	fenixproject.site	site.madara.pt.FenixProject
+FLOWERMANGA	FlowerManga	pt	MANGA	false	flowermanga.net	site.madara.pt.FlowerManga
+FOXWHITE	FoxWhite	pt	MANGA	true	foxwhite.com.br	site.madara.pt.FoxWhite
+GALINHASAMURAI	GalinhaSamurai	pt	MANGA	true	galinhasamurai.com	site.madara.pt.GalinhaSamurai
+GEKKOUSCANS	GekkouScans	pt	HENTAI	true	gekkou.site	site.madara.pt.GekkouScans
+GHOSTSCAN	GhostScan	pt	MANGA	false	ghostscan.xyz	site.madara.pt.GhostScan
+GOOFFANSUB	GoofFansub	pt	HENTAI	true	gooffansub.com	site.madara.pt.GoofFansub
+HENTAITECA	Hentaiteca	pt	HENTAI	false	hentaiteca.net	site.madara.pt.Hentaiteca
+HIKARISCAN	HikariScan	pt	MANGA	false	hikariscan.org	site.madara.pt.HikariScan
+HIPERCOOL	Hipercool	pt	HENTAI	false	hiper.cool	site.madara.pt.Hipercool
+HUNTERSSCAN	HuntersScan	pt	MANGA	false	readhunters.xyz	site.madara.pt.HuntersScan
+ILLUSIONSCAN	IllusionScan	pt	HENTAI	false	illusionscan.com	site.madara.pt.IllusionScan
+IMPERIODABRITANNIA	ImperioDaBritannia	pt	MANGA	false	imperiodabritannia.com	site.madara.pt.ImperiodaBritannia
+IMPERIOSCANS	ImperioScans	pt	MANGA	true	imperioscans.com.br	site.madara.pt.ImperioScans
+KAKUSEIPROJECT	KakuseiProject	pt	MANGA	false	kakuseiproject.com	site.madara.pt.KakuseiProject
+KALANGO	Kalango	pt	MANGA	false	kalango.org	site.madara.pt.Kalango
+LADYESTELARSCAN	LadyEstelarScan	pt	MANGA	true	ladyestelarscan.com.br	site.madara.pt.LadyestelarScan
+LEITORDEMANGA	LeitorDeManga	pt	MANGA	false	leitordemanga.com	site.madara.pt.LeitorDeManga
+LEITORKAMISAMA	LeitorKamisama	pt	MANGA	false	leitor.kamisama.com.br	site.madara.pt.LeitorKamisama
+LERHENTAI	LerHentai	pt	HENTAI	false	lerhentai.com	site.madara.pt.LerHentai
+LERMANGAS	Lermangas	pt	MANGA	false	lermangas.me	site.madara.pt.Lermangas
+LERYAOI	LerYaoi	pt	HENTAI	false	leryaoi.com	site.madara.pt.LerYaoi
+LICHMANGAS	LichMangas	pt	MANGA	false	lichmangas.com	site.madara.pt.LichMangas
+LIMBOSCAN	LimboScan	pt	MANGA	false	limboscan.com.br	site.madara.pt.LimboScan
+LIMITEDTIMEPOJECT	LimitedTimePoject	pt	MANGA	false	limitedtimeproject.com	site.madara.pt.LimitedTimePoject
+LINKSTARTSCAN	LinkStartScan	pt	MANGA	true	www.linkstartscan.xyz	site.madara.pt.LinkStartScan
+LUNARSCAN	LunarrScan.com	pt	MANGA	true	lunarrscan.com	site.madara.pt.LunarScan
+MAIDSCAN	MaidScan	pt	HENTAI	false	novo.empreguetes.site	site.madara.pt.MaidScan
+MAIDSECRET	MaidSecret	pt	MANGA	false	maidsecret.com	site.madara.pt.MaidSecret
+MANGANANQUIM	MangaNanquim	pt	MANGA	true	mangananquim.site	site.madara.pt.MangaNanquim
+MANGANINJA	MangaNinja	pt	MANGA	false	manganinja.com	site.madara.pt.MangaNinja
+MANGAONLINE_BLOG	MangaOnline	pt	MANGA	false	mangaonline.blog	site.madara.pt.MangaOnline
+MANHASTRO	Manhastro	pt	MANGA	false	manhastro.net	site.madara.pt.Manhastro
+MOMONOHANASCAN	MomonohanaScan	pt	MANGA	true	momonohanascan.com	site.madara.pt.MomonohanaScan
+MOONLOVERSSCAN	MoonLoversScan	pt	HENTAI	false	moonloversscan.com.br	site.madara.pt.MoonLoversScan
+MOONWITCHINLOVESCAN	MoonWitchinScan	pt	MANGA	false	moonwitchscan.com.br	site.madara.pt.Moonwitchinlovescan
+MRBENNE	MrBenne	pt	HENTAI	false	mrbenne.com	site.madara.pt.MrBenne
+MUGIWARASOFICIAL	MugiwarasOficial	pt	MANGA	false	mugiwarasoficial.com	site.madara.pt.MugiwarasOficial
+NEOX_SCANS	NeoxScans	pt	MANGA	false	mangalivre.net	site.madara.pt.Neoxscans
+NEROXUS	Neroxus	pt	MANGA	false	neroxus.com.br	site.madara.pt.Neroxus
+NINJASCAN	NinjaComics	pt	MANGA	false	ninjacomics.xyz	site.madara.pt.NinjaScan
+NIRVANASCAN	NirvanaScan	pt	MANGA	false	nirvanascan.com	site.madara.pt.NirvanaScan
+NOCSUMMER	NocturneSummer	pt	HENTAI	false	nocfsb.com	site.madara.pt.Nocsummer
+NOINDEXSCAN	NoindexScan	pt	HENTAI	false	noindexscan.com	site.madara.pt.NoindexScan
+NORTEROSE	Norterose	pt	MANGA	false	norterose.com.br	site.madara.pt.Norterose
+PASSAMAOSCAN	PassamaoScan	pt	MANGA	false	passamaoscan.com	site.madara.pt.PassamaoScan
+PIRULITOROSA	PirulitoRosa	pt	HENTAI	false	pirulitorosa.site	site.madara.pt.Pirulitorosa
+PLUMACOMICS	PlumaComics	pt	MANGA	false	plumacomics.cloud	site.madara.pt.PlumaComics
+PORTALYAOI	PortalYaoi	pt	HENTAI	false	portalyaoi.com	site.madara.pt.PortalYaoi
+PRISMA_HENTAI	PrismaHentai	pt	HENTAI	true	prismahentai.com	site.madara.pt.Prismahentai
+PROJETOSCANLATOR	ProjetoScanlator	pt	MANGA	true	projetoscanlator.com	site.madara.pt.ProjetoScanlator
+PSUNICORN	PsUnicorn	pt	HENTAI	true	psunicorn.com	site.madara.pt.Psunicorn
+PUSSYSUSSYTOONS	PussySussyToons	pt	HENTAI	false	pussy.sussytoons.com	site.madara.pt.PussySussyToons
+RAINBOWFAIRYSCAN	RainbowFairyScan	pt	MANGA	true	rainbowfairyscan.com	site.madara.pt.RainbowFairyScan
+REMANGAS	ReMangas	pt	MANGA	false	remangas.net	site.madara.pt.ReMangas
+ROGMANGAS	RogMangas	pt	MANGA	true	rogmangas.com	site.madara.pt.RogMangas
+SINENSISSCANS	SinensisScans	pt	MANGA	true	sinensis.leitorweb.com	site.madara.pt.SinensisScans
+SSREADING	SsReading	pt	MANGA	false	ssreading.com.br	site.madara.pt.SsReading
+SWEETSCAN	SweetScan	pt	MANGA	false	sweetscan.net	site.madara.pt.SweetScan
+TANKOUHENTAI	TankouHentai	pt	HENTAI	false	tankouhentai.com	site.madara.pt.TankouHentai
+TATAKAE_SCANS	TatakaeScans	pt	MANGA	false	tatakaescan.com	site.madara.pt.TatakaeScansParser
+VALKYRIESCAN	ValkyrieScan	pt	HENTAI	false	valkyriescan.com	site.madara.pt.ValkyrieScan
+VILLAINESSSCAN	VillainessScan	pt	HENTAI	true	villainessscan.xyz	site.madara.pt.VillainessScan
+WICKEDWITCHSCAN	WickedWitchScan	pt	MANGA	false	wicked-witch-scan.com	site.madara.pt.WickedWitchScan
+WINTERSCAN	WinterScan	pt	MANGA	false	winterscan.com	site.madara.pt.WinterScan
+WONDERLANDSCAN	WonderlandScan	pt	MANGA	false	wonderlandscan.com	site.madara.pt.WonderlandScan
+XSSCAN	XsScan	pt	MANGA	false	xsscan.xyz	site.madara.pt.XsScan
+YANPFANSUB	YanpFansub	pt	MANGA	false	trisalyanp.com	site.madara.pt.YanpFansub
+YAOIX3	3XYaoi	pt	HENTAI	false	3xyaoi.com	site.madara.pt.YaoiX3
+YCSCAN	YcScan	pt	HENTAI	false	ycscan.com	site.madara.pt.Ycscan
+YURILIVE	YuriLive	pt	HENTAI	false	yuri.live	site.madara.pt.YuriLive
+BEST_MANGA	BestManga	ru	MANGA	true	bestmanga.club	site.madara.ru.BestManga
+MANGAMAMMY	MangaMammy	ru	MANGA	false	mangamammy.ru	site.madara.ru.MangaMammy
+MANGAONELOVE	MangaOneLove	ru	MANGA	false	mangaonelove.site	site.madara.ru.MangaoneLove
+MANGAZAVR	Mangazavr	ru	HENTAI	false	mangazavr.ru	site.madara.ru.Mangazavr
+BAKAMAN	BakaMan	th	MANGA	true	bakaman.net	site.madara.th.BakaMan
+CAT_300	Cat300	th	HENTAI	false	cat-300.com	site.madara.th.Cat300
+DOUJINZA	Doujinza	th	HENTAI	false	doujinza.com	site.madara.th.Doujinza
+KINGS_MANGA	SuperDoujin	th	HENTAI	false	www.superdoujin.org	site.madara.th.KingsManga
+MANGADEEMAK	MangaDeemak	th	MANGA	false	mangadeemak.com	site.madara.th.Mangadeemak
+MANGALC	MangaLc	th	MANGA	false	manga-lc.net	site.madara.th.MangaLc
+MANHUABUG	ManhuaBug	th	MANGA	false	www.manhuabug.com	site.madara.th.Manhuabug
+MANHUAKEY	ManhuaKey	th	MANGA	true	www.manhuakey.com	site.madara.th.Manhuakey
+MANHWABREAKUP	ManhwaBreakup	th	MANGA	false	www.manhwabreakup.com	site.madara.th.ManhwaBreakup
+NEKOPOST	NekoPost	th	HENTAI	true	www.superdoujin.org	site.madara.th.NekoPost
+RHPLUSMANGA	Rh2PlusManga	th	MANGA	true	www.rh2plusmanga.com	site.madara.th.RhPlusManga
+ALLIED_FANSUB	AlliedFansub	tr	HENTAI	true	alliedfansub.net	site.madara.tr.AlliedFansub
+ANIKIGA	Anikiga	tr	MANGA	true	anikiga.com	site.madara.tr.Anikiga
+ANISA_MANGA	AnisaManga	tr	MANGA	true	anisamanga.com	site.madara.tr.AnisaManga
+ARAZNOVEL	ArazNovel	tr	MANGA	false	araznovel.com	site.madara.tr.ArazNovel
+ARMONISCANS	ArmoniScans	tr	MANGA	false	armoniscans.net	site.madara.tr.ArmoniScans
+ASURASCANSTR	AsuraScansTR	tr	MANGA	false	asurascans.com.tr	site.madara.tr.AsuraScansTR
+ATIKROST	Atikrost	tr	MANGA	false	www.mangaoku.org	site.madara.tr.Atikrost
+CLOVERMANGA	CloverManga	tr	MANGA	true	webtoonhatti.me	site.madara.tr.CloverManga
+DECCALSCANS	DeccalScans	tr	HENTAI	true	fuchscans.com	site.madara.tr.DeccalScans
+DIAMONDFANSUB	DiamondFansub	tr	MANGA	false	diamondfansub.com	site.madara.tr.DiamondFansub
+DOMALFANSB	DomalFansub	tr	MANGA	true	domalfansb.com.tr	site.madara.tr.DomalFansb
+ESOMANGA	EsoManga	tr	MANGA	true	esomanga.com	site.madara.tr.EsoManga
+GARCIAMANGA	GarciaManga	tr	MANGA	false	garciamanga.com	site.madara.tr.GarciaManga
+GHOSTFANSUB	GhostFansub	tr	MANGA	true	ghostfansub.co	site.madara.tr.GhostFansub
+GLORYMANGA	GloryManga	tr	MANGA	true	mangagezgini.site	site.madara.tr.GloryManga
+GRIMELEK	Grimelek	tr	MANGA	true	siyahmelek.org	site.madara.tr.Grimelek
+GUNCEL_MANGA	GuncelManga	tr	MANGA	false	guncelmanga.net	site.madara.tr.GuncelManga
+HAYALISTIC	Hayalistic	tr	MANGA	false	hayalistic.com.tr	site.madara.tr.Hayalistic
+HOIFANSUB	HoiFansub	tr	MANGA	false	hoifansub.com	site.madara.tr.HoiFansub
+IMPARATORMANGA	ImparatorManga	tr	MANGA	true	www.imparatormanga.com	site.madara.tr.ImparatorManga
+JELLYRING	Jellyring	tr	MANGA	true	jellyring.co	site.madara.tr.Jellyring
+JIANGZAITOON	JiangzaiToon	tr	HENTAI	false	jiangzaitoon.top	site.madara.tr.Jiangzaitoon
+KABUSMANGA	KabusManga	tr	MANGA	false	kabusmanga.com	site.madara.tr.KabusManga
+KEDI	Kedi	tr	MANGA	true	kedi.to	site.madara.tr.Kedi
+KORELISCANS	KoreliScans	tr	MANGA	false	koreliscans.com	site.madara.tr.KoreliScans
+KUROIMANGA	KuroiManga	tr	HENTAI	true	www.kuroimanga.com	site.madara.tr.KuroiManga
+LAVINIAFANSUB	LaviniaFansub	tr	HENTAI	false	laviniafansub.site	site.madara.tr.LaviniaFansub
+LICHSUBS	LichSubs	tr	MANGA	true	www.kuroimanga.com	site.madara.tr.LichSubs
+LILYUMFANSUB	LilyumFansub	tr	MANGA	false	lilyumfansub.com.tr	site.madara.tr.LilyumFansub
+LUNASCANS	LunaScans	tr	HENTAI	false	tuhafscans.com	site.madara.tr.LunaScans
+MANGAGEZGINI	MangaGezgini	tr	MANGA	false	mangagezginim.com	site.madara.tr.MangaGezgini
+MANGAOKU	Mangaoku	tr	MANGA	true	mangaoku.info	site.madara.tr.Mangaoku
+MANGAOKUSANA	MangaOkusana	tr	MANGA	true	mangaokusana.com	site.madara.tr.MangaOkusana
+MANGARUHU	MangaRuhu	tr	MANGA	true	mangaruhu.com	site.madara.tr.MangaRuhu
+MANGASEHRI	MangaSehri.com	tr	MANGA	false	manga-sehri.com	site.madara.tr.Mangasehri
+MANGASEHRINET	MangaSehri.net	tr	MANGA	false	manga-sehri.net	site.madara.tr.MangaSehriNet
+MANGATILKISI	MangaTilkisi	tr	MANGA	false	www.mangatilkisi.net	site.madara.tr.MangaTilkisi
+MANGATR	MangaTr	tr	MANGA	false	mangatr.app	site.madara.tr.MangaTr
+MANGAWOW	MangaWow	tr	MANGA	false	mangawow.org	site.madara.tr.MangaWow
+MANGAWT	MangaWt.com	tr	MANGA	false	mangawt.com	site.madara.tr.Mangawt
+MANGAWT_NET	MangaWt.net	tr	MANGA	false	mangawt.com	site.madara.tr.MangaWtNet
+MANWE	Manwe	tr	MANGA	true	manwe.pro	site.madara.tr.Manwe
+MILASUB	MilaSub	tr	MANGA	true	milascans.tr	site.madara.tr.MilaSub
+MINDAFANSUB	MindaFansub	tr	HENTAI	false	mindafansub.online	site.madara.tr.MindaFansub
+MUGIMANGA	MugiManga	tr	MANGA	false	mugimanga.com	site.madara.tr.MugiManga
+NABISCANS	NabiScans	tr	MANGA	true	nabiscans.com	site.madara.tr.NabiScans
+NIVERAFANSUB	NiveraFansub	tr	HENTAI	false	niverafansub.org	site.madara.tr.NiveraFansub
+OPIATOON	OpiaToon	tr	MANGA	false	opiatoon.art	site.madara.tr.OpiaToon
+PIEDPIPERFANSUB	PiedpiperFansub	tr	MANGA	false	piedpiperfansub.me	site.madara.tr.PiedpiperFansub
+PIEDPIPERFANSUBYY	PiedPiperFansubyy	tr	HENTAI	false	piedpiperfansubyy.me	site.madara.tr.PiedPiperFansubyy
+RAGNARSCANS	Ragnarscans	tr	MANGA	true	ragnarscans.com	site.madara.tr.Ragnarscans
+ROMANTIKMANGA	RomantikManga	tr	MANGA	false	webtoonhatti.club	site.madara.tr.RomantikManga
+RUYAMANGA	RuyaManga	tr	MANGA	false	ruyamanga.net	site.madara.tr.RuyaManga
+SARCASMSCANS	SarcasmScans	tr	HENTAI	false	sarcasmscans.com	site.madara.tr.SarcasmScans
+STRAYFANSUB	StrayFansub	tr	MANGA	true	strayfansub.com	site.madara.tr.StrayFansub
+TILKISCANS	TilkiScans	tr	MANGA	false	www.tilkiscans.com	site.madara.tr.TilkiScans
+TIMENAIGHT	TimeNaight	tr	MANGA	false	timenaight.org	site.madara.tr.Timenaight
+TITANMANGA	TitanManga	tr	MANGA	false	titanmanga.com	site.madara.tr.TitanManga
+TONIZUTOON	ToniZu.com	tr	HENTAI	false	tonizu.top	site.madara.tr.Tonizutoon
+TORTUGACEVIRI	TortugaCeviri	tr	MANGA	false	tortugaceviri.com	site.madara.tr.TortugaCeviri
+TRMANGAOKU	TrMangaOku	tr	MANGA	false	trmangaoku.com	site.madara.tr.TrMangaOku
+VIYAFANSUB	ViyaFansub	tr	HENTAI	true	viyafansub.com	site.madara.tr.ViyaFansub
+WEBTOONHATTI	WebtoonHatti	tr	MANGA	false	webtoonhatti.club	site.madara.tr.Webtoonhatti
+WEBTOONTR	WebtoonTr	tr	MANGA	false	webtoontr.net	site.madara.tr.Webtoontr
+YAOIBAR	YaoiBar	tr	MANGA	false	yaoibar.gay	site.madara.tr.YaoiBar
+YAOIFLIX	YaoiFlix	tr	HENTAI	false	yaoiflix.me	site.madara.tr.YaoiFlix
+YAOIMANGAOKU	YaoiMangaOku	tr	HENTAI	false	yaoimangaoku.net	site.madara.tr.YaoiMangaOku
+YAOITR	YaoiTr	tr	MANGA	true	yaoitr.fun	site.madara.tr.YaoiTr
+YETISKINRUYAMANGA	Yetişkin Rüya Manga	tr	MANGA	true	www.yetiskinruyamanga.com	site.madara.tr.YetiskinRuyaManga
+ZAMANMANGA	ZamanManga	tr	MANGA	true	zamanmanga.com	site.madara.tr.ZamanManga
+FECOMICC	Fecomic	vi	MANGA	true	mangasup.net	site.madara.vi.Fecomicc
+HENTAICUBE	CBHentai	vi	HENTAI	false	hentaicube.xyz	site.madara.vi.HentaiCube
+HENTAIVNPLUS	HentaiVN.plus	vi	HENTAI	false	hentaivn.party	site.madara.vi.HentaiVnPlus
+HENTAIZ	HentaiZ	vi	HENTAI	true	hentaiz.news	site.madara.vi.HentaiZ
+MANGAZODIAC	MangaZodiac	vi	MANGA	true	mangazodiac.com	site.madara.vi.MangaZodiac
+PINKTEACOMIC	PinkTeaComic	vi	MANGA	true	pinkteacomics.com	site.madara.vi.PinkTeaComic
+QUAANHDAOCUTEO	Quả Anh Đào Cuteo	vi	HENTAI	false	qadcuteo.cc	site.madara.vi.Quaanhdaocuteo
+RUAHAPCHANHDAY	Rùa Hấp Chanh Dây	vi	MANGA	false	ruahapchanhday.com	site.madara.vi.RuaHapChanhDay
+SAYTRUYENHAY	PheTruyen	vi	MANGA	true	phetruyen.vip	site.madara.vi.Saytruyenhay
+TRUYENTRANHDAMMYY	Truyện Tranh Đam Mỹ	vi	MANGA	false	truyentranhdammyy.site	site.madara.vi.TruyenTranhDamMyy
+TRUYENTRANHFULL	Truyện Tranh Full	vi	MANGA	false	truyentranhfull.net	site.madara.vi.TruyenTranhFull
+TRUYENVN	TruyenVn	vi	HENTAI	false	truyenvn.shop	site.madara.vi.TruyenVn
+BAKAMH	Bakamh	zh	MANGA	true	bakamh.com	site.madara.zh.Bakamh
+BEEHENTAI	BeeHentai	en	HENTAI	false	beehentai.com	site.madtheme.en.BeeHentai
+MANGABUDDY	MangaBuddy	en	MANGA	false	mangabuddy.com	site.madtheme.en.MangaBuddy
+MANGACUTE	MangaCute	en	MANGA	false	mangacute.com	site.madtheme.en.MangaCute
+MANGAFOREST	MangaForest	en	MANGA	false	mangaforest.me	site.madtheme.en.MangaForest
+MANGAJINX	MangaJinx	en	MANGA	false	mgjinx.com	site.madtheme.en.MangaJinx
+MANGAPUMA	MangaPuma	en	MANGA	false	mangapuma.com	site.madtheme.en.MangaPuma
+MANGAXYZ	MangaXyz	en	MANGA	false	mangaxyz.com	site.madtheme.en.Mangaxyz
+MANHUASCAN	kaliscan.io	en	MANGA	false	kaliscan.io	site.madtheme.en.ManhuaScan
+TOONILY_ME	Toonily.Me	en	HENTAI	false	toonily.me	site.madtheme.en.ToonilyMe
+TOONITUBE	TooniTube	en	HENTAI	false	toonitube.com	site.madtheme.en.TooniTube
+TRUEMANGA	TrueManga	en	MANGA	false	mangamonk.com	site.madtheme.en.TrueManga
+COMIC1000	Comic1000	en	MANGA	true	comic1000.com	site.manga18.en.Comic1000
+HENTAI3ZCC	Hentai3z.cc	en	HENTAI	false	hentai3z.cc	site.manga18.en.Hentai3zCc
+MANGA18	Manga18	en	HENTAI	false	manga18.club	site.manga18.en.Manga18
+PORNCOMIC18	18PornComic	en	HENTAI	false	18porncomic.com	site.manga18.en.PornComic18
+TUMANHWAS	Tumanhwas	es	HENTAI	false	tumanhwas.club	site.manga18.es.Tumanhwas
+HANMAN18	Hanman18	zh	HENTAI	false	hanman18.com	site.manga18.zh.Hanman18
+HMANGABAT	MangaBat	en	MANGA	false	mangabats.com	site.mangabox.en.Mangabat
+MANGAIRO	MangaIro	en	MANGA	false	w.mangairo.com|chap.mangairo.com	site.mangabox.en.Mangairo
+MANGAKAKALOT	Mangakakalot.gg	en	MANGA	false	www.mangakakalot.gg|mangakakalot.gg	site.mangabox.en.Mangakakalot
+MANGAKAKALOTTV	Mangakakalot.tv	en	MANGA	true	ww8.mangakakalot.tv	site.mangabox.en.MangakakalotTv
+MANGANATO	Manganato	en	MANGA	true	natomanga.com|manganato.gg	site.mangabox.en.Manganato
+MANGANELO_COM	MangaNelo.com	en	MANGA	false	nelomanga.com|m.manganelo.com|chapmanganelo.com	site.mangabox.en.MangaNeloCom
+ARCRELIGHT	Arc-Relight	en	MANGA	false	arc-relight.com	site.mangadventure.en.ArcRelight
+ASSORTEDSCANS	AssortedScans	en	MANGA	false	assortedscans.com	site.mangadventure.en.AssortedScans
+ARAREASCANS	ArAreaScans	ar	MANGA	false	ar.kenmanga.com	site.mangareader.ar.ArAreaScans
+AREASCANS	AreaScans	ar	MANGA	false	ar.kenmanga.com	site.mangareader.ar.AreaScans
+FLARES	Fl-Ares	ar	MANGA	false	fl-ares.com	site.mangareader.ar.FlAres
+HIJALACOM	Hijalacom	ar	MANGA	false	hijala.com	site.mangareader.ar.Hijalacom
+MANGAATREND	MangaAtrend	ar	MANGA	false	mangaatrend.net	site.mangareader.ar.MangaAtrend
+MANGAFLAME	MangaFlame	ar	MANGA	false	mangaflame.org	site.mangareader.ar.MangaFlame
+MANGANOON	MangaNoon	ar	MANGA	true	vrnoin.site	site.mangareader.ar.MangaNoon
+MANGAPRO	MangaPro	ar	MANGA	false	promanga.pro	site.mangareader.ar.MangaPro
+MANJANOON	Manjanoon	ar	MANGA	false	vrnoin.site	site.mangareader.ar.Manjanoon
+NOONSCAN	NoonScan.com	ar	MANGA	true	noonscan.com	site.mangareader.ar.NoonScan
+NORMOYUN	MangaSwat	ar	MANGA	false	swatscans.com	site.mangareader.ar.Normoyun
+PEACHBL	PeachBl	ar	HENTAI	false	peach-bl.com	site.mangareader.ar.PeachBl
+POTATOMANGA	PotatoManga	ar	MANGA	true	potatomanga.xyz	site.mangareader.ar.PotatoManga
+SCARMANGA	ScarManga	ar	MANGA	true	scarmanga.com	site.mangareader.ar.ScarManga
+STELLARSABER	StellarSaber	ar	MANGA	false	stellarsaber.pro	site.mangareader.ar.StellarSaber
+THUNDERSCANS	ThunderScans	ar	MANGA	false	lavascans.com	site.mangareader.ar.ThunderScans
+UMIMANGA	UmiManga	ar	MANGA	false	www.umimanga.com	site.mangareader.ar.UmiManga
+VEXMANGA	VexManga	ar	MANGA	true	vortexscans.org	site.mangareader.ar.VexManga
+EVILMANGA	EvilManga	cs	HENTAI	false	evil-manga.eu	site.mangareader.cz.EvilManga
+ALTAYSCANS	AltayScans	en	MANGA	true	altayscans.com	site.mangareader.en.AltayScans
+ANIGLISCANS	AnigliScans	en	MANGA	true	anigliscans.xyz	site.mangareader.en.AnigliScans
+ASCALONSCANS	AscalonScans	en	MANGA	true	ascalonscans.com	site.mangareader.en.AscalonScans
+ASTRASCANS	AstraScans	en	MANGA	false	astrascans.org	site.mangareader.en.AstraScans
+BIRDMANGA	BirdManga	en	MANGA	true	birdmanga.com	site.mangareader.en.BirdManga
+CONSTELLARCOMIC	ConstellarComic	en	HENTAI	true	constellarcomic.com	site.mangareader.en.Constellarcomic
+COSMICSCANS	CosmicScans.com	en	MANGA	true	cosmic-scans.com	site.mangareader.en.CosmicScansParser
+CULTUREDWORKS	CulturedWorks	en	MANGA	false	culturedworks.com	site.mangareader.en.CulturedWorks
+CYPHERSCANS	CypherScans	en	MANGA	false	cypheroscans.xyz	site.mangareader.en.CypherScans
+DEXHENTAI	DexHentai	en	HENTAI	false	dexhentai.com	site.mangareader.en.DexHentai
+DRAKESCANS	DrakeComic	en	MANGA	true	drakecomic.org	site.mangareader.en.DrakeScans
+EDOUJIN	EHentaiManga	en	HENTAI	false	ehentaimanga.com	site.mangareader.en.EDoujin
+ELARCPAGE	ElarcPage	en	MANGA	true	elarctoon.com	site.mangareader.en.Elarcpage
+ENRYUMANGA	EnryuManga	en	MANGA	false	enryumanga.net	site.mangareader.en.EnryuManga
+ENTHUNDERSCANS	EnThunderScans	en	MANGA	false	en-thunderscans.com	site.mangareader.en.EnThunderScans
+EROSSCANS	ErosScans	en	MANGA	false	erosxscans.xyz	site.mangareader.en.ErosScans
+FREAKCOMIC	FreakComic	en	MANGA	true	freakcomic.com	site.mangareader.en.FreakComic
+FREAKSCANS	FreakScans	en	MANGA	true	freakscans.com	site.mangareader.en.FreakScans
+FURYMANGA	KingOfScans	en	MANGA	false	myshojo.com	site.mangareader.en.FuryManga
+HENTAI20	Hentai20	en	HENTAI	false	hentai20.io	site.mangareader.en.Hentai20
+KAISCANS	KaiScans	en	MANGA	false	luascans.com	site.mangareader.en.KaiScans
+KOMIKLAB	KomikLab	en	MANGA	true	komiklab.com	site.mangareader.en.KomikLabParser
+LUACOMIC_COM	luaComic.com	en	MANGA	false	luascans.com	site.mangareader.en.LuaComicCom
+LUMINOUSSCANS	RadiantScans	en	MANGA	true	radiantscans.com	site.mangareader.en.LuminousScans
+LUNAR_SCAN	LunarScan.org	en	HENTAI	false	lunarscan.org	site.mangareader.en.LunarScan
+MANGAGOJO	MangaGojo	en	MANGA	false	mangagojo.com	site.mangareader.en.MangaGojo
+MANGATX_CC	MangaTx.cc	en	MANGA	false	mangatx.cc	site.mangareader.en.MangaTxCc
+MANHUASCANUS	ManhuaScan.Us	en	HENTAI	false	manhuascan.us	site.mangareader.en.ManhuaScanUs
+MANHWA_FREAK	ManhwaFreak	en	MANGA	true	manhwafreak.xyz	site.mangareader.en.ManhwaFreak
+MANHWAFREAKE	ManhwaFreake	en	MANGA	false	manhwafreake.com	site.mangareader.en.ManhwaFreake
+MANHWALOVER	ManhwaLover	en	HENTAI	true	www.manhwalover.com	site.mangareader.en.ManhwaLover
+MANHWAX	ManhwaX	en	HENTAI	false	manhwax.org	site.mangareader.en.Manhwax
+MANJANOON_EN	NoonScan.net	en	MANGA	true	noonscan.net	site.mangareader.en.Manjanoon
+MYSHOJO	MyShojo	en	MANGA	false	myshojo.com	site.mangareader.en.MyShojo
+NIGHTSCANS	NightScans	en	MANGA	false	nightsup.net	site.mangareader.en.Nightscans
+RACKUSREADS	RackusReads	en	MANGA	false	rackusreads.com	site.mangareader.en.RackusReads
+RAVENSCANS	RavenScans	en	MANGA	false	ravenscans.com	site.mangareader.en.RavenScans
+READERSPOINT	ReadersPoint	en	MANGA	true	qscomics.org	site.mangareader.en.ReadersPoint
+READKOMIK	ReadKomik	en	MANGA	false	novelstreams.com	site.mangareader.en.Readkomik
+REAPERSCANSUNORIGINAL	ReaperScansUnoriginal	en	MANGA	false	reaper-scans.com	site.mangareader.en.ReaperScansUnoriginal
+RIZZCOMIC	RizzComic	en	MANGA	true	rizzfables.com	site.mangareader.en.RizzComic
+ROKARICOMICS	Rokari Comics	en	MANGA	false	rokaricomics.com	site.mangareader.en.RokariComics
+SHOJOSCANS	ShojoScans	en	MANGA	false	violetscans.com	site.mangareader.en.ShojoScans
+SKY_MANGA	SkyManga	en	MANGA	true	skymanga.work	site.mangareader.en.SkyManga
+SNOWSCANS	SnowScans	en	MANGA	true	flixscans.net	site.mangareader.en.SnowScans
+SPIDERSCANS	SpiderScans	en	MANGA	true	spiderscans.xyz	site.mangareader.en.SpiderScans
+TECNOSCANS	TecnoScans	en	MANGA	false	olyteconscans.xyz	site.mangareader.en.TecnoScans
+VARNASCAN	VarnaScan	en	MANGA	false	varnascan.xyz	site.mangareader.en.VarnaScan
+VOIDSCANS	HiveToon	en	MANGA	true	hivetoon.com	site.mangareader.en.VoidScans
+VOIDSCANS_CO	VoidScans	en	MANGA	true	voidscans.co	site.mangareader.en.VoidScansCo
+WITCHSCANS	WitchScans	en	MANGA	false	altayscans.com	site.mangareader.en.WitchScans
+XCALIBRSCANS	XCalibrScans	en	MANGA	false	xcalibrscans.com	site.mangareader.en.XCalibrScans
+YDCOMICS	YdComics	en	MANGA	true	yd-comics.com	site.mangareader.en.YdComics
+ZAHARD	Zahard	en	MANGA	true	zahard.xyz	site.mangareader.en.Zahard
+ASIALOTUSS	AsiaLotuss	es	MANGA	false	asialotuss.com	site.mangareader.es.AsiaLotuss
+BYMICHIBY	Bymichiby	es	HENTAI	false	bymichiby.com	site.mangareader.es.Bymichiby
+CARTELDEMANHWAS	Cartel De Manhwas	es	MANGA	true	cartelmanhwas.net	site.mangareader.es.CartelDeManhwas
+CATHARSISFANTASY	CatharsisFantasy	es	MANGA	true	catharsisfantasy.com	site.mangareader.es.CatharsisFantasy
+CATHARSISWORLD	CatharsisWorld	es	MANGA	true	catharsisworld.dig-it.info	site.mangareader.es.CatharsisWorld
+DOUJINS	Doujins.lat	es	HENTAI	true	doujins.lat	site.mangareader.es.Doujins
+DTUPSCAN	DtupScan	es	MANGA	false	dtupscan.com	site.mangareader.es.DtupScan
+GREMORYMANGAS	GremoryMangas	es	MANGA	true	gremorymangas.com	site.mangareader.es.GremoryMangas
+HENTAIREADER	HentaiReader	es	HENTAI	false	hentaireader.org	site.mangareader.es.HentaiReader
+INARIMANGA	InariManga	es	MANGA	true	clubinari.org	site.mangareader.es.InariManga
+INARIPIKAV	InariPikav	es	MANGA	true	clubinari.org	site.mangareader.es.InariPikav
+LECTORHENTAI	LectorHentai	es	HENTAI	false	lectorhentai.com	site.mangareader.es.LectorHentai
+MANGASHIINA	MangaMukai.com	es	MANGA	false	mangamukai.com	site.mangareader.es.MangaShiina
+MANGATV	MangaTv	es	MANGA	false	www.mangatv.net	site.mangareader.es.MangaTv
+MIAUSCAN	LectorMiau	es	MANGA	false	leemiau.com	site.mangareader.es.MiauScan
+RAGNASCAN	RagnaScan	es	MANGA	true	ragnascan.com	site.mangareader.es.RagnaScan
+RAIKISCAN	RaikiScan	es	MANGA	false	raikiscan.com	site.mangareader.es.Raikiscan
+SENPAIEDICIONES	SenpaiEdiciones	es	MANGA	true	senpaiediciones.com	site.mangareader.es.Senpaiediciones
+SHADOWMANGAS	ShadowMangas	es	MANGA	false	shadowmangas.com	site.mangareader.es.Shadowmangas
+SKYMANGAS	SkyMangas	es	MANGA	true	skymangas.com	site.mangareader.es.SkyMangas
+TECNOSCANN	TecnoScann	es	MANGA	true	tecnoscann.com	site.mangareader.es.TecnoScann
+TENKAISCAN	TenkaiScan	es	HENTAI	true	falcoscan.net	site.mangareader.es.TenkaiScan
+TRADUCCIONESMOONLIGHT	TraduccionesMoonlight	es	HENTAI	false	traduccionesmoonlight.com	site.mangareader.es.TraduccionesMoonlight
+TRESDAOS	Tresdaos	es	MANGA	false	threedaos.zdrz.xyz	site.mangareader.es.Tresdaos
+TU_MANHWAS	TuManhwas.com	es	MANGA	false	tumanhwas.com	site.mangareader.es.TuManhwas
+UKIYOTOON	UkiyoToon	es	MANGA	true	nakamatoon.com	site.mangareader.es.UkiyoToon
+BANANASCAN	BananaScan	fr	MANGA	true	banana-scan.com	site.mangareader.fr.BananaScan
+ETHERALRADIANCE	EtheralRadiance	fr	MANGA	true	www.etheralradiance.eu	site.mangareader.fr.EtheralRadiance
+JAPSCANSFR	JapScans.fr	fr	MANGA	true	japscans.fr	site.mangareader.fr.JapScansFR
+LELMANGA	LelManga	fr	MANGA	false	www.lelmanga.com	site.mangareader.fr.LelManga
+LUNARHENTAI	GloryScans	fr	MANGA	true	gloryscans.fr	site.mangareader.fr.LunarHentai
+LUNARSCANS	LunarScans	fr	MANGA	true	lunarscans.fr	site.mangareader.fr.LunarScans
+MANGASSCANS	MangasScans	fr	MANGA	false	mangas-scans.com	site.mangareader.fr.MangasScans
+PANTHEONSCAN_FR	PantheonScan.fr	fr	MANGA	true	www.pantheon-scan.fr	site.mangareader.fr.PantheonScanFr
+PORNHWASCANS	PornhwaScans	fr	MANGA	true	pornhwascans.fr	site.mangareader.fr.PornhwaScans
+REVOLUTIONSCANTRAD	RevolutionScantrad	fr	MANGA	true	www.revolutionscantrad.com	site.mangareader.fr.RevolutionScantrad
+RIMUSCANS	RimuScans	fr	MANGA	false	rimuscans.com	site.mangareader.fr.RimuScans
+SUSHISCAN	SushiScan.Net	fr	MANGA	true	sushiscan.net	site.mangareader.fr.SushiScan
+SUSHISCANFR	SushiScan.fr	fr	MANGA	false	sushiscan.fr	site.mangareader.fr.SushiScanFR
+VFSCAN	VfScan	fr	MANGA	true	www.vfscan.net	site.mangareader.fr.VfScan
+XXXREVOLUTIONSCANTRAD	Xxx.RevolutionScantrad	fr	HENTAI	true	xxx.revolutionscantrad.com	site.mangareader.fr.XxxRevolutionScantrad
+AINZSCANS	AinzScans	id	MANGA	false	ainzscans.net	site.mangareader.id.AinzScans
+ALCEASCAN	AlceaScan	id	MANGA	true	alceacomic.my.id	site.mangareader.id.AlceaScan
+ALTERKAISCANS	AlterkaiScans	id	MANGA	false	alterkaiscans.my.id	site.mangareader.id.AlterkaiScans
+APKOMIK	Apkomik	id	MANGA	false	apkomik.cc	site.mangareader.id.Apkomik
+COMIC21	Comic21	id	MANGA	true	comic21.me	site.mangareader.id.Comic21
+COMICASO	Comicaso	id	MANGA	false	comicaso.xyz	site.mangareader.id.Comicaso
+COSMIC_SCANS	CosmicScans.id	id	MANGA	false	cosmic345.co	site.mangareader.id.CosmicScans
+DOJING	Dojing	id	HENTAI	false	dojing.net	site.mangareader.id.Dojing
+DOUJINDESURIP	DoujinDesu.click	id	HENTAI	false	doujindesu.asia	site.mangareader.id.DoujinDesuRip
+DOUJINKU	DoujinKu	id	HENTAI	false	doujinku.org	site.mangareader.id.DoujinKu
+DUNIAKOMIK	DuniaKomik	id	HENTAI	true	duniakomik.org	site.mangareader.id.Duniakomik
+FUTARI	Futari	id	MANGA	false	futari.info	site.mangareader.id.Futari
+IZANAMISCANS	IzanamiScans	id	MANGA	false	izanamiscans.my.id	site.mangareader.id.IzanamiScans
+KANZENIN	Kanzenin	id	HENTAI	false	kanzenin.info	site.mangareader.id.Kanzenin
+KATAKOMIK	KataKomik	id	MANGA	false	katakomik.my.id	site.mangareader.id.KataKomik
+KIRYUU	Kiryuu	id	MANGA	false	kiryuu02.com	site.mangareader.id.KiryuuParser
+KOFISCANS	KofiScans	id	MANGA	false	isekaikomik.com	site.mangareader.id.KofiScans
+KOMBATCH	KomBatch	id	HENTAI	false	kombatch.cc	site.mangareader.id.KomBatch
+KOMIKAV	KomikAv	id	MANGA	true	komikav.net	site.mangareader.id.KomikAvParser
+KOMIKCAST	KomikCast	id	MANGA	false	komikcast.li	site.mangareader.id.Komikcast
+KOMIKDEWASA_ONLINE	KomikDewasa.Online	id	HENTAI	false	komikdewasa.art	site.mangareader.id.KomikDewasa
+KOMIKDEWASA	komikRemaja.icu	id	HENTAI	false	komikremaja.icu	site.mangareader.id.KomikDewasaParser
+KOMIKGO	KomikGo	id	HENTAI	false	komikgo.xyz	site.mangareader.id.KomikGo
+KOMIKINDO_MOE	KomikIndo.org	id	HENTAI	true	komikindo.ch	site.mangareader.id.KomikIndo
+KOMIKINDO	KomikIndo	id	MANGA	false	komiksin.id	site.mangareader.id.KomikIndoParser
+KOMIKLOKALCFD	KomikLokal.mom	id	HENTAI	true	komikmu.icu	site.mangareader.id.KomiklokalCfd
+KOMIKLOKAL	KomikLokal	id	MANGA	true	komikmu.top	site.mangareader.id.KomikLokalParser
+KOMIKLOVERS	KomikLovers	id	MANGA	true	komiklovers.com	site.mangareader.id.KomikLovers
+KOMIKMAMA	KomikMama	id	MANGA	false	komikmama.lat	site.mangareader.id.KomikMama
+KOMIKPIX	KomikPix	id	HENTAI	true	komikpix.com	site.mangareader.id.KomikPix
+KOMIKPOI	KomikPoi	id	HENTAI	false	komikpoi.com	site.mangareader.id.KomikPoi
+KOMIKSAN	KomikSan	id	MANGA	true	komiksan.link	site.mangareader.id.KomikSan
+KOMIKSAY	KomikSay	id	MANGA	true	komiksay.info	site.mangareader.id.KomikSay
+KOMIKSTATION	KomikStation	id	MANGA	false	komikstation.org	site.mangareader.id.Komikstation
+KOMIKTAP	KomikTap	id	HENTAI	false	komiktap.info	site.mangareader.id.KomikTapParser
+KOMIKU	Komiku	id	MANGA	false	komiku.org	site.mangareader.id.Komiku
+KYUMIK	Kyumik	id	HENTAI	true	kyumik.com	site.mangareader.id.Kyumik
+LIANSCANS	LianScans	id	HENTAI	false	www.lianscans.com	site.mangareader.id.Lianscans
+MANGADOP	MangaDop	id	HENTAI	false	mangadop.net	site.mangareader.id.Mangadop
+MANGAKITA	MangaKita	id	MANGA	false	mangakita.id	site.mangareader.id.MangakKita
+MANGAKYO	MangaKyo	id	MANGA	false	mangakyo.vip	site.mangareader.id.Mangakyo
+MANGASHIRO	MangaShiro	id	MANGA	true	mangashiro.me	site.mangareader.id.MangaShiro
+MANGASUSUKU	MangaSusuku	id	HENTAI	false	mangasusuku.com	site.mangareader.id.MangaSusuku
+MANGATALE	MangaTale	id	MANGA	true	ikiru.one	site.mangareader.id.MangaTaleParser
+MANGAYARO	MangaYaro	id	MANGA	false	mangayaro.id	site.mangareader.id.Mangayaro
+MANHWADESU	ManhwaDesu	id	HENTAI	false	manhwadesu.asia	site.mangareader.id.ManhwadesuParser
+MANHWAINDOICU	KomikCinta	id	HENTAI	false	komikdewasa.art	site.mangareader.id.ManhwaIndoIcu
+MANHWAINDO	ManhwaIndo	id	MANGA	false	manhwaindo.one	site.mangareader.id.ManhwaIndoParser
+MANHWAKU	Manhwaku	id	MANGA	false	manhwaku.id	site.mangareader.id.Manhwaku
+MANHWALAND	ManhwaLand.vip	id	HENTAI	false	www.manhwaland.baby	site.mangareader.id.ManhwaLand
+MANHWALAND_INK	ManhwaLand.ink	id	HENTAI	false	manhwaland.asia	site.mangareader.id.ManhwaLandInk
+MANHWALIST_ORG	ManhwaList.org	id	MANGA	false	isekaikomik.com	site.mangareader.id.ManhwaListOrg
+MANHWALIST	ManhwaList	id	MANGA	false	manhwalist.xyz	site.mangareader.id.ManhwalistParser
+MANHWAPLUS	ManhwaPlus	id	HENTAI	true	manhwablue.com	site.mangareader.id.ManhwaPlus
+MASTERKOMIK	Tenshi	id	MANGA	false	tenshi01.id	site.mangareader.id.MasterKomik
+MIHENTAI	MiHentai	id	HENTAI	false	mihentai.com	site.mangareader.id.MiHentai
+MONZEEKOMIK	MonzeeKomik	id	MANGA	false	monzee01.my.id	site.mangareader.id.MonzeeKomik
+NATSU	Natsu	id	MANGA	false	natsu.id	site.mangareader.id.Natsu
+NGOMIK	Ngomik	id	MANGA	false	ngomik.mom	site.mangareader.id.Ngomik
+NOROMAX	Noromax	id	MANGA	false	noromax01.my.id	site.mangareader.id.Noromax
+OTSUGAMI	Otsugami	id	MANGA	true	otsugami.id	site.mangareader.id.Otsugami
+SEKAIKOMIK	SekaiKomik	id	MANGA	false	sekaikomik.mom	site.mangareader.id.SekaikomikParser
+SEKTEDOUJIN	SekteDoujin	id	HENTAI	false	sektedoujin.cc	site.mangareader.id.Sektedoujin
+SHEAKOMIK	SheaKomik	id	MANGA	true	sheakomik.com	site.mangareader.id.Sheakomik
+SHIRAKAMI	Shirakami	id	MANGA	false	shirakami.xyz	site.mangareader.id.Shirakami
+SIIKOMIK	SiiKomik	id	MANGA	true	siikomik.fun	site.mangareader.id.SiiKomik
+SIRENKOMIK	SirenKomik	id	MANGA	false	sirenkomik.xyz	site.mangareader.id.SirenKomik
+SOULSCANS	SoulScans	id	MANGA	false	soulscans.my.id	site.mangareader.id.SoulScans
+TUKANGKOMIK	Tukang Komik	id	MANGA	false	tukangkomik.co	site.mangareader.id.Tukangkomik
+WARUNGKOMIK	WarungKomik	id	MANGA	true	warungkomik.com	site.mangareader.id.WarungKomik
+WESTMANGA	WestManga	id	MANGA	true	westmanga.me	site.mangareader.id.WestmangaParser
+YUMEKOMIK	YumeKomik	id	MANGA	false	yumekomik.com	site.mangareader.id.YumeKomik
+YURILAB	YuriLab	id	HENTAI	false	yurilabs.my.id	site.mangareader.id.YuriLab
+WALPURGISCAN	WalpurgiScan	it	MANGA	false	www.walpurgiscan.it	site.mangareader.it.Walpurgiscan
+WITCOMICS	WitComics	it	MANGA	true	www.witcomics.net	site.mangareader.it.WitComics
+MANGAJP	MangaJp	ja	MANGA	false	mangajp.top	site.mangareader.ja.MangaJp
+MANGAMATE	MangaMate	ja	MANGA	false	manga-mate.org	site.mangareader.ja.MangaMate
+RAWKUMA	Rawkuma	ja	MANGA	true	old.rawkuma.net	site.mangareader.ja.Rawkuma
+SKANLACJEFENIKSY	SkanlacjeFeniksy	pl	MANGA	false	skanlacje-feniksy.pl	site.mangareader.pl.SkanlacjeFeniksy
+DEMONSECT	DemonSect	pt	MANGA	false	seitacelestial.com	site.mangareader.pt.DemonSect
+DISKUSSCAN	DiskusScan	pt	MANGA	true	diskusscan.online	site.mangareader.pt.DiskusScan
+FRANXXMANGAS	FranxxMangas	pt	MANGA	true	franxxmangas.net	site.mangareader.pt.FranxxMangas
+IRISSCANLATOR	IrisScanlator	pt	MANGA	false	irisscanlator.com.br	site.mangareader.pt.IrisScanlator
+MANGASCHAN	MangasChan	pt	MANGA	true	mangaschan.net	site.mangareader.pt.MangasChan
+MANGASONLINE	MangasOnline	pt	MANGA	true	mangasonline.cc	site.mangareader.pt.MangasOnline
+ORIGAMIORPHEANS	Origami Orpheans	pt	MANGA	false	origami-orpheans.com	site.mangareader.pt.Origamiorpheans
+POINTZEROTOONS	PointZero Toons	pt	MANGA	false	pointzerotoons.com	site.mangareader.pt.PointZeroToons
+SILENCESCAN	SilenceScan	pt	HENTAI	false	silencescan.com.br	site.mangareader.pt.Silencescan
+SSSSCANLATOR	YomuComics	pt	MANGA	false	yomucomics.com	site.mangareader.pt.SssScanlator
+TSUNDOKU	Tsundoku	pt	MANGA	false	tsundoku.com.br	site.mangareader.pt.Tsundoku
+DOUJIN69	Doujin69	th	HENTAI	false	doujin69.com	site.mangareader.th.Doujin69
+DRAGONMANGA	DragonManga	th	HENTAI	false	www.dragon-manga.com	site.mangareader.th.DragonManga
+ECCHIDOUJIN	EcchiDoujin	th	HENTAI	false	ecchi-doujin.com	site.mangareader.th.EcchiDoujin
+INUMANGA	InuManga	th	MANGA	false	www.inu-manga.com	site.mangareader.th.InuManga
+LAMIMANGA	LamiManga	th	MANGA	false	mangalami.com	site.mangareader.th.LamiManga
+MAFIAMANGA	MafiaManga	th	MANGA	false	mafia-manga.com	site.mangareader.th.MafiaManga
+MAKIMAAAAA	Makimaaaaa	th	MANGA	false	makimaaaaa.com	site.mangareader.th.Makimaaaaa
+MANGA168	Manga168	th	HENTAI	false	manga168.net	site.mangareader.th.Manga168
+MANGA689	Manga689	th	MANGA	false	manga689.com	site.mangareader.th.Manga689
+MANGAKIMI	MangaKimi	th	MANGA	false	www.mangakimi.com	site.mangareader.th.MangaKimi
+MANGAMOONS	MangaMoons	th	MANGA	true	manga-moons.net	site.mangareader.th.MangaMoons
+NTRMANGA	NtrManga	th	HENTAI	false	www.ntr-manga.com	site.mangareader.th.NtrManga
+POPSMANGA	PopsManga	th	MANGA	false	popsmanga.com	site.mangareader.th.PopsManga
+REAPERTRANS	ReaperTrans	th	MANGA	false	reapertrans.com	site.mangareader.th.ReaperTrans
+SODSAIME	สดใสเมะ	th	MANGA	false	www.xn--l3c0azab5a2gta.com	site.mangareader.th.Sodsaime
+SOMANGA	SoManga	th	MANGA	true	so-manga.com	site.mangareader.th.SoManga
+TANUKIMANGA	TanukiManga	th	MANGA	false	www.tanuki-manga.com	site.mangareader.th.TanukiManga
+THAIMANGA	ThaiManga	th	MANGA	false	www.thaimanga.net	site.mangareader.th.ThaiManga
+TOOMTAMMANGA	ToomtamManga	th	HENTAI	false	toomtam-manga.com	site.mangareader.th.ToomtamManga
+TOONHUNTER	ToonHunter	th	MANGA	false	toonhunter.com	site.mangareader.th.ToonHunterParser
+ADONISFANSUB	AdonisFansub	tr	MANGA	false	manga.adonisfansub.com	site.mangareader.tr.AdonisFansub
+ADUMANGA	AduManga	tr	MANGA	false	adumanga.com	site.mangareader.tr.AduManga
+AFRODITSCANS	AfroditScans	tr	MANGA	true	afroditscans.com	site.mangareader.tr.AfroditScans
+ALUCARDSCANS	AlucardScans	tr	MANGA	true	alucardscans.com	site.mangareader.tr.AlucardScans
+ARCURAFANSUB	ArcuraFansub	tr	HENTAI	false	arcurafansub.com	site.mangareader.tr.ArcuraFansub
+ASEMIFANSUB	AsemiFansub	tr	MANGA	false	asemifansub.com	site.mangareader.tr.AsemiFansub
+ATHENAMANGA	AthenaManga	tr	MANGA	false	athenamanga.com	site.mangareader.tr.AthenaManga
+AYATOON	AyaToon	tr	MANGA	false	ayatoon.com	site.mangareader.tr.Ayatoon
+CULTURESUBS	CultureSubs	tr	MANGA	true	culturesubs.com	site.mangareader.tr.CultureSubs
+GAFELAND	Gafeland	tr	MANGA	false	www.gafeland.com	site.mangareader.tr.Gafeland
+GAIATOON	GaiaToon	tr	MANGA	false	gaiatoon.com	site.mangareader.tr.GaiaToon
+GOLGEBAHCESI	GolgeBahcesi	tr	MANGA	false	golgebahcesi.com	site.mangareader.tr.Golgebahcesi
+HYPERIONSCANS	SeraphManga	tr	MANGA	true	www.seraphmanga.com	site.mangareader.tr.HyperionScans
+MANGACIM	Mangacim	tr	MANGA	true	mangacim.com.tr	site.mangareader.tr.Mangacim
+MANGACIX	Mangacix	tr	MANGA	false	mangacix.com	site.mangareader.tr.Mangacix
+MANGAEFENDISI	MangaEfendisi	tr	MANGA	false	mangaefendisi.net	site.mangareader.tr.Mangaefendisi
+MANGAKAZANI	MangaKazani	tr	MANGA	true	mangakazani.com	site.mangareader.tr.MangaKazani
+MANGAKINGS	MangaKings	tr	MANGA	false	mangakings.com.tr	site.mangareader.tr.MangaKings
+MANGAKOLEJI	MangaKoleji	tr	MANGA	false	mangakoleji.com	site.mangareader.tr.MangaKoleji
+MANGAOKUTR	MangaOkuTr	tr	MANGA	false	mangaokutr.com	site.mangareader.tr.Mangaokutr
+MANGASIGINAGI	MangaSiginagi	tr	MANGA	true	mangasiginagi.com	site.mangareader.tr.MangaSiginagi
+MERLINSCANS	MerlinScans	tr	MANGA	false	merlinscans.com	site.mangareader.tr.MerlinScans
+MOONDAISY_SCANS	MoonDaisyScans	tr	HENTAI	false	moondaisyscans.biz	site.mangareader.tr.MoonDaisyScans
+NIRVANAMANGA	NirvanaManga	tr	MANGA	false	nirvanamanga.com	site.mangareader.tr.NirvanaManga
+NOXSCANS	NoxScans	tr	MANGA	true	www.noxscans.com	site.mangareader.tr.NoxScans
+NYXMANGA	NyxManga	tr	MANGA	true	nyxmanga.com	site.mangareader.tr.NyxManga
+PATIMANGA	PatiManga	tr	MANGA	false	www.patimanga.com	site.mangareader.tr.PatiManga
+PRUNUSSCANS	PrunusScans	tr	MANGA	true	prunusscans.com	site.mangareader.tr.PrunusScans
+RAINDROPTEAMFAN	Raindrop Fansub	tr	MANGA	false	www.raindropteamfan.com	site.mangareader.tr.Raindropteamfan
+ROBINMANGA	RobinManga	tr	MANGA	true	www.guildknives.com	site.mangareader.tr.RobinManga
+SEREINSCAN	SereinScan	tr	MANGA	false	sereinscan.com	site.mangareader.tr.SereinScan
+SHIJIESCANS	ShijieScans	tr	MANGA	false	shijiescans.com	site.mangareader.tr.ShijieScans
+SUMMERTOON	SummerToon	tr	MANGA	false	summertoon.co	site.mangareader.tr.SummerToon
+TAROTSCANS	TarotScans	tr	MANGA	false	www.tarotscans.com	site.mangareader.tr.TarotScans
+TEMPESTFANSUBNET	tempestmangas.com	tr	MANGA	false	tempestfansub.net	site.mangareader.tr.TempestFansubNet
+TEMPESTFANSUB	TempestFansub.Com	tr	MANGA	true	tempestscans.net	site.mangareader.tr.TempestfansubParser
+TEMPESTSCANS	TempestScans	tr	MANGA	false	adumanga.com	site.mangareader.tr.TempestScans
+ZENITHSCANS	ZenithScans	tr	MANGA	false	zenithscans.com	site.mangareader.tr.ZenithScans
+MANGAWORLD	MangaWorld	it	MANGA	false	mangaworld.ac	site.mangaworld.it.MangaWorld
+MANGAWORLDADULT	MangaWorldAdult	it	MANGA	false	mangaworldadult.net	site.mangaworld.it.MangaWorldAdult
+ONMA	Onma	ar	MANGA	true	onma.me	site.mmrcms.ar.Onma
+BANANASCAN_COM	BananaScan.Com	en	MANGA	false	bananascans.com	site.mmrcms.en.BananaScan
+READCOMICSONLINE	ReadComicsOnline.ru	en	COMICS	false	readcomicsonline.ru	site.mmrcms.en.ReadComicsOnline
+ANZMANGASHD	AnzMangasHd	es	MANGA	false	www.anzmangashd.com	site.mmrcms.es.AnzMangasHd
+MANGADOOR	MangaDoor	es	MANGA	true	mangadoor.com	site.mmrcms.es.MangaDoor
+BENTOSCAN	BentoScan	fr	MANGA	true	bentoscan.com	site.mmrcms.fr.BentoScan
+FRSCANSCOM	FrScans.com	fr	MANGA	true	frscans.com	site.mmrcms.fr.FrScansCom
+JPMANGAS	JpMangas	fr	MANGA	true	jpmangas.xyz	site.mmrcms.fr.JpMangas
+JPSCANVF	LireScanVf.com	fr	MANGA	true	lirescanvf.com	site.mmrcms.fr.JpScanVf
+MANGA_SCAN	MangaScan	fr	MANGA	true	mangascan-fr.net	site.mmrcms.fr.MangaScan
+SCANMANGA	ScanManga	fr	MANGA	true	scan-manga.me	site.mmrcms.fr.ScanManga
+SCANMANGAVF_WS	ScanMangaVf.ws	fr	MANGA	true	scanmanga-vf.me	site.mmrcms.fr.ScanMangaVfWs
+SCANVF	ScanVf	fr	MANGA	false	www.scan-vf.net	site.mmrcms.fr.ScanVf
+KOMIKID	KomikId	id	MANGA	true	komiku.org	site.mmrcms.id.KomikId
+MANGAID	MangaId	id	MANGA	true	mangaid.click	site.mmrcms.id.Mangaid
+MANGA_DENIZI	MangaDenizi	tr	MANGA	false	www.mangadenizi.net	site.mmrcms.tr.MangaDenizi
+MANGA4LIFE	Manga4Life	en	MANGA	true	manga4life.com	site.nepnep.en.Manga4Life
+MANGASEE	MangaSee	en	MANGA	true	mangasee123.com	site.nepnep.en.MangaSee
+BERSERKSCAN	BerserkScan	fr	MANGA	false	berserkscan.com	site.onemanga.fr.BerserkScan
+BLUELOCKSCAN	BlueLockScan	fr	MANGA	false	bluelockscan.com	site.onemanga.fr.BlueLockScan
+CENTURYBOYS20TH	20ThCenturyBoys	fr	MANGA	true	20thcenturyboys.fr	site.onemanga.fr.CenturyBoys20Th
+CHAINSAWMANSCAN	ChainsawManScan	fr	MANGA	false	chainsawman-scan.com	site.onemanga.fr.ChainsawManScan
+DANDADAN	Dandadan	fr	MANGA	false	dandadan.fr	site.onemanga.fr.Dandadan
+DEMONSLAYERSCAN	DemonSlayerScan	fr	MANGA	false	demonslayerscan.com	site.onemanga.fr.DemonSlayerScan
+DRSTONE	DrStone	fr	MANGA	false	drstone.fr	site.onemanga.fr.DrStone
+FIREFORCE	FireForce	fr	MANGA	false	fireforce.fr	site.onemanga.fr.FireForce
+HAIKYUU	Haikyuu	fr	MANGA	false	haikyuu.fr	site.onemanga.fr.Haikyuu
+HELLSPARADISESCAN	HellsParadiseScan	fr	MANGA	false	hellsparadisescan.com	site.onemanga.fr.HellsParadiseScan
+HUNTERXHUNTERSCAN	HunterXHunterScan	fr	MANGA	false	hunterxhunterscan.com	site.onemanga.fr.HunterXHunterScan
+KAIJUNO8	KaijuNo8	fr	MANGA	true	kaijuno8.fr	site.onemanga.fr.KaijuNo8
+KINGDOMSCAN	KingdomScan	fr	MANGA	false	kingdomscan.com	site.onemanga.fr.KingdomScan
+MASHLESCAN	MashleScan	fr	MANGA	false	mashlescan.fr	site.onemanga.fr.MashleScan
+MYHEROACADEMIASCAN	MyHeroacAdemiaScan	fr	MANGA	false	myheroacademiascan.com	site.onemanga.fr.MyHeroacAdemiaScan
+ONEPIECESCAN	OnePieceScan	fr	MANGA	false	onepiecescan.fr	site.onemanga.fr.OnePieceScan
+ONEPUNCHMANSCAN	OnePunchManScan	fr	MANGA	false	onepunchmanscan.com	site.onemanga.fr.OnePunchManScan
+OSHINOKO	OshiNoKo	fr	MANGA	false	oshinoko.fr	site.onemanga.fr.OshiNoKo
+SAKAMOTODAYS	SakamotoDays	fr	MANGA	false	sakamotodays.fr	site.onemanga.fr.SakamotoDays
+SCANBORUTO	ScanBoruto	fr	MANGA	false	scanboruto.fr	site.onemanga.fr.ScanBoruto
+SCANJUJUTSUKAISEN	ScanJujutsuKaisen	fr	MANGA	false	scanjujutsukaisen.com	site.onemanga.fr.ScanJujutsuKaisen
+SNKSCAN	SnkScan	fr	MANGA	false	snkscan.com	site.onemanga.fr.SnkScan
+TOKYOREVENGERS	TokyoRevengers	fr	MANGA	false	tokyorevengers.fr	site.onemanga.fr.TokyoRevengers
+VINLANDSAGA	VinlandSaga	fr	MANGA	false	vinlandsaga.fr	site.onemanga.fr.VinlandSaga
+OTAKUSAN_EN	Otaku Sanctuary (EN)	en	MANGA	true	otakusan.me	site.otakusanctuary.en.OtakusanEn
+OTAKUSAN_VI	Otaku Sanctuary (VN)	vi	MANGA	true	otakusan.me	site.otakusanctuary.vi.OtakusanVi
+FMTEAM	FmTeam	fr	MANGA	false	fmteam.fr	site.pizzareader.fr.FmTeam
+HNISCANTRAD	HniScantrad	fr	MANGA	false	hni-scantrad.net	site.pizzareader.fr.HniScantrad
+GTOTHEGREATSITE	GtoTheGreatSite	it	MANGA	false	reader.gtothegreatsite.net	site.pizzareader.it.GtoTheGreatSite
+HASTATEAM	HastaTeamDdt	it	MANGA	false	ddt.hastateam.com	site.pizzareader.it.HastaTeam
+HASTATEAM_READER	HastaTeamReader	it	MANGA	false	reader.hastateam.com	site.pizzareader.it.HastaTeamReader
+LUPITEAM	LupiTeam	it	MANGA	false	lupiteam.net	site.pizzareader.it.LupiTeam
+PHOENIXSCANS	PhoenixScans	it	MANGA	false	www.phoenixscans.com	site.pizzareader.it.PhoenixScans
+TUTTOANIMEMANGA	TuttoAnimeManga	it	MANGA	false	tuttoanimemanga.net	site.pizzareader.it.TuttoAnimeManga
+BRMANGAS	BrMangas	pt	MANGA	true	www.brmangas.net	site.pt.BrMangas
+LERMANGA	LerManga	pt	MANGA	true	lermanga.org	site.pt.LerManga
+LERMANGAONLINE	LerMangaOnline	pt	MANGA	true	lermangaonline.com.br	site.pt.LerMangaOnline
+RANDOMSCANS	LuratoonScan	pt	MANGA	true	luratoons.net	site.pt.LuratoonScansParser
+MANGAONLINE	MangaOnline.biz	pt	MANGA	false	mangaonline.biz	site.pt.MangaOnline
+MEDIOCRETOONS	MediocreToons	pt	MANGA	false	mediocretoons.com	site.pt.MediocreToons
+MUITOHENTAI	MuitoHentai	pt	HENTAI	false	www.muitohentai.com	site.pt.MuitoHentai
+ONEPIECEEX	OnePieceEx	pt	MANGA	true	onepieceex.net	site.pt.OnePieceEx
+SUSSYSCAN	SussyScan	pt	MANGA	false	sussytoons.wtf	site.pt.SussyScan
+YUGENMANGAS	YugenApp	pt	MANGA	false	yugenmangasbr.voblog.xyz	site.pt.YugenMangas
+ACOMICS	AComics	ru	COMICS	true	acomics.ru	site.ru.AComics
+COMX	Com-X	ru	COMICS	false	com-x.life|comx.life	site.en.ComXParser
+DESUME	Desu	ru	MANGA	false	x.desu.city|desu.city|desu.work|desu.store|desu.win	site.ru.DesuMeParser
+ALLHENTAI	AllHentai	ru	HENTAI	false	20.allhen.online|z.ahen.me|24.allhen.online|2023.allhen.online	site.ru.grouple.AllHentaiParser
+MINTMANGA	MintManga	ru	MANGA	false	2.mintmanga.one|24.mintmanga.one|mintmanga.live|mintmanga.com	site.ru.grouple.MintMangaParser
+READMANGA_RU	ReadManga	ru	MANGA	false	a.zazaza.me|3.readmanga.ru	site.ru.grouple.ReadmangaParser
+SEIMANGA	SeiManga	ru	MANGA	false	1.seimanga.me|seimanga.me	site.ru.grouple.SeiMangaParser
+SELFMANGA	SelfManga	ru	OTHER	false	selfmanga.live	site.ru.grouple.SelfMangaParser
+USAGI	Usagi	ru	MANGA	false	web.usagi.one	site.ru.grouple.UsagiParser
+MANGA_WTF	MangaWtf	ru	MANGA	false	manga.wtf	site.ru.MangaWtfParser
+HENCHAN	Хентай-тян	ru	HENTAI	false	x5.h-chan.me|xxxx.henchan.pro|xxl.hentaichan.live|xxx.henchan.pro|y.hentaichan.live|xx.hentaichan.live|x.henchan.pro|hentaichan.live	site.ru.multichan.HenChanParser
+MANGACHAN	Манга-тян	ru	MANGA	false	manga-chan.me	site.ru.multichan.MangaChanParser
+YAOICHAN	Яой-тян	ru	MANGA	false	v9.yaoi-chan.me|v10.yaoi-chan.me|v3.yaoi-chan.me|v2.yaoi-chan.me|v1.yaoi-chan.me|yaoi-chan.me	site.ru.multichan.YaoiChanParser
+NUDEMOON	Nude-Moon	ru	HENTAI	false	b.nude-moon.fun|nude-moon.org|nude-moon.net	site.ru.NudeMoonParser
+REMANGA	Реманга	ru	MANGA	false	remanga.org|реманга.орг	site.ru.RemangaParser
+HENTAILIB	HentaiLib	ru	HENTAI	true	v1.hentailib.org|hentailib.me	site.ru.rulib.HentaiLibParser
+MANGALIB	MangaLib	ru	MANGA	false	mangalib.org|mangalib.me	site.ru.rulib.MangaLibParser
+YAOILIB	SlashLib	ru	MANGA	false	v2.slashlib.me	site.ru.rulib.SlashLibParser
+WAMANGA	WaManga	ru	MANGA	false	wamanga.ru	site.ru.WaMangaParser
+ZENMANGA	ZenManga	ru	MANGA	true	inkstory.me	site.ru.ZenMangaParser
+MANGAFR	MangaFr	fr	MANGA	false	www.mangafr.org	site.scan.fr.MangaFr
+SCANTRAD	ScanTrad	fr	MANGA	false	scan-trad.com	site.scan.fr.ScanTrad
+SCANVFORG	ScanVf.org	fr	MANGA	false	scanvf.org	site.scan.fr.ScanVfOrg
+MANGAITALIA	MangaItalia	it	MANGA	false	mangaita.io	site.scan.it.MangaItalia
+SCANITA	ScanIta.org	it	MANGA	false	scanita.org	site.scan.it.ScanIta
+MANGABR	MangaBr	pt	MANGA	false	mangabr.net	site.scan.pt.MangaBr
+MANGATERRA	MangaTerra	pt	MANGA	false	manga-terra.com	site.scan.pt.MangaTerra
+GUFENGMH	Gufengmh	zh	MANGA	true	www.gufengmh.com	site.sinmh.zh.Gufengmh
+YKMH	Ykmh	zh	MANGA	false	www.ykmh.net	site.sinmh.zh.Ykmh
+ELDERMANGA	Elder Manga	tr	MANGA	false	eldermanga.com	site.tr.ElderManga
+ELECEEDTURKIYE	Eleceed Türkiye	tr	MANGA	false	eleceedturkiye.com|www.eleceedturkiye.com	site.tr.EleceedTurkiye
+MANGAAY	MangaAy	tr	MANGA	false	manga-ay.com	site.tr.MangaAy
+SADSCANS	SadScans	tr	MANGA	false	sadscans.com	site.tr.SadScans
+TENSHIMANGA	Tenshi Manga	tr	MANGA	false	tenshimanga.com	site.tr.TenshiManga
+TRWEBTOON	TrWebtoon	tr	MANGA	false	trwebtoon.com	site.tr.TrWebtoon
+UZAYMANGA	Uzay Manga	tr	MANGA	false	uzaymanga.com	site.tr.UzayManga
+HENTAIUKR	HentaiUkr	uk	HENTAI	false	hentaiukr.com	site.uk.HentaiUkrParser
+HONEYMANGA	HoneyManga	uk	MANGA	false	honey-manga.com.ua	site.uk.HoneyMangaParser
+MANGAINUA	MANGA/in/UA	uk	MANGA	false	manga.in.ua	site.uk.MangaInUaParser
+BLOGTRUYEN	Blog Truyện	vi	MANGA	true	blogtruyenmoi.com	site.vi.BlogTruyenParser
+BLOGTRUYENVN	BlogTruyen.vn (Unofficial)	vi	MANGA	true	blogtruyenvn.org|blogtruyenvn.com	site.vi.BlogTruyenVN
+CMANGA	CManga	vi	MANGA	false	cmangax6.com	site.vi.CMangaParser
+CUUTRUYEN	Cứu Truyện	vi	MANGA	false	cuutruyen.net|nettrom.com|hetcuutruyen.net|nettrom.com|cuutruyen5c844.site	site.vi.CuuTruyenParser
+DAMCONUONG	Dâm Cô Nương	vi	HENTAI	false	damconuong.co	site.vi.DamCoNuong
+DUALEOTRUYEN	Dưa Leo Truyện	vi	HENTAI	false	dualeotruyenev.com	site.vi.DuaLeoTruyen
+GOCTRUYENTRANH	Góc Truyện Tranh	vi	MANGA	false	goctruyentranh.net	site.vi.GocTruyenTranh
+GOCTRUYENTRANHVUI	Góc Truyện Tranh Vui	vi	MANGA	false	goctruyentranhvui17.com	site.vi.GocTruyenTranhVui
+HANGTRUYEN	Hang Truyện	vi	MANGA	false	hangtruyen.org	site.vi.HangTruyen
+HENTAI18VN	Hentai18VN	vi	HENTAI	false	hentai18vn.top	site.vi.Hentai18VN
+HENTAIVNBUZZ	HentaiVn.buzz	vi	HENTAI	false	hentaivn.beer	site.vi.HentaiVnBuzz
+HENTAIVN	HentaiVN	vi	HENTAI	true	hentaihvn.tv	site.vi.HentaiVNParser
+HENTAIVNSU	HentaiVN.su	vi	HENTAI	false	hentaivn.su	site.vi.HentaiVnSU
+KURONEKO	Kuro Neko / vi-Hentai	vi	HENTAI	false	vi-hentai.moe|vi-hentai.org	site.vi.KuroNeko
+LANGGEEK	Làng Geek	vi	COMICS	false	langgeek.net	site.vi.LangGeekParser
+LXMANGA	LXManga	vi	HENTAI	false	lxmanga.my	site.vi.LxManga
+MIMIHENTAI	MimiHentai	vi	HENTAI	false	mimihentai.com|hentaihvn.com	site.vi.MimiHentai
+NHENTAIWORLD	Nhentai World	vi	HENTAI	true	nhentaiworld-h1.art	site.vi.NhentaiWorld
+OTRUYEN	Ổ Truyện	vi	MANGA	false	otruyenapi.com	site.vi.OTruyenParser
+SAYHENTAI	SayHentai	vi	HENTAI	false	sayhentaii.art	site.vi.SayHentai
+TRUYENGG	FoxTruyen	vi	MANGA	false	foxtruyen.com	site.vi.TruyenGG
+TRUYENHENTAI18	TruyenHentai18	vi	HENTAI	false	truyenhentai18.app	site.vi.TruyenHentai18
+TRUYENHENTAIVN	TruyenHentaiVN	vi	HENTAI	false	truyenhentaivn.club	site.vi.TruyenHentaiVN
+TRUYENQQ	TruyenQQ	vi	MANGA	false	truyenqqgo.com	site.vi.TruyenQQ
+TRUYENTRANH3Q	TruyenTranh3Q	vi	MANGA	false	truyentranh3qc.com	site.vi.TruyenTranh3Q
+VCOMYCS	Vcomycs	vi	MANGA	false	vivicomi8.info	site.vi.VcomycsParser
+YURIGARDEN	Yuri Garden	vi	MANGA	false	yurigarden.com	site.vi.YuriGarden
+YURIGARDEN_R18	Yuri Garden (18+)	vi	HENTAI	false	yurigarden.com	site.vi.YuriGardenR18
+YURINEKO	YuriNeko	vi	HENTAI	true	yurineko.site	site.vi.YurinekoParser
+VERCOMICSPORNO	VerComicsPorno	es	HENTAI	false	vercomicsporno.com	site.vmp.es.VerComicsPorno
+VERMANGASPORNO	VerMangasPorno	es	HENTAI	false	vermangasporno.com	site.vmp.es.VerMangasPorno
+XOXOCOMICS	XoxoComics	en	COMICS	false	xoxocomic.com	site.wpcomics.en.XoxoComics
+MANGARAW	MangaRaw	ja	MANGA	false	mangaraw.best	site.wpcomics.ja.MangaRaw
+DOCTRUYEN3Q	DocTruyen3Q	vi	MANGA	false	doctruyen3qui15.pro	site.wpcomics.vi.DocTruyen3Q
+HAMTRUYEN	Ham Truyện	vi	MANGA	true	hamtruyen1.com	site.wpcomics.vi.HamTruyen
+MEHENTAIVN	MeHentaiVN	vi	HENTAI	false	www.hentaivnx.autos	site.wpcomics.vi.MeHentaiVN
+NETTRUYEN	NetTruyen	vi	MANGA	false	nettruyenar.com	site.wpcomics.vi.NetTruyen
+NETTRUYEN1975	NetTruyen1975	vi	MANGA	false	nettruyen1905.com	site.wpcomics.vi.NetTruyen1975
+NETTRUYENFE	NetTruyenFE	vi	MANGA	false	nettruyen1905.com	site.wpcomics.vi.NetTruyenFE
+NETTRUYENHE	NetTruyenHE	vi	MANGA	false	nettruyenhe.com	site.wpcomics.vi.NetTruyenHE
+NETTRUYENLL	NetTruyenLL	vi	MANGA	false	nettruyen1905.com	site.wpcomics.vi.NetTruyenLL
+NETTRUYENSSR	NetTruyenSSR	vi	MANGA	false	nettruyen1905.com	site.wpcomics.vi.NetTruyenSSR
+NETTRUYENUU	NetTruyenUU	vi	MANGA	false	nettruyen1905.com	site.wpcomics.vi.NetTruyenUU
+NETTRUYENVIE	NetTruyenVie	vi	MANGA	false	nettruyenvia.com	site.wpcomics.vi.NetTruyenVie
+NETTRUYENX	NetTruyenX	vi	MANGA	true	nettruyenx.net	site.wpcomics.vi.NetTruyenX
+NEWTRUYEN	NewTruyen	vi	MANGA	false	newtruyentranh4.com	site.wpcomics.vi.NewTruyen
+NHATTRUYENVN	NhatTruyenVN	vi	MANGA	false	nhattruyenqq.com	site.wpcomics.vi.NhatTruyenVN
+TOPTRUYEN	TopTruyen	vi	MANGA	false	www.toptruyentv11.com	site.wpcomics.vi.TopTruyen
+ARABSDOUJIN	ArabsDoujin	ar	HENTAI	true	www.arabsdoujin.online	site.zeistmanga.ar.ArabsDoujin
+HIJALA	Hijala	ar	MANGA	false	hijala.com	site.zeistmanga.ar.Hijala
+LONERTL	LonerTranslations	ar	MANGA	false	loner-tl.blogspot.com	site.zeistmanga.ar.LonerTl
+MANGAAILAND	MangaAiLand	ar	MANGA	false	manga-ai-land.blogspot.com	site.zeistmanga.ar.MangaAiLand
+MANGAHUB_LINK	MangaHub.link	ar	HENTAI	false	www.mangahub.link	site.zeistmanga.ar.MangaHub
+MANGASOUL	MangaSoul	ar	MANGA	false	www.manga-soul.com	site.zeistmanga.ar.MangaSoul
+MANHATOK	ManhaTok	ar	MANGA	false	manhatok.blogspot.com	site.zeistmanga.ar.ManhaTok
+XSANOMANGA	XsanoManga	ar	MANGA	false	www.xsano-manga.com	site.zeistmanga.ar.XsanoManga
+YOKAITEAM	YokaiTeam	ar	MANGA	false	yokai-team.blogspot.com	site.zeistmanga.ar.YokaiTeam
+YURIMOONSUB	Yurimoonsub.blogspot.com	ar	HENTAI	false	yurimoonsub.blogspot.com	site.zeistmanga.ar.YuriMoonSub
+AIYUMANGASCANLATION	AiyuManhua	es	MANGA	true	www.aiyumanhua.com	site.zeistmanga.es.AiyuMangaScanlation
+DATGARSCANLATION	DatgarScanlation	es	MANGA	false	datgarscanlation.blogspot.com	site.zeistmanga.es.DatgarScanlation
+GISTAMISHOUSEFANSUB	GistamisHouseFansub	es	MANGA	false	gistamishousefansub.blogspot.com	site.zeistmanga.es.GistamisHouseFansub
+NEKOSCANS	NekoScans	es	MANGA	true	www.nekoscans.org	site.zeistmanga.es.NekoScans
+ASUPANKOMIK	AsupanKomik	id	MANGA	true	www.asupankomik.my.id	site.zeistmanga.id.AsupanKomik
+ICHIROMANGA	IchiroManga	id	MANGA	false	ichiromanga.my.id	site.zeistmanga.id.IchiroManga
+KISHISAN	Kishisan	id	MANGA	true	www.kishisan.site	site.zeistmanga.id.Kishisan
+KLMANHUA	KlManhua	id	HENTAI	false	klmanhua.blogspot.com	site.zeistmanga.id.KlManhua
+KOMIKGES	KomikGes	id	MANGA	true	www.komikges.my.id	site.zeistmanga.id.KomikGes
+KOMIKREALM	KomikRealm	id	MANGA	false	komikrealm.org	site.zeistmanga.id.KomikRealm
+LEPOYTL	Lepoytl	id	MANGA	false	www.lepoytl.cloud	site.zeistmanga.id.Lepoytl
+MAGERIN	Magerin	id	MANGA	false	www.magerin.com	site.zeistmanga.id.Magerin
+MIKOROKU	Mikoroku	id	HENTAI	true	www.mikoroku.web.id	site.zeistmanga.id.Mikoroku
+NGAMENKOMIK	NgamenKomik	id	MANGA	false	ngamenkomik05.blogspot.com	site.zeistmanga.id.NgamenKomik
+NIMEMOB	Nimemob	id	MANGA	false	www.nimemob.my.id	site.zeistmanga.id.Nimemob
+OKYYKOMIK	OkyyKomik	id	MANGA	false	www.okyykomik.my.id	site.zeistmanga.id.OkyyKomik
+REYUME	ReYume	id	MANGA	false	www.re-yume.my.id	site.zeistmanga.id.ReYume
+SHIYURASUB	ShiyuraSub	id	MANGA	false	shiyurasub.blogspot.com	site.zeistmanga.id.ShiyuraSub
+SOBATMANKU	Sobatmanku	id	MANGA	true	www.sobatmanku19.cab	site.zeistmanga.id.Sobatmanku
+TOONCUBUS	ToonCubus	id	HENTAI	false	www.tooncubus.top	site.zeistmanga.id.ToonCubus
+ULASCOMIC	UlasComic	id	MANGA	false	www.ulascomic00.xyz	site.zeistmanga.id.UlasComic
+ANIMEXNOVEL	AnimeXNovel	pt	MANGA	false	www.animexnovel.com	site.zeistmanga.pt.AnimeXNovel
+DUOSCANLATORS	DuoScanlators	pt	MANGA	false	duoscanlators.blogspot.com	site.zeistmanga.pt.DuoScanlators
+ELEVENSCANLATOR	ElevenScanlator	pt	MANGA	false	elevenscanlator.blogspot.com	site.zeistmanga.pt.ElevenScanlator
+GALAXSCANS	GalaxScanlator	pt	MANGA	false	galaxscanlator.blogspot.com	site.zeistmanga.pt.GalaxScans
+GUILDATIERDRAW	GuildaTierDraw	pt	MANGA	true	www.guildatierdraw.top	site.zeistmanga.pt.GuildaTierDraw
+HECKSCANS	HeckScans	pt	MANGA	false	heckscans.blogspot.com	site.zeistmanga.pt.HeckScans
+LER999	Ler999	pt	MANGA	false	ler999.blogspot.com	site.zeistmanga.pt.Ler999
+MAXGSSCAN	MaxgsScan	pt	MANGA	true	www.maxgsscan.online	site.zeistmanga.pt.MaxgsScan
+RAYSSCAN	RaysScan	pt	MANGA	false	raysscan.blogspot.com	site.zeistmanga.pt.RaysScan
+SOLOOSCAN	SolooScan	pt	MANGA	true	solooscan.blogspot.com	site.zeistmanga.pt.SolooScan
+TEMAKIMANGAS	TemakiMangas	pt	MANGA	false	temakimangas.blogspot.com	site.zeistmanga.pt.TemakiMangas
+TYRANTSCANS	TyrantScans	pt	MANGA	false	www.tyrantscans.com	site.zeistmanga.pt.TyrantScans
+WOLFSCANBR	WolfScanBr	pt	MANGA	false	wolfscanbr.blogspot.com	site.zeistmanga.pt.WolfScanBr
+YAOIFANCLUB	YaoiFanClub	pt	MANGA	false	www.yaoifanclub.com	site.zeistmanga.pt.YaoiFanClub
+ZSCANLATION	ZScanlation	pt	HENTAI	true	www.zscanlation.com	site.zeistmanga.pt.ZScanlation
+EPIKMAN	EpikMan	tr	MANGA	true	www.epikman.ga	site.zeistmanga.tr.EpikMan
+MIKROKOSMOSFB	Mikrokosmosfb	tr	HENTAI	false	mikrokosmosfb.blogspot.com	site.zeistmanga.tr.Mikrokosmosfb
+SHADOWCEVIRI	ShadowCeviri	tr	COMICS	false	shadowceviri.blogspot.com	site.zeistmanga.tr.ShadowCeviri
+SNSCOEURTURKEY	SnscoeurTurkey	tr	HENTAI	false	snscoeurturkey.blogspot.com	site.zeistmanga.tr.SnscoeurTurkey
+BAOZIMH	Baozimh	zh	MANGA	false	www.baozimh.com	site.zh.Baozimh
+KOMIIC	Komiic	zh	MANGA	false	komiic.com	site.zh.KomiicParser
+MANHUAGUI	Manhuagui	zh	MANGA	false	www.manhuagui.com	site.zh.ManhuaguiParser
+HENSEKAI	Hensekai	id	HENTAI	true	hensekai.com	site.zmanga.id.Hensekai
+KOMIKINDO_INFO	KomikIndo.info	id	HENTAI	true	mangasusuku.com	site.zmanga.id.KomikIndoInfo
+MAID_ID	MaidId	id	MANGA	false	www.maid.my.id	site.zmanga.id.MaidId
+SHIRO_DOUJIN	ShiroDoujin	id	HENTAI	false	shirodoujin.com	site.zmanga.id.ShiroDoujin
+YURAMANGA	YuraManga	id	MANGA	true	www.yuramanga.my.id	site.zmanga.id.YuraManga

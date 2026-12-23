@@ -1,0 +1,12 @@
+package org.zeravrix.cataloge.rs.site.madara.tr
+
+import org.zeravrix.cataloge.rs.MangaLoaderContext
+import org.zeravrix.cataloge.rs.MangaSourceParser
+import org.zeravrix.cataloge.rs.model.MangaParserSource
+import org.zeravrix.cataloge.rs.site.madara.MadaraParser
+
+@MangaSourceParser("ARMONISCANS", "ArmoniScans", "tr")
+internal class ArmoniScans(context: MangaLoaderContext) :
+	MadaraParser(context, MangaParserSource.ARMONISCANS, "armoniscans.net") {
+	override val tagPrefix = "tur/"
+}

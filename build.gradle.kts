@@ -7,11 +7,28 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-group = "org.koitharu"
-version = "1.0"
+group = "org.zeravrix"
+version = "1.0.0"
 
 tasks.test {
-    useJUnitPlatform()
+    useJUnitPlatform { excludeTags("live") }
+    systemProperty("junit.jupiter.execution.parallel.enabled", "false")
+}
+
+val selectedSource = providers.gradleProperty("source")
+tasks.register<Test>("liveTest") {
+    description = "Run opt-in external checks for one source key"
+    group = "verification"
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    useJUnitPlatform { includeTags("live") }
+    maxParallelForks = 1
+    outputs.upToDateWhen { false }
+    doFirst {
+        val key = selectedSource.orNull
+        require(!key.isNullOrBlank()) { "Select a single source with -Psource=KEY" }
+        systemProperty("source", key)
+    }
 }
 
 ksp {
@@ -24,7 +41,7 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
             "-opt-in=kotlin.RequiresOptIn",
             "-opt-in=kotlin.contracts.ExperimentalContracts",
             "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
-            "-opt-in=org.koitharu.kotatsu.parsers.InternalParsersApi",
+            "-opt-in=org.zeravrix.cataloge.rs.InternalParsersApi",
         )
     }
 }
@@ -51,7 +68,7 @@ dependencies {
     implementation(libs.androidx.collection)
     api(libs.jsoup)
 
-    ksp(project(":kotatsu-parsers-ksp"))
+    ksp(project(":zeravrix-cataloge-rs-ksp"))
 
     testImplementation(libs.junit.api)
     testImplementation(libs.junit.engine)
@@ -62,3 +79,11 @@ dependencies {
 }
 
 tasks.register<ReportGenerateTask>("generateTestsReport")
+
+// Resolve the test worker classpath before CI switches Gradle to offline mode.
+tasks.register("prepareOfflineTests") {
+    dependsOn(tasks.testClasses)
+    val runtime = configurations.testRuntimeClasspath
+    inputs.files(runtime)
+    doLast { logger.lifecycle("Resolved {} test runtime files", runtime.get().files.size) }
+}

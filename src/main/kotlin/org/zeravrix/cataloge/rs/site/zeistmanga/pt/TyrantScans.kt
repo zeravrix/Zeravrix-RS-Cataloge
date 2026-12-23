@@ -1,0 +1,10 @@
+package org.zeravrix.cataloge.rs.site.zeistmanga.pt
+
+import org.zeravrix.cataloge.rs.MangaLoaderContext
+import org.zeravrix.cataloge.rs.MangaSourceParser
+import org.zeravrix.cataloge.rs.model.MangaParserSource
+import org.zeravrix.cataloge.rs.site.zeistmanga.ZeistMangaParser
+
+@MangaSourceParser("TYRANTSCANS", "TyrantScans", "pt")
+internal class TyrantScans(context: MangaLoaderContext) :
+	ZeistMangaParser(context, MangaParserSource.TYRANTSCANS, "www.tyrantscans.com")

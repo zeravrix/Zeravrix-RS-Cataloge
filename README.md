@@ -1,74 +1,53 @@
-# Kotatsu parsers
+# ZERAVRIX Cataloge RS
 
-This library provides a collection of manga parsers for convenient access manga available on the web. It can be used in
-JVM and Android applications.
+A Kotlin library for listing manga, searching catalogs, and reading chapter metadata and page URLs on JVM and Android.
 
-![Sources count](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FKotatsuApp%2Fkotatsu-parsers%2Frefs%2Fheads%2Fmaster%2F.github%2Fsummary.yaml&query=total&label=manga%20sources&color=%23E9321C) [![](https://jitpack.io/v/KotatsuApp/kotatsu-parsers.svg)](https://jitpack.io/#KotatsuApp/kotatsu-parsers) ![License](https://img.shields.io/github/license/KotatsuApp/Kotatsu) [![Telegram](https://img.shields.io/badge/chat-telegram-60ACFF)](https://t.me/kotatsuapp) [![Discord](https://img.shields.io/discord/898363402467045416?color=5865f2&label=discord)](https://discord.gg/NNJ5RgVBC5)
+**[Kotatsu](https://github.com/KotatsuApp/Kotatsu) and the [Kotatsu Parsers contributors](https://github.com/KotatsuApp/kotatsu-parsers) provided the early source code for this project.** This independent continuation starts from [revision 4d1e521aef](https://github.com/KotatsuApp/kotatsu-parsers/commit/4d1e521aef7e4d9f41c65adda5e274509e93807c). The original [GPLv3 license](LICENSE) is retained. Please report issues with this version here.
 
-## Usage
+## Build and verify
 
-1. Add it to your root build.gradle at the end of repositories:
+Use JDK 17 to run the Gradle 9 wrapper and install a JDK 8 toolchain for the library, processor and tests. Gradle can discover local JDKs, or you can set `org.gradle.java.installations.paths` in your user Gradle properties. On Windows use `gradlew.bat` in place of `./gradlew`.
 
-   ```groovy
-   allprojects {
-	   repositories {
-		   ...
-		   maven { url 'https://jitpack.io' }
-	   }
-   }
-   ```
+```sh
+./gradlew clean prepareOfflineTests
+./gradlew --offline check jar
+python3 tools/check_results.py
+```
 
-2. Add the dependency
+The first command downloads build dependencies. Default tests use local fixtures and exclude the live suite. The output is `build/libs/zeravrix-cataloge-rs-1.0.0.jar`. Use Gradle for transitive dependencies.
 
-   For Java/Kotlin project:
-    ```groovy
-    dependencies {
-        implementation("com.github.KotatsuApp:kotatsu-parsers:$parsers_version")
+## Use from another project
+
+Check out this repository beside the app, pin the checkout to a reviewed commit, and add this line in the app's `settings.gradle.kts`.
+
+```kotlin
+includeBuild("../zeravrix-cataloge-rs")
+```
+
+Use the matching coordinates in the app module. The exclusion is for Android, which provides its own JSON implementation. JVM consumers should omit the exclusion.
+
+```kotlin
+dependencies {
+    implementation("org.zeravrix:zeravrix-cataloge-rs:1.0.0") {
+        exclude(group = "org.json", module = "json")
     }
-    ```
+}
+```
 
-   For Android project:
-    ```groovy
-    dependencies {
-        implementation("com.github.KotatsuApp:kotatsu-parsers:$parsers_version") {
-            exclude group: 'org.json', module: 'json'
-        }
-    }
-    ```
+Supply a `MangaLoaderContext` for your host application. The following example requests the first page.
 
-   Versions are available on [JitPack](https://jitpack.io/#KotatsuApp/kotatsu-parsers)
+```kotlin
+import org.zeravrix.cataloge.rs.MangaLoaderContext
+import org.zeravrix.cataloge.rs.model.*
 
-   When used in Android
-   projects, [core library desugaring](https://developer.android.com/studio/write/java8-support#library-desugaring) with
-   the [NIO specification](https://developer.android.com/studio/write/java11-nio-support-table) should be enabled to
-   support Java 8+ features.
+suspend fun browse(context: MangaLoaderContext): List<Manga> {
+    val parser = context.newParserInstance(MangaParserSource.KUMAPAGE)
+    return parser.getList(0, SortOrder.UPDATED, MangaListFilter.EMPTY)
+}
+```
 
+Use a separate parser for each independent list. Advance the offset by the result count. Shared pagination and specific adapter fixes are still pending.
 
-3. Usage in code
+## Verification status
 
-   ```kotlin
-   val parser = mangaLoaderContext.newParserInstance(MangaParserSource.MANGADEX)
-   ```
-
-   `mangaLoaderContext` is an implementation of the `MangaLoaderContext` class.
-   See examples
-   of [Android](https://github.com/KotatsuApp/Kotatsu/blob/devel/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/MangaLoaderContextImpl.kt)
-   and [Non-Android](https://github.com/KotatsuApp/kotatsu-dl/blob/master/src/main/kotlin/org/koitharu/kotatsu/dl/parsers/MangaLoaderContextImpl.kt)
-   implementation.
-
-## Projects that use the library
-
-- [Kotatsu](https://github.com/KotatsuApp/Kotatsu)
-- [Doki](https://github.com/DokiTeam/Doki)
-- [kotatsu-dl](https://github.com/KotatsuApp/kotatsu-dl)
-- [Shirizu (WIP)](https://github.com/ztimms73/shirizu)
-- [OtakuWorld](https://github.com/jakepurple13/OtakuWorld)
-
-## Contribution
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for the guidelines.
-
-## DMCA disclaimer
-
-The developers of this application have no affiliation with the content available in the app. It is collected from
-sources freely available through any web browser.
+The [registry](src/test/resources/registry.tsv) contains 1,256 source keys, including 374 historically flagged entries and 882 originally unflagged entries. These counts describe the snapshot. No website availability or Phone release is certified. See the [verification notes](docs/verification.md), [change log](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).

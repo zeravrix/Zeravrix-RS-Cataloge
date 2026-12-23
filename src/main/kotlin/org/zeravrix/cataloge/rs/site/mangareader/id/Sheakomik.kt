@@ -1,0 +1,19 @@
+package org.zeravrix.cataloge.rs.site.mangareader.id
+
+import org.zeravrix.cataloge.rs.Broken
+import org.zeravrix.cataloge.rs.MangaLoaderContext
+import org.zeravrix.cataloge.rs.MangaSourceParser
+import org.zeravrix.cataloge.rs.model.MangaListFilterCapabilities
+import org.zeravrix.cataloge.rs.model.MangaParserSource
+import org.zeravrix.cataloge.rs.site.mangareader.MangaReaderParser
+
+@Broken
+@MangaSourceParser("SHEAKOMIK", "SheaKomik", "id")
+internal class Sheakomik(context: MangaLoaderContext) :
+	MangaReaderParser(context, MangaParserSource.SHEAKOMIK, "sheakomik.com", pageSize = 40, searchPageSize = 40) {
+	override val datePattern = "MMM d, yyyy"
+	override val filterCapabilities: MangaListFilterCapabilities
+		get() = super.filterCapabilities.copy(
+			isTagsExclusionSupported = false,
+		)
+}

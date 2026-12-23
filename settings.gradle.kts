@@ -1,18 +1,18 @@
 pluginManagement {
     repositories {
-        google()
         mavenCentral()
+        google { content { includeGroupByRegex("androidx[.].*") } }
         gradlePluginPortal()
     }
 }
 
 dependencyResolutionManagement {
     repositories {
-        google()
         mavenCentral()
+        google { content { includeGroupByRegex("androidx[.].*") } }
         gradlePluginPortal()
     }
 }
 
-rootProject.name = "kotatsu-parsers"
-include("kotatsu-parsers-ksp")
+rootProject.name = "zeravrix-cataloge-rs"
+include("zeravrix-cataloge-rs-ksp")

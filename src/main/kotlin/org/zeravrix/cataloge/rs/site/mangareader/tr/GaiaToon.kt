@@ -1,0 +1,16 @@
+package org.zeravrix.cataloge.rs.site.mangareader.tr
+
+import org.zeravrix.cataloge.rs.MangaLoaderContext
+import org.zeravrix.cataloge.rs.MangaSourceParser
+import org.zeravrix.cataloge.rs.model.MangaListFilterCapabilities
+import org.zeravrix.cataloge.rs.model.MangaParserSource
+import org.zeravrix.cataloge.rs.site.mangareader.MangaReaderParser
+
+@MangaSourceParser("GAIATOON", "GaiaToon", "tr")
+internal class GaiaToon(context: MangaLoaderContext) :
+	MangaReaderParser(context, MangaParserSource.GAIATOON, "gaiatoon.com", pageSize = 50, searchPageSize = 10) {
+	override val filterCapabilities: MangaListFilterCapabilities
+		get() = super.filterCapabilities.copy(
+			isMultipleTagsSupported = false,
+		)
+}

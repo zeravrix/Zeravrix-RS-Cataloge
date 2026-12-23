@@ -29,13 +29,13 @@ body:
             required: false
 
     -   type: input
-        id: kotatsu-version
+        id: library-version
         attributes:
-            label: Kotatsu version
+            label: ZERAVRIX Cataloge RS version
             description: |
-                You can find your Kotatsu version in **Settings → About**.
+                You can find your ZERAVRIX Cataloge RS version in **Settings → About**.
             placeholder: |
-                Example: "3.3"
+                Example: "1.0.0"
         validations:
             required: true
 
