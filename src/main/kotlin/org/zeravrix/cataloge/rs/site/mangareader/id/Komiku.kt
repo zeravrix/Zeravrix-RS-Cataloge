@@ -11,9 +11,14 @@ import java.util.EnumSet
 
 @MangaSourceParser("KOMIKU", "Komiku", "id")
 internal class Komiku(context: MangaLoaderContext) :
-	MangaReaderParser(context, MangaParserSource.KOMIKU, "komiku.org", pageSize = 20, searchPageSize = 10) {
+	KomikuParser(context, MangaParserSource.KOMIKU, "api.komiku.id", 20)
 
-	private val apiDomain = "api.komiku.id"
+internal abstract class KomikuParser(
+	context: MangaLoaderContext,
+	source: MangaParserSource,
+	private val apiDomain: String,
+	pageSize: Int,
+) : MangaReaderParser(context, source, "komiku.org", pageSize, searchPageSize = 10) {
 	override val datePattern = "dd/MM/yyyy"
 	override val selectPage = "#Baca_Komik img"
 	override val selectTestScript = "script:containsData(thisIsNeverFound)"

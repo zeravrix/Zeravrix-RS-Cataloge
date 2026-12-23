@@ -35,7 +35,6 @@ internal class AComics(context: MangaLoaderContext) :
     init {
         paginator.firstPage = 0
         searchPaginator.firstPage = 0
-        context.cookieJar.insertCookies(domain, "ageRestrict=18")
     }
 
     override suspend fun getFilterOptions() = MangaListFilterOptions(
@@ -57,12 +56,12 @@ internal class AComics(context: MangaLoaderContext) :
                         return emptyList()
                     }
                     append("/search?keyword=")
-                    append(filter.query)
+                    append(filter.query.urlEncoded())
                 }
 
                 else -> {
-                    append("/comics?ratings[]=1&ratings[]=2&ratings[]=3&ratings[]=4&ratings[]=5&ratings[]=6&skip=")
-                    append(page * 10)
+                    append("/comics?skip=")
+                    append(page * pageSize)
                     append("&sort=")
                     append(
                         when (order) {
@@ -73,10 +72,7 @@ internal class AComics(context: MangaLoaderContext) :
                         },
                     )
 
-                    if (filter.tags.isNotEmpty()) {
-                        append("&categories=")
-                        append(filter.tags.joinToString(separator = ",") { it.key })
-                    }
+                    for (tag in filter.tags) append("&categories[]=").append(tag.key.urlEncoded())
 
                     if (filter.states.isNotEmpty()) {
                         append("&updatable=")
@@ -98,18 +94,19 @@ internal class AComics(context: MangaLoaderContext) :
     }
 
     private fun parseMangaList(docs: Document): List<Manga> {
-        return docs.select("table.list-loadable").map {
-            val a = it.selectFirstOrThrow("a")
-            val url = a.attrAsAbsoluteUrl("href") + "/about"
+        return docs.select("section.serial-card, table.list-loadable").map {
+            val a = it.selectFirst(".title a[href]") ?: it.selectFirstOrThrow("a[href]")
+            val url = a.attrAsAbsoluteUrl("href").removeSuffix("/").removeSuffix("/about") + "/about"
+            val cover = it.selectFirst("img")
             Manga(
                 id = generateUid(url),
                 url = url,
-                title = it.selectFirstOrThrow(".title").text(),
+                title = a.textOrNull() ?: it.selectFirstOrThrow(".title").text(),
                 altTitles = emptySet(),
                 publicUrl = url,
                 rating = RATING_UNKNOWN,
                 contentRating = if (isNsfwSource) ContentRating.ADULT else null,
-                coverUrl = it.selectFirstOrThrow("img").src().orEmpty(),
+                coverUrl = cover?.attrAsAbsoluteUrlOrNull("data-real-src") ?: cover?.src(),
                 tags = emptySet(),
                 state = null,
                 authors = emptySet(),
@@ -125,13 +122,13 @@ internal class AComics(context: MangaLoaderContext) :
         tagCache?.let { return@withLock it }
         val tagMap = ArrayMap<String, MangaTag>()
         val tagElements =
-            webClient.httpGet("https://$domain/comics").parseHtml().requireElementById("catalog").select(" a.button")
+            webClient.httpGet("https://$domain/comics").parseHtml().select("label:has(input[name^=categories])")
         for (el in tagElements) {
-            val name = el.html().substringAfterLast("</span>")
+            val name = el.text()
             if (name.isEmpty()) continue
             tagMap[name] = MangaTag(
                 title = name,
-                key = el.attr("onclick").substringAfterLast("('").substringBefore("')"),
+                key = el.selectFirst("input")?.attrOrNull("value") ?: continue,
                 source = source,
             )
         }
@@ -154,7 +151,7 @@ internal class AComics(context: MangaLoaderContext) :
                     title = manga.title,
                     number = 1f,
                     volume = 0,
-                    url = manga.url.replace("/about", "/"),
+                    url = manga.url.removeSuffix("/about") + "/",
                     scanlator = null,
                     uploadDate = 0,
                     branch = null,
@@ -166,7 +163,8 @@ internal class AComics(context: MangaLoaderContext) :
 
     override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
         val doc = webClient.httpGet(chapter.url + "1").parseHtml()
-        val totalPages = doc.selectFirstOrThrow("span.issueNumber").text().substringAfterLast('/').toInt()
+        val totalPages = doc.selectFirstOrThrow("span.number-with-name span.number, span.issueNumber").text()
+            .substringAfterLast('/').trim().toInt()
         return (1..totalPages).map {
             val url = chapter.url + it
             MangaPage(
@@ -180,6 +178,6 @@ internal class AComics(context: MangaLoaderContext) :
 
     override suspend fun getPageUrl(page: MangaPage): String {
         val doc = webClient.httpGet(page.url.toAbsoluteUrl(domain)).parseHtml()
-        return doc.requireElementById("mainImage").requireSrc()
+        return doc.selectFirstOrThrow("img.issue, img#mainImage").requireSrc()
     }
 }

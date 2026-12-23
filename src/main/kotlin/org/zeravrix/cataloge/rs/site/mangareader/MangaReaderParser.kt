@@ -62,6 +62,7 @@ internal abstract class MangaReaderParser(
 	)
 
 	protected open val listUrl = "/manga"
+	protected open val pageInPath = false
 	protected open val datePattern = "MMMM d, yyyy"
 	protected open val isNetShieldProtected = false
 
@@ -84,6 +85,7 @@ internal abstract class MangaReaderParser(
 
 				else -> {
 					append(listUrl)
+					if (pageInPath && page > 1) append("/page/").append(page)
 
 					append("/?order=")
 					append(
@@ -137,8 +139,7 @@ internal abstract class MangaReaderParser(
 						)
 					}
 
-					append("&page=")
-					append(page.toString())
+					if (!pageInPath) append("&page=").append(page)
 				}
 			}
 		}
