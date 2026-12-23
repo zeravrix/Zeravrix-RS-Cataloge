@@ -50,7 +50,8 @@ jobs:
           cp ../zeravrix-cataloge-rs/integration/phone/CatalogeDeviceTest.kt app/src/catalogeDevice/
           cp app/src/androidTest/kotlin/org/koitharu/kotatsu/HiltTestRunner.kt app/src/catalogeDevice/
           printf '\nandroid.sourceSets.androidTest.java.setSrcDirs(["src/catalogeDevice"])\nandroid.sourceSets.androidTest.kotlin.setSrcDirs(["src/catalogeDevice"])\n' >> app/build.gradle
-          sudo chmod 666 /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          sudo chown "$USER" /dev/kvm
           image="system-images;android-30;google_apis;x86_64"
           sdkmanager "$image" "emulator" >/dev/null
           echo no | avdmanager create avd -n cataloge -k "$image" >/dev/null
