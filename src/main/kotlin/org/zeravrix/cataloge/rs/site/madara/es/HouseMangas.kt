@@ -3,6 +3,7 @@ package org.zeravrix.cataloge.rs.site.madara.es
 import org.zeravrix.cataloge.rs.Broken
 import org.zeravrix.cataloge.rs.MangaLoaderContext
 import org.zeravrix.cataloge.rs.MangaSourceParser
+import org.zeravrix.cataloge.rs.exception.ContentUnavailableException
 import org.zeravrix.cataloge.rs.model.*
 import org.zeravrix.cataloge.rs.site.mangareader.MangaReaderParser
 import org.zeravrix.cataloge.rs.util.*
@@ -26,8 +27,13 @@ internal class HouseMangas(context: MangaLoaderContext) :
 
 	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
 		val doc = webClient.httpGet(chapter.url.toAbsoluteUrl(domain)).parseHtml()
+		if (doc.selectFirst(".no-images-disponibles") != null && doc.selectFirst(selectPage) == null) {
+			throw ContentUnavailableException("HouseMangas has no images for this chapter")
+		}
+		val seen = HashSet<String>()
 		return doc.selectOrThrow(selectPage).map { img ->
 			val url = img.requireSrc().toRelativeUrl(domain)
+			if (!seen.add(url)) doc.parseFailed("Repeated HouseMangas page")
 			MangaPage(id = generateUid(url), url = url, preview = null, source = source)
 		}
 	}

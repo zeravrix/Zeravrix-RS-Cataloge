@@ -11,6 +11,46 @@ import org.zeravrix.cataloge.rs.model.*
 import org.zeravrix.cataloge.rs.model.MangaParserSource.*
 
 internal class CatalogueRecoveryTest {
+    @Test
+    fun ruhMangaCombinesChapterBatchesAndReportsLockedReaders() = runTest {
+        val context = FixtureContext {
+            when (it.url.encodedPath) {
+                "/recently-updated/" -> """
+                    <div class=uk-panel><h2 class=uk-h5><a href='/manga/x/'>Book</a></h2></div>
+                    <h3 class=uk-h5><a href='/manga/sidebar/'>Sidebar</a></h3>
+                """
+                "/" -> "<article><h2 class=uk-h3><a href='/manga/x/'>Book</a></h2></article>"
+                "/manga/x/" -> """
+                    <div class=chapter-item><a class=uk-link-toggle href='/manga/x/bolum-2/'><h3>Bölüm 2</h3></a></div>
+                    <ul class=uk-pagination><li><a href='/manga/x/bolum/page/2/#chapter-list'>2</a></li></ul>
+                """
+                "/manga/x/bolum/page/2/" ->
+                    "<div class=chapter-item><a class=uk-link-toggle href='/manga/x/bolum-1/'><h3>Bölüm 1</h3></a></div>"
+                "/manga/x/bolum-1/" -> "<h3>Kilitli Bölüm</h3>"
+                else -> error("Unexpected request")
+            }
+        }
+        val parser = context.newParserInstance(MANGARUHU)
+        val book = parser.getList(0, SortOrder.UPDATED, MangaListFilter.EMPTY).single()
+        assertEquals(book.id, parser.getList(0, SortOrder.UPDATED, MangaListFilter(query = "Book")).single().id)
+        val chapters = parser.getDetails(book).chapters.orEmpty()
+        assertEquals(listOf(1f, 2f), chapters.map { it.number })
+        assertTrue(runCatching { parser.getPages(chapters.first()) }.exceptionOrNull() is ContentUnavailableException)
+    }
+
+    @Test
+    fun houseMangasDistinguishesUnavailableChaptersFromMissingMarkup() = runTest {
+        var html = "<span class=no-images-disponibles></span>"
+        val parser = FixtureContext { html }.newParserInstance(HOUSEMANGAS)
+        val chapter = MangaChapter(
+            id = 1L, url = "/leer/1", title = null, number = 1f, volume = 0, scanlator = null,
+            uploadDate = 0L, branch = null, source = HOUSEMANGAS,
+        )
+        assertTrue(runCatching { parser.getPages(chapter) }.exceptionOrNull() is ContentUnavailableException)
+        html = "<div class=image-alls><img src='/1'><img src='/1'></div>"
+        assertTrue(runCatching { parser.getPages(chapter) }.exceptionOrNull() is ParseException)
+    }
+
     private fun sitemap(vararg paths: String): String = paths.joinToString("", "<urlset>", "</urlset>") {
         "<url><loc>https://dilar.tube$it</loc></url>"
     }

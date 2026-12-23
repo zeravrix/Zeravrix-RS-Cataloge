@@ -1,29 +1,31 @@
-# Arabic source recovery
+# Catalogue recovery after 650b8ca
 
-## Live parser samples
+All requests used public endpoints. No accounts, challenge workarounds, credentials or cookies were used. The [previous 57 samples](live-follow-up.csv) and [original 374-source audit](live-2026-12-23.md) remain historical records.
 
-The [follow-up CSV](live-follow-up.csv) records public requests from the Kotlin parsers. The first four sources below are outside the [374 historically flagged entries](live-2026-12-23.md). A matching search returned the same series ID as the listing. For each successful sample, the probe fetched and decoded the first page of one chapter in memory. It did not verify every chapter, download entire books or use login cookies.
+## Priority sources
 
-| Source and existing key | First and second listings | Search | Chapters and page references | First decoded image |
-| --- | --- | --- | --- | --- |
-| [Swat Manga](https://linktr.ee/SwatManga) · NORMOYUN | 20 and 20 | Match among 2 results | 154 chapters, 24 pages | WebP 690 × 9975 |
-| [Team X](https://fareeqx.com/) · TEAMXNOVEL | 40 and 40 | 1 match | 18 chapters, 23 pages | WebP 1500 × 2100 |
-| [Azora](https://azorafly.com/) · AZORAMOON | 11 and 18 | 1 match | 4 accessible chapters, 15 pages | JPEG 500 × 14072 |
-| [Mangalek](https://mangaleknet.com/) · MANGALEK | 30, then HTTP 403 | HTTP 403 | Public detail request returned HTTP 403 | Unverified |
-| [Dilar](https://dilar.tube/) | Application shell with no listing links | Unverified | Unverified | Unverified |
+| Source | Live result | Remaining limitation |
+| --- | --- | --- |
+| [Mangalek](https://mangaleknet.com/) · MANGALEK | 30 distinct titles, 30 cover URLs, 30 scores | The search form, second page, series details and a linked chapter returned HTTP 403. Reading remains unverified. |
+| [Dilar](https://dilar.tube/) · DILAR | Two distinct batches of 30, one matching search, two ordered chapter links for the sample | Catalogue only. Read pages on the website. No cover URLs are supplied by the public index. |
+| [Swat Manga](https://linktr.ee/SwatManga) · NORMOYUN | Earlier sample returned 154 chapters, 24 page links and one decoded WebP | No new run in this batch |
+| [Team X](https://fareeqx.com/) · TEAMXNOVEL | Earlier sample returned 18 chapters, 23 page links and one decoded WebP | No new run in this batch |
+| [Azora](https://azorafly.com/) · AZORAMOON | Earlier sample returned four chapters, 15 page links and one decoded JPEG | No new run in this batch |
 
-Swat uses the [public series API](https://github.com/keiyoushi/extensions-source/blob/main/src/ar/mangaswat/src/eu/kanade/tachiyomi/extension/ar/mangaswat/MangaSwat.kt). The adapter rejects missing chapters, repeated chapter IDs, repeated images and gaps in image order. Team X keeps its original registration and can reach older free chapters after a page of locked links. Azora looks up saved series by path, skips inaccessible chapters and verifies image sequence. Mangalek uses one-based archive pages. Its parent Madara AJAX feed starts at zero.
+Dilar is appended after the original 1,256 keys and marked broken to signal partial support. The [public series sitemap](https://dilar.tube/sitemaps/sitemap-series.xml) contained 9,545 links. The adapter derives titles from URL slugs and searches locally. It reads chapter URLs from the [public sitemap index](https://dilar.tube/sitemap.xml) and uses numeric series IDs to match them. The source website renders images in its own application. Requesting images in the library raises an explicit availability error with a link to the reader.
 
-Dilar has no existing registration. The site returned HTML without readable catalogue links. A supported interface for listing, search and reading is still needed before adding a working adapter.
+Reader indexes are large. The parser streams XML records, caches the most recent reader partition and remembers ID ranges for 30 minutes. Looking up an older title can require several index downloads. Some titles have no public chapter records. Chapter URLs are not proof of readable images.
 
-The [fixture tests](../src/test/kotlin/org/zeravrix/cataloge/rs/ArabicSourceTest.kt) cover these four registered adapters. Existing keys were retained. Changed default domains and available filters need review with older bookmarks. No old site paths were automatically migrated.
+## Other sources in this batch
 
-## Other flagged sources
+| Source | Live result |
+| --- | --- |
+| DRAKESCANS | [DrakeComic](https://drakecomic.net/series) returned two distinct lists of 24, matching search, five chapters and 17 pages. The first image decoded as an 800 × 10000 WebP, 910,268 bytes. Only three image tags were initially visible. The adapter checks the full public page list against the reader panel count and rejects restricted or incomplete chapters. |
+| MANGARBIC | The old domain redirected through mangalik.net to Mangalek. The legacy key returned 30 titles, cover URLs and scores. This is the same catalogue as MANGALEK and has the same access limitations. |
+| MANGASPARK | [Manga-Spark](https://sparkmanga.net/) returned 20 titles and 20 cover URLs. Page two returned an HTTP 403 challenge. |
+| MANGARUHU | [RuhManga](https://ruhmanga.net/recently-updated/) returned 48 titles per page, matching search and 173 unique chapter links in four batches. The reader displayed a locked chapter. |
+| HOUSEMANGAS | A recent chapter had 18 page links and a redirected image. The oldest chapter explicitly reported no images. The parser distinguishes this status from malformed markup and rejects repeated page images. |
 
-AComics, AfroditScans, Anibel, Anikiga, KomikID, MangaEffect, Onma, SpiderScans and SushiScan each returned a matching search, chapters and a decodable image in at least one sample. Onma now sends filtered searches to its ranked listing when the selected latest-updates endpoint cannot apply filters. AComics also returned an age restriction on another title. The adapter now reports that restriction explicitly.
+The original 374 flags remain unchanged. Only Dilar adds a new flag. No unrelated service was assigned to an old source key. In particular, the RevolutionScantrad redirect led to a functional French catalogue with no verified continuity. No login or bookmark data was moved.
 
-A further pass on 20 registrations returned 11 HTTP 404 responses and nine HTTP 52x responses. The LuaComic homepage was still usable despite a 404 on the old feed. The updated LUASCANS adapter returned 24 unique recent titles, a matching search, 11 free chapters for the sampled title, 10 page links and one decoded 800 × 13165 JPEG. Search is local to the homepage. Only the initial batch of explicitly free chapters is visible. Older chapters and full catalog search remain unverified.
-
-Manganato returned 24 titles per page, 167 chapters in four batches and 13 page references in one chapter. Public search and an image request returned HTTP 403. The adapter advertises browsing only. HouseMangas returned 18 page references for a recent chapter but the image redirected. TempestFansub returned 11 page references on a different title and the first image returned HTTP 404. MangaGalaxy exposed 53 accessible entries out of 103 but the reader data was missing. The KomikLokal sample stopped at adult content.
-
-Blank CSV fields indicate steps without a recorded result. Samples include intermediate builds and different titles. The original flags remain in place. A network failure alone does not establish that a service has closed.
+See the [offline regression cases](../src/test/kotlin/org/zeravrix/cataloge/rs/CatalogueRecoveryTest.kt). These fixtures verify parser behavior independently of provider availability. This work only changes the catalogue. The separate Phone fixture still assumes 1,256 keys.

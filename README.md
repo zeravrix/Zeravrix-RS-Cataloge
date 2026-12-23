@@ -61,4 +61,6 @@ The [Phone integration guide](docs/phone-integration.md) shows how to test a pin
 
 See the [Arabic source checks](docs/arabic-recovery.md), [original audit of 374 flagged registrations](docs/live-2026-12-23.md) and [follow-up image tests](docs/live-follow-up.csv).
 
-The [registry](src/test/resources/registry.tsv) contains 1,256 source keys, including 374 historically flagged entries and 882 originally unflagged entries. These counts describe the snapshot. No website availability or Phone release is certified. See the [verification notes](docs/verification.md), [change log](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).
+The [registry](src/test/resources/registry.tsv) retains all 1,256 original keys in their original order. The original snapshot has 374 flagged entries and 882 unflagged entries. DILAR is appended as a flagged, catalogue-only source, bringing the current total to 1,257 keys and 375 flags. Its public chapter links open on Dilar. In-library page images are unavailable.
+
+See the [verification notes](docs/verification.md), [change log](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md). The catalogue builds independently. Consumers with a hardcoded 1,256-key assertion, including the historical Phone integration fixture, need a separate update before adopting the extended registry.
