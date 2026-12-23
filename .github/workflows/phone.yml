@@ -1,0 +1,42 @@
+name: Phone integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'integration/phone/**'
+      - '.github/workflows/phone.yml'
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          path: zeravrix-cataloge-rs
+          persist-credentials: false
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: zeravrix/ZERAVRIX-Phone
+          ref: 80f5badb94577f3c5d6750cd53fb205a3f9930e9
+          path: phone
+          persist-credentials: false
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+      - name: Migrate the temporary checkout
+        run: python3 zeravrix-cataloge-rs/integration/phone/prepare.py phone
+      - name: Verify composite substitution and dependency graph
+        working-directory: phone
+        run: |
+          ../zeravrix-cataloge-rs/gradlew --max-workers=2 :app:dependencyInsight --configuration debugRuntimeClasspath --dependency zeravrix-cataloge-rs | tee resolved.txt
+          grep -F 'project :zeravrix-cataloge-rs' resolved.txt
+      - name: Compile debug APK and exercise adapter boundaries
+        working-directory: phone
+        run: |
+          ../zeravrix-cataloge-rs/gradlew --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g :app:assembleDebug :app:testDebugUnitTest --tests '*CatalogeIntegrationTest'

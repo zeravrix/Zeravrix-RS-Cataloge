@@ -1,0 +1,562 @@
+diff --git a/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/CatalogeGuards.kt b/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/CatalogeGuards.kt
+new file mode 100644
+index 0000000..3f0a966
+--- /dev/null
++++ b/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/CatalogeGuards.kt
+@@ -0,0 +1,63 @@
++package org.zeravrix.kotatsu.core.parser
++
++import kotlinx.coroutines.currentCoroutineContext
++import kotlinx.coroutines.ensureActive
++import kotlinx.coroutines.sync.Mutex
++import kotlinx.coroutines.sync.withLock
++import org.jsoup.HttpStatusException
++import java.io.IOException
++import java.net.ConnectException
++import java.net.SocketTimeoutException
++import java.net.UnknownHostException
++
++internal fun requireCompleteChapter(expected: Int, written: Int) {
++    if (expected <= 0 || expected != written) throw IOException("Incomplete chapter ($written/$expected)")
++}
++
++// One instance per repository. A trial receives a separate parser, never a temporary preference.
++internal class MirrorTrials(private val now: () -> Long = System::nanoTime) {
++    private val mutex = Mutex()
++    private var failedAt: Long? = null
++
++    suspend fun <T : Any> load(
++        current: () -> String,
++        hosts: Array<out String>,
++        commit: (String) -> Unit,
++        fetch: suspend (String?) -> T,
++    ): T {
++        val original = current()
++        val failure = try {
++            return fetch(null) // Includes empty searches and the end of a list.
++        } catch (e: Exception) {
++            if (!e.isTransient() || original !in hosts) throw e
++            e
++        }
++        return mutex.withLock {
++            if (current() != original) throw failure
++            if (failedAt?.let { now() - it < 30_000_000_000L } == true) throw failure
++            for (candidate in hosts.distinct()) {
++                if (candidate == original) continue
++                currentCoroutineContext().ensureActive()
++                if (current() != original) throw failure
++                val result = try {
++                    fetch(candidate)
++                } catch (e: Exception) {
++                    if (!e.isTransient()) throw e
++                    continue
++                }
++                currentCoroutineContext().ensureActive()
++                if (current() != original) throw failure
++                if (result !is Collection<*> || result.isNotEmpty()) commit(candidate)
++                return@withLock result
++            }
++            failedAt = now()
++            throw failure
++        }
++    }
++
++    private fun Exception.isTransient(): Boolean = when (this) {
++        is SocketTimeoutException, is ConnectException, is UnknownHostException -> true
++        is HttpStatusException -> statusCode == 502 || statusCode == 503 || statusCode == 504
++        else -> false
++    }
++}
+diff --git a/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/MangaLoaderContextImpl.kt b/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/MangaLoaderContextImpl.kt
+index 19e65fd..650cdea 100644
+--- a/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/MangaLoaderContextImpl.kt
++++ b/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/MangaLoaderContextImpl.kt
+@@ -40,6 +40,11 @@ class MangaLoaderContextImpl @Inject constructor(
+ 	private val webViewExecutor: WebViewExecutor,
+ ) : MangaLoaderContext() {
+ 
++	private var trialHost: String? = null
++
++	internal fun forMirror(host: String): MangaLoaderContextImpl =
++		MangaLoaderContextImpl(httpClient, cookieJar, androidContext, webViewExecutor).also { it.trialHost = host }
++
+ 	private val jsTimeout = TimeUnit.SECONDS.toMillis(4)
+ 
+ 	@Deprecated("Provide a base url")
+@@ -53,7 +58,7 @@ class MangaLoaderContextImpl @Inject constructor(
+ 	override fun getDefaultUserAgent(): String = webViewExecutor.defaultUserAgent ?: UserAgents.FIREFOX_MOBILE
+ 
+ 	override fun getConfig(source: MangaSource): MangaSourceConfig {
+-		return SourceSettings(androidContext, source)
++		return SourceSettings(androidContext, source, trialHost)
+ 	}
+ 
+ 	override fun encodeBase64(data: ByteArray): String {
+diff --git a/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/MirrorSwitcher.kt b/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/MirrorSwitcher.kt
+index 7547f7e..499ad63 100644
+--- a/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/MirrorSwitcher.kt
++++ b/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/MirrorSwitcher.kt
+@@ -1,109 +1,16 @@
+ package org.zeravrix.kotatsu.core.parser
+ 
+-import android.util.Log
+-import kotlinx.coroutines.sync.Mutex
+-import kotlinx.coroutines.sync.withLock
+-import okhttp3.OkHttpClient
+-import okhttp3.Request
+-import org.zeravrix.kotatsu.BuildConfig
+-import org.zeravrix.kotatsu.core.network.MangaHttpClient
+ import org.zeravrix.kotatsu.core.prefs.AppSettings
+-import org.koitharu.kotatsu.parsers.model.MangaParserSource
+-import org.koitharu.kotatsu.parsers.util.await
+-import org.koitharu.kotatsu.parsers.util.runCatchingCancellable
+-import java.util.EnumSet
++import org.koitharu.kotatsu.parsers.MangaParser
+ import javax.inject.Inject
+ 
+ class MirrorSwitcher @Inject constructor(
+-	private val settings: AppSettings,
+-	@MangaHttpClient private val okHttpClient: OkHttpClient,
++    private val settings: AppSettings,
++    private val context: MangaLoaderContextImpl,
+ ) {
++    val isEnabled: Boolean
++        get() = settings.isMirrorSwitchingEnabled
+ 
+-	private val blacklist = EnumSet.noneOf(MangaParserSource::class.java)
+-	private val mutex: Mutex = Mutex()
+-
+-	val isEnabled: Boolean
+-		get() = settings.isMirrorSwitchingEnabled
+-
+-	suspend fun <T : Any> trySwitchMirror(repository: ParserMangaRepository, loader: suspend () -> T?): T? {
+-		val source = repository.source
+-		if (!isEnabled || source in blacklist) {
+-			return null
+-		}
+-		val availableMirrors = repository.domains
+-		val currentHost = repository.domain
+-		if (availableMirrors.size <= 1 || currentHost !in availableMirrors) {
+-			return null
+-		}
+-		mutex.withLock {
+-			if (source in blacklist) {
+-				return null
+-			}
+-			logd { "Looking for mirrors for ${source}..." }
+-			findRedirect(repository)?.let { mirror ->
+-				repository.domain = mirror
+-				runCatchingCancellable {
+-					loader()?.takeIfValid()
+-				}.getOrNull()?.let {
+-					logd { "Found redirect for $source: $mirror" }
+-					return it
+-				}
+-			}
+-			for (mirror in availableMirrors) {
+-				repository.domain = mirror
+-				runCatchingCancellable {
+-					loader()?.takeIfValid()
+-				}.getOrNull()?.let {
+-					logd { "Found mirror for $source: $mirror" }
+-					return it
+-				}
+-			}
+-			repository.domain = currentHost // rollback
+-			blacklist.add(source)
+-			logd { "$source blacklisted" }
+-			return null
+-		}
+-	}
+-
+-	suspend fun findRedirect(repository: ParserMangaRepository): String? {
+-		if (!isEnabled) {
+-			return null
+-		}
+-		val currentHost = repository.domain
+-		val newHost = okHttpClient.newCall(
+-			Request.Builder()
+-				.url("https://$currentHost")
+-				.head()
+-				.build(),
+-		).await().use {
+-			if (it.isSuccessful) {
+-				it.request.url.host
+-			} else {
+-				null
+-			}
+-		}
+-		return if (newHost != currentHost) {
+-			newHost
+-		} else {
+-			null
+-		}
+-	}
+-
+-	private fun <T : Any> T.takeIfValid() = takeIf {
+-		when (it) {
+-			is Collection<*> -> it.isNotEmpty()
+-			else -> true
+-		}
+-	}
+-
+-	private companion object {
+-
+-		const val TAG = "MirrorSwitcher"
+-
+-		inline fun logd(message: () -> String) {
+-			if (BuildConfig.DEBUG) {
+-				Log.d(TAG, message())
+-			}
+-		}
+-	}
++    fun trial(parser: MangaParser, host: String): MangaParser =
++        context.forMirror(host).newParserInstance(parser.source)
+ }
+diff --git a/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/ParserMangaRepository.kt b/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/ParserMangaRepository.kt
+index 94e9f93..5e20763 100644
+--- a/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/ParserMangaRepository.kt
++++ b/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/ParserMangaRepository.kt
+@@ -4,14 +4,10 @@ import kotlinx.coroutines.Dispatchers
+ import okhttp3.Interceptor
+ import okhttp3.Response
+ import org.zeravrix.kotatsu.core.cache.MemoryContentCache
+-import org.zeravrix.kotatsu.core.exceptions.CloudFlareProtectedException
+-import org.zeravrix.kotatsu.core.exceptions.InteractiveActionRequiredException
+-import org.zeravrix.kotatsu.core.exceptions.ProxyConfigException
+ import org.zeravrix.kotatsu.core.prefs.SourceSettings
+ import org.koitharu.kotatsu.parsers.MangaParser
+ import org.koitharu.kotatsu.parsers.MangaParserAuthProvider
+ import org.koitharu.kotatsu.parsers.config.ConfigKey
+-import org.koitharu.kotatsu.parsers.exception.AuthRequiredException
+ import org.koitharu.kotatsu.parsers.model.Favicons
+ import org.koitharu.kotatsu.parsers.model.Manga
+ import org.koitharu.kotatsu.parsers.model.MangaChapter
+@@ -21,7 +17,6 @@ import org.koitharu.kotatsu.parsers.model.MangaListFilterOptions
+ import org.koitharu.kotatsu.parsers.model.MangaPage
+ import org.koitharu.kotatsu.parsers.model.MangaParserSource
+ import org.koitharu.kotatsu.parsers.model.SortOrder
+-import org.koitharu.kotatsu.parsers.util.runCatchingCancellable
+ import org.koitharu.kotatsu.parsers.util.suspendlazy.suspendLazy
+ 
+ class ParserMangaRepository(
+@@ -31,8 +26,8 @@ class ParserMangaRepository(
+ ) : CachingMangaRepository(cache), Interceptor {
+ 
+ 	private val filterOptionsLazy = suspendLazy(Dispatchers.Default) {
+-		withMirrors {
+-			parser.getFilterOptions()
++		withMirrors { active ->
++			active.getFilterOptions()
+ 		}
+ 	}
+ 
+@@ -63,33 +58,37 @@ class ParserMangaRepository(
+ 	override fun intercept(chain: Interceptor.Chain): Response = parser.intercept(chain)
+ 
+ 	override suspend fun getList(offset: Int, order: SortOrder?, filter: MangaListFilter?): List<Manga> {
+-		return withMirrors {
+-			parser.getList(offset, order ?: defaultSortOrder, filter ?: MangaListFilter.EMPTY)
++		return withMirrors { active ->
++			active.getList(offset, order ?: defaultSortOrder, filter ?: MangaListFilter.EMPTY)
+ 		}
+ 	}
+ 
+ 	override suspend fun getPagesImpl(
+ 		chapter: MangaChapter
+-	): List<MangaPage> = withMirrors {
+-		parser.getPages(chapter)
++	): List<MangaPage> = withMirrors { active ->
++		active.getPages(chapter).also { pages ->
++			check(pages.isNotEmpty() && pages.map { it.id }.toSet().size == pages.size) {
++				"Incomplete or duplicate chapter pages"
++			}
++		}
+ 	}
+ 
+-	override suspend fun getPageUrl(page: MangaPage): String = withMirrors {
+-		parser.getPageUrl(page).also { result ->
++	override suspend fun getPageUrl(page: MangaPage): String = withMirrors { active ->
++		active.getPageUrl(page).also { result ->
+ 			check(result.isNotEmpty()) { "Page url is empty" }
+ 		}
+ 	}
+ 
+ 	override suspend fun getFilterOptions(): MangaListFilterOptions = filterOptionsLazy.get()
+ 
+-	suspend fun getFavicons(): Favicons = withMirrors {
+-		parser.getFavicons()
++	suspend fun getFavicons(): Favicons = withMirrors { active ->
++		active.getFavicons()
+ 	}
+ 
+ 	override suspend fun getRelatedMangaImpl(seed: Manga): List<Manga> = parser.getRelatedManga(seed)
+ 
+-	override suspend fun getDetailsImpl(manga: Manga): Manga = withMirrors {
+-		parser.getDetails(manga)
++	override suspend fun getDetailsImpl(manga: Manga): Manga = withMirrors { active ->
++		active.getDetails(manga)
+ 	}
+ 
+ 	fun getAuthProvider(): MangaParserAuthProvider? = parser.authorizationProvider
+@@ -110,34 +109,16 @@ class ParserMangaRepository(
+ 
+ 	fun getConfig() = parser.config as SourceSettings
+ 
+-	private suspend fun <T : Any> withMirrors(block: suspend () -> T): T {
+-		if (!mirrorSwitcher.isEnabled) {
+-			return block()
+-		}
+-		val initialResult = runCatchingCancellable { block() }
+-		if (initialResult.isValidResult()) {
+-			return initialResult.getOrThrow()
++	private val trials = MirrorTrials()
++
++	private suspend fun <T : Any> withMirrors(block: suspend (MangaParser) -> T): T {
++		if (!mirrorSwitcher.isEnabled || domains.size < 2) return block(parser)
++		return trials.load(
++			current = { domain },
++			hosts = domains,
++			commit = { if (mirrorSwitcher.isEnabled) domain = it },
++		) { candidate ->
++			block(if (candidate == null) parser else mirrorSwitcher.trial(parser, candidate))
+ 		}
+-		val newResult = mirrorSwitcher.trySwitchMirror(this, block)
+-		return newResult ?: initialResult.getOrThrow()
+ 	}
+-
+-	private fun Result<Any>.isValidResult() = fold(
+-		onSuccess = {
+-			when (it) {
+-				is Collection<*> -> it.isNotEmpty()
+-				else -> true
+-			}
+-		},
+-		onFailure = {
+-			when (it.cause) {
+-				is CloudFlareProtectedException,
+-				is AuthRequiredException,
+-				is InteractiveActionRequiredException,
+-				is ProxyConfigException -> true
+-
+-				else -> false
+-			}
+-		},
+-	)
+ }
+diff --git a/app/src/main/kotlin/org/koitharu/kotatsu/core/prefs/SourceSettings.kt b/app/src/main/kotlin/org/koitharu/kotatsu/core/prefs/SourceSettings.kt
+index d040519..d5be24c 100644
+--- a/app/src/main/kotlin/org/koitharu/kotatsu/core/prefs/SourceSettings.kt
++++ b/app/src/main/kotlin/org/koitharu/kotatsu/core/prefs/SourceSettings.kt
+@@ -15,7 +15,7 @@ import org.koitharu.kotatsu.parsers.util.nullIfEmpty
+ import org.zeravrix.kotatsu.settings.utils.validation.DomainValidator
+ import java.io.File
+ 
+-class SourceSettings(context: Context, source: MangaSource) : MangaSourceConfig {
++class SourceSettings(context: Context, source: MangaSource, private val trialHost: String? = null) : MangaSourceConfig {
+ 
+     private val prefs = context.getSharedPreferences(
+         source.name.replace(File.separatorChar, '$'),
+@@ -39,7 +39,7 @@ class SourceSettings(context: Context, source: MangaSource) : MangaSourceConfig
+ 				.ifNullOrEmpty { key.defaultValue }
+ 				.sanitizeHeaderValue()
+ 
+-			is ConfigKey.Domain -> prefs.getString(key.key, key.defaultValue)
++			is ConfigKey.Domain -> trialHost ?: prefs.getString(key.key, key.defaultValue)
+ 				?.trim()
+ 				?.takeIf { DomainValidator.isValidDomain(it) }
+ 				?: key.defaultValue
+diff --git a/app/src/main/kotlin/org/koitharu/kotatsu/download/ui/worker/DownloadWorker.kt b/app/src/main/kotlin/org/koitharu/kotatsu/download/ui/worker/DownloadWorker.kt
+index fa26ad0..454f9cc 100644
+--- a/app/src/main/kotlin/org/koitharu/kotatsu/download/ui/worker/DownloadWorker.kt
++++ b/app/src/main/kotlin/org/koitharu/kotatsu/download/ui/worker/DownloadWorker.kt
+@@ -51,6 +51,7 @@ import org.zeravrix.kotatsu.core.network.MangaHttpClient
+ import org.zeravrix.kotatsu.core.network.imageproxy.ImageProxyInterceptor
+ import org.zeravrix.kotatsu.core.parser.MangaDataRepository
+ import org.zeravrix.kotatsu.core.parser.MangaRepository
++import org.zeravrix.kotatsu.core.parser.requireCompleteChapter
+ import org.zeravrix.kotatsu.core.prefs.AppSettings
+ import org.zeravrix.kotatsu.core.util.MimeTypes
+ import org.zeravrix.kotatsu.core.util.Throttler
+@@ -230,7 +231,8 @@ class DownloadWorker @AssistedInject constructor(
+ 					}
+ 					val pages = runFailsafe {
+ 						repo.getPages(chapter.value)
+-					} ?: continue
++					} ?: throw IOException("Chapter listing incomplete")
++					if (pages.isEmpty()) throw IOException("Empty chapter")
+ 					val pageCounter = AtomicInteger(0)
+ 					channelFlow {
+ 						val semaphore = Semaphore(MAX_PAGES_PARALLELISM)
+@@ -238,10 +240,11 @@ class DownloadWorker @AssistedInject constructor(
+ 							checkIsPaused()
+ 							launch {
+ 								semaphore.withPermit {
+-									runFailsafe {
++									val written = runFailsafe {
+ 										val url = repo.getPageUrl(page)
+ 										val file = cache[url]
+ 											?: downloadFile(url, destination, repo.source)
++										if (file.length() == 0L) throw IOException("Empty page file")
+ 										output.addPage(
+ 											chapter = chapter,
+ 											file = file,
+@@ -251,7 +254,9 @@ class DownloadWorker @AssistedInject constructor(
+ 										if (file.extension == "tmp") {
+ 											file.deleteAwait()
+ 										}
++										true
+ 									}
++									if (written != true) throw IOException("Page ${pageIndex + 1} incomplete")
+ 									send(pageIndex)
+ 								}
+ 							}
+@@ -261,7 +266,7 @@ class DownloadWorker @AssistedInject constructor(
+ 							totalChapters = chapters.size,
+ 							currentChapter = chapterIndex,
+ 							totalPages = pages.size,
+-							currentPage = pageCounter.getAndIncrement(),
++							currentPage = pageCounter.incrementAndGet(),
+ 						)
+ 					}.withTicker(2L, TimeUnit.SECONDS).collect { progress ->
+ 						publishState(
+@@ -276,6 +281,7 @@ class DownloadWorker @AssistedInject constructor(
+ 							),
+ 						)
+ 					}
++					requireCompleteChapter(pages.size, pageCounter.get())
+ 					if (output.flushChapter(chapter.value)) {
+ 						runCatchingCancellable {
+ 							localStorageChanges.emit(LocalMangaParser(output.rootFile).getManga(withDetails = false))
+diff --git a/app/src/main/kotlin/org/koitharu/kotatsu/remotelist/ui/RemoteListViewModel.kt b/app/src/main/kotlin/org/koitharu/kotatsu/remotelist/ui/RemoteListViewModel.kt
+index 48a1330..995f18a 100644
+--- a/app/src/main/kotlin/org/koitharu/kotatsu/remotelist/ui/RemoteListViewModel.kt
++++ b/app/src/main/kotlin/org/koitharu/kotatsu/remotelist/ui/RemoteListViewModel.kt
+@@ -74,6 +74,7 @@ open class RemoteListViewModel @Inject constructor(
+ 	private val mangaList = MutableStateFlow<List<Manga>?>(null)
+ 	private val hasNextPage = MutableStateFlow(false)
+ 	private val listError = MutableStateFlow<Throwable?>(null)
++	private val pagingSession = org.zeravrix.cataloge.rs.util.PaginationSession()
+ 	private var loadingJob: Job? = null
+ 	private var randomJob: Job? = null
+ 
+@@ -146,7 +147,7 @@ open class RemoteListViewModel @Inject constructor(
+ 		loadingJob?.let {
+ 			if (it.isActive) return it
+ 		}
+-		return launchLoadingJob(Dispatchers.Default) {
++		return launchLoadingJob(Dispatchers.Default + pagingSession) {
+ 			try {
+ 				listError.value = null
+ 				val list = repository.getList(
+diff --git a/app/src/test/kotlin/org/zeravrix/kotatsu/core/parser/CatalogeIntegrationTest.kt b/app/src/test/kotlin/org/zeravrix/kotatsu/core/parser/CatalogeIntegrationTest.kt
+new file mode 100644
+index 0000000..2f17e0d
+--- /dev/null
++++ b/app/src/test/kotlin/org/zeravrix/kotatsu/core/parser/CatalogeIntegrationTest.kt
+@@ -0,0 +1,105 @@
++package org.zeravrix.kotatsu.core.parser
++
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.cancelAndJoin
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.test.runTest
++import org.junit.Assert.*
++import org.junit.Test
++import org.zeravrix.cataloge.rs.model.MangaParserSource
++import java.io.IOException
++import java.net.SocketTimeoutException
++
++class CatalogeIntegrationTest {
++    private val hosts = arrayOf("primary.invalid", "backup.invalid", "backup.invalid")
++    private var saved = hosts.first()
++
++    @Test
++    fun sourceRegistryAndEmptySearch() = runTest {
++        assertEquals(1256, MangaParserSource.entries.size)
++        assertEquals("KUMAPAGE", MangaParserSource.KUMAPAGE.name)
++        var requests = 0
++        val result = MirrorTrials().load({ saved }, hosts, { fail("Unexpected write") }) {
++            requests++
++            emptyList<String>()
++        }
++        assertTrue(result.isEmpty())
++        assertEquals(1, requests)
++    }
++
++    @Test
++    fun successfulTrialCommitsOnce() = runTest {
++        val calls = mutableListOf<String?>()
++        val result = MirrorTrials().load({ saved }, hosts, { saved = it }) { host ->
++            calls.add(host)
++            if (host == null) throw SocketTimeoutException()
++            assertEquals(hosts.first(), saved)
++            "success"
++        }
++        assertEquals("success", result)
++        assertEquals(listOf(null, hosts[1]), calls)
++        assertEquals(hosts[1], saved)
++    }
++
++    @Test
++    fun cancellingTrialDoesNotCommit() = runTest {
++        val entered = CompletableDeferred<Unit>()
++        val job = launch {
++            MirrorTrials().load<Unit>({ saved }, hosts, { saved = it }) { host ->
++                if (host == null) throw SocketTimeoutException()
++                entered.complete(Unit)
++                kotlinx.coroutines.awaitCancellation()
++            }
++        }
++        entered.await()
++        job.cancelAndJoin()
++        assertEquals(hosts.first(), saved)
++    }
++
++    @Test
++    fun manualHostChangeWins() = runTest {
++        try {
++            MirrorTrials().load({ saved }, hosts, { saved = it }) { host ->
++                if (host == null) throw SocketTimeoutException()
++                saved = "chosen.invalid"
++                "response"
++            }
++            fail("Stale result accepted")
++        } catch (_: SocketTimeoutException) {
++            assertEquals("chosen.invalid", saved)
++        }
++    }
++
++    @Test
++    fun failuresAreThrottledAndPolicyErrorsAreNotRetried() = runTest {
++        var now = 0L
++        val trials = MirrorTrials { now }
++        var calls = 0
++        suspend fun failWith(error: IOException) {
++            try {
++                trials.load<String>({ saved }, hosts, { fail() }) {
++                    calls++
++                    throw error
++                }
++                fail()
++            } catch (e: IOException) {
++                assertSame(error, e)
++            }
++        }
++        failWith(IOException("Access restricted"))
++        assertEquals(1, calls)
++        failWith(SocketTimeoutException())
++        failWith(SocketTimeoutException())
++        assertEquals(4, calls)
++        now = 31_000_000_000L
++        failWith(SocketTimeoutException())
++        assertEquals(6, calls)
++    }
++
++    @Test
++    fun incompleteChapterCannotBeFinalized() {
++        assertThrows(IOException::class.java) { requireCompleteChapter(0, 0) }
++        assertThrows(IOException::class.java) { requireCompleteChapter(3, 2) }
++        requireCompleteChapter(3, 3)
++    }
++}
