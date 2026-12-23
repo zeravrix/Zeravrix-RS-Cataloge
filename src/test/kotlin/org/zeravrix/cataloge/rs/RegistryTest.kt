@@ -25,8 +25,10 @@ internal class RegistryTest {
             listOf(source.name, source.title, source.locale, source.contentType.name, source.isBroken,
                 parser.configKeyDomain.presetValues.joinToString("|"), implementation).joinToString("\t")
         }
-        assertEquals(1256, rows.size)
-        assertEquals(374, MangaParserSource.entries.count { it.isBroken })
+        assertEquals(1257, rows.size)
+        assertEquals(374, MangaParserSource.entries.take(1256).count { it.isBroken })
+        assertEquals(MangaParserSource.DILAR, MangaParserSource.entries.last())
+        assertEquals(true, MangaParserSource.DILAR.isBroken)
         val expected = requireNotNull(javaClass.getResource("/registry.tsv")).readText().lines().dropLast(1)
         assertEquals(expected.size, rows.size)
         rows.forEachIndexed { index, row -> assertEquals(expected[index], row, "Registry entry $index") }

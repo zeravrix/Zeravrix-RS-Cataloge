@@ -234,9 +234,9 @@ MANGALEKO	Manga-Leko.org	ar	MANGA	false	manga-leko.org	site.madara.ar.MangaLeko
 MANGALINKNET	Link-Manga.com	ar	MANGA	false	link-manga.com	site.madara.ar.MangaLinkNet
 MANGALIONZ	Manga-Lionz	ar	MANGA	false	manga-lionz.com	site.madara.ar.MangaLionz
 MANGAPEAK	MangaPeak	ar	MANGA	true	mangapeak.org	site.madara.ar.MangaPeak
-MANGARBIC	MangaArabic	ar	MANGA	true	lekmanga.net	site.madara.ar.Mangarbic
+MANGARBIC	MangaArabic	ar	MANGA	true	mangaleknet.com	site.madara.ar.Mangarbic
 MANGAROSE	MangaRose	ar	MANGA	false	mangarose.net	site.madara.ar.MangaRose
-MANGASPARK	Manga-Spark	ar	MANGA	true	manga-spark.com	site.madara.ar.Mangaspark
+MANGASPARK	Manga-Spark	ar	MANGA	true	sparkmanga.net	site.madara.ar.Mangaspark
 MANGASTARZ	Manga-Starz	ar	MANGA	false	manga-starz.com	site.madara.ar.MangaStarz
 MANGATIME	MangaTime	ar	MANGA	true	mangatime.org	site.madara.ar.MangaTime
 MANHATIC	Manhatic	ar	HENTAI	false	manhatic.com	site.madara.ar.Manhatic
@@ -812,7 +812,7 @@ COSMICSCANS	CosmicScans.com	en	MANGA	true	cosmic-scans.com	site.mangareader.en.C
 CULTUREDWORKS	CulturedWorks	en	MANGA	false	culturedworks.com	site.mangareader.en.CulturedWorks
 CYPHERSCANS	CypherScans	en	MANGA	false	cypheroscans.xyz	site.mangareader.en.CypherScans
 DEXHENTAI	DexHentai	en	HENTAI	false	dexhentai.com	site.mangareader.en.DexHentai
-DRAKESCANS	DrakeComic	en	MANGA	true	drakecomic.org	site.mangareader.en.DrakeScans
+DRAKESCANS	DrakeComic	en	MANGA	true	drakecomic.net	site.mangareader.en.DrakeScans
 EDOUJIN	EHentaiManga	en	HENTAI	false	ehentaimanga.com	site.mangareader.en.EDoujin
 ELARCPAGE	ElarcPage	en	MANGA	true	elarctoon.com	site.mangareader.en.Elarcpage
 ENRYUMANGA	EnryuManga	en	MANGA	false	enryumanga.net	site.mangareader.en.EnryuManga
@@ -1254,3 +1254,4 @@ KOMIKINDO_INFO	KomikIndo.info	id	HENTAI	true	mangasusuku.com	site.zmanga.id.Komi
 MAID_ID	MaidId	id	MANGA	false	www.maid.my.id	site.zmanga.id.MaidId
 SHIRO_DOUJIN	ShiroDoujin	id	HENTAI	false	shirodoujin.com	site.zmanga.id.ShiroDoujin
 YURAMANGA	YuraManga	id	MANGA	true	www.yuramanga.my.id	site.zmanga.id.YuraManga
+DILAR	Dilar	ar	MANGA	true	dilar.tube	site.ar.Dilar
