@@ -57,7 +57,7 @@ SEKTEKOMIK	SekteKomik	id	MANGA	false	sektekomik.xyz	site.animebootstrap.id.Sekte
 FLIXSCANS	FlixScans.net	ar	MANGA	true	flixscans.net	site.ar.FlixScans
 HENTAMAN	Hentaman	ar	HENTAI	false	hentaman.net	site.ar.HentaMan
 MANGASTORM	MangaStorm	ar	MANGA	true	mangastorm.org	site.ar.MangaStorm
-TEAMXNOVEL	TeamXNovel	ar	MANGA	false	olympustaff.com	site.ar.TeamXNovel
+TEAMXNOVEL	TeamXNovel	ar	MANGA	false	fareeqx.com	site.ar.TeamXNovel
 ANIBEL	Anibel	be	MANGA	true	anibel.net	site.be.AnibelParser
 MANGAHAUS	MangaHaus	de	MANGA	false	www.mangahaus.com	site.cupfox.de.MangaHaus
 ENLIGNEMANGA	EnLigneManga	fr	MANGA	true	www.enlignemanga.com	site.cupfox.fr.EnLigneManga
@@ -221,12 +221,12 @@ MANYTOON_CLUB	ManyToon.club		HENTAI	false	manytoon.club	site.madara.all.ManyToon
 ARABSHENTAI	Arabs Hentai	ar	HENTAI	false	arabshentai.com	site.madara.ar.ArabsHentai
 ARABTOONS	ArabToons	ar	HENTAI	false	arabtoons.net	site.madara.ar.ArabToons
 ASQORG	3Asq	ar	MANGA	false	3asq.org	site.madara.ar.Asq
-AZORAMOON	AzoraMoon	ar	MANGA	false	azoramoon.com	site.madara.ar.AzoraMoon
+AZORAMOON	AzoraMoon	ar	MANGA	false	azorafly.com	site.madara.ar.AzoraMoon
 COMICARAB	ComicArab	ar	MANGA	true	comicarab.com	site.madara.ar.ComicArab
 CROWSCANS	Hadess	ar	MANGA	false	www.hadess.xyz	site.madara.ar.CrowScans
 GATEMANGA	GateManga	ar	MANGA	true	gatemanga.com	site.madara.ar.GateManga
 GMANGA	Gmanga	ar	MANGA	false	gmanga.site	site.madara.ar.Gmanga
-MANGALEK	LekManga	ar	MANGA	false	lekmanga.net	site.madara.ar.LekManga
+MANGALEK	LekManga	ar	MANGA	false	mangaleknet.com	site.madara.ar.LekManga
 LEKMANGACOM	LekMangaCom	ar	MANGA	false	lekmanga.com	site.madara.ar.LekMangaCom
 LEKMANGAORG	LekManga.org	ar	MANGA	false	lekmanga.org	site.madara.ar.LekMangaOrg
 LIKEMANGANET	Like-Manga.net	ar	MANGA	false	like-manga.net	site.madara.ar.LikeMangaNet
@@ -793,7 +793,7 @@ MANGANOON	MangaNoon	ar	MANGA	true	vrnoin.site	site.mangareader.ar.MangaNoon
 MANGAPRO	MangaPro	ar	MANGA	false	promanga.pro	site.mangareader.ar.MangaPro
 MANJANOON	Manjanoon	ar	MANGA	false	vrnoin.site	site.mangareader.ar.Manjanoon
 NOONSCAN	NoonScan.com	ar	MANGA	true	noonscan.com	site.mangareader.ar.NoonScan
-NORMOYUN	MangaSwat	ar	MANGA	false	swatscans.com	site.mangareader.ar.Normoyun
+NORMOYUN	MangaSwat	ar	MANGA	false	meshmanga.com	site.mangareader.ar.Normoyun
 PEACHBL	PeachBl	ar	HENTAI	false	peach-bl.com	site.mangareader.ar.PeachBl
 POTATOMANGA	PotatoManga	ar	MANGA	true	potatomanga.xyz	site.mangareader.ar.PotatoManga
 SCARMANGA	ScarManga	ar	MANGA	true	scarmanga.com	site.mangareader.ar.ScarManga
