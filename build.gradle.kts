@@ -11,6 +11,7 @@ group = "org.zeravrix"
 version = "1.0.0"
 
 tasks.test {
+    outputs.file(layout.buildDirectory.file("reports/adapter-handlers.tsv"))
     useJUnitPlatform { excludeTags("live") }
     systemProperty("junit.jupiter.execution.parallel.enabled", "false")
 }

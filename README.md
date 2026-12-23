@@ -46,7 +46,16 @@ suspend fun browse(context: MangaLoaderContext): List<Manga> {
 }
 ```
 
-Use a separate parser for each independent list. Advance the offset by the result count. Shared pagination and specific adapter fixes are still pending.
+Advance the offset by the result count. An empty list ends paging and offset zero refreshes it. When identical searches share a parser, keep a separate pagination session per screen and reuse it across page requests.
+
+```kotlin
+val session = org.zeravrix.cataloge.rs.util.PaginationSession()
+val page = kotlinx.coroutines.withContext(session) {
+    parser.getList(offset, order, filter)
+}
+```
+
+The [Phone integration guide](docs/phone-integration.md) shows how to test a pinned Phone checkout without changing the upstream repository.
 
 ## Verification status
 

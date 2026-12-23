@@ -69,9 +69,11 @@ internal class PagingContractTest {
     }
 
     @Test
-    fun wrapperExposesAuthProvider() {
+    fun wrapperExposesAuthProvider() = runTest {
         val parser = Probe(1)
-        assertSame(parser, MangaParserWrapper(parser).authorizationProvider)
+        val provider = requireNotNull(MangaParserWrapper(parser).authorizationProvider)
+        assertSame(parser, provider)
+        assertFalse(provider.isAuthorized())
     }
 
     @Test

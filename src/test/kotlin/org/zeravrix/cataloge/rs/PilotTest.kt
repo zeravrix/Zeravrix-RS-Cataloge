@@ -95,4 +95,26 @@ internal class PilotTest {
             assertThrows<ParseException> { parser.getPages(chapter(source)) }
         }
     }
+
+    @Test
+    fun bothReadersRejectRepeatedOrBlankImageUrls() = runTest {
+        for ((source, root) in listOf(KUMAPAGE to "class=content_place", MANHWAINDO to "id=readerarea")) {
+            for (contents in listOf("", "<img src='#'>", "<img src='  '>", "<img src='/1.jpg'><img src='/1.jpg'>")) {
+                val parser = FixtureContext { "<div $root>$contents</div>" }.newParserInstance(source)
+                assertThrows<ParseException> { parser.getPages(chapter(source)) }
+            }
+        }
+    }
+
+    @Test
+    fun lazyPageUrlWinsOverPlaceholderAndSizes() = runTest {
+        val context = FixtureContext {
+            "<div id=readerarea><img data-sizes='auto' src='/1.jpg'>" +
+                "<img data-lazy-src='/2.jpg' src='/loading.gif'><img src='/3.jpg'></div>"
+        }
+        val parser = context.newParserInstance(MANHWAINDO)
+        assertEquals((1..3).map { "https://manhwaindo.one/$it.jpg" },
+            parser.getPages(chapter(MANHWAINDO)).map { it.url })
+        assertEquals(1, context.requests.size)
+    }
 }
