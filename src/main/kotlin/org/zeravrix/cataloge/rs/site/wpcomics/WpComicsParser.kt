@@ -147,6 +147,8 @@ internal abstract class WpComicsParser(
 
 	protected open val coverDiv = "div.image a img"
 
+	protected open fun coverUrl(image: Element?): String? = image?.findImageUrl().orEmpty()
+
 	protected open fun parseMangaList(doc: Document, tagMap: ArrayMap<String, MangaTag>): List<Manga> {
 		return doc.select("div.items div.item").mapNotNull { item ->
 			val tooltipElement = item.selectFirst("div.box_tootip")
@@ -170,7 +172,7 @@ internal abstract class WpComicsParser(
 				publicUrl = absUrl,
 				rating = RATING_UNKNOWN,
 				contentRating = null,
-				coverUrl = item.selectFirst(coverDiv)?.findImageUrl().orEmpty(),
+				coverUrl = coverUrl(item.selectFirst(coverDiv)),
 				largeCoverUrl = null,
 				tags = mangaTags,
 				state = mangaState,

@@ -2,7 +2,7 @@
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-required = {"RegistryTest", "PageValidationTest", "PaginatorTest"}
+required = {"RequestContractTest", "RegistryTest", "PilotTest", "FamilyTest", "PagingContractTest", "PageValidationTest", "PaginatorTest"}
 total = 0
 for path in Path("build/test-results/test").glob("TEST-*.xml"):
     suite = ET.parse(path).getroot()
@@ -24,7 +24,7 @@ from zipfile import ZipFile
 
 with ZipFile("build/libs/zeravrix-cataloge-rs-1.0.0.jar") as jar:
     paths = set(jar.namelist())
-    for name in ("MangaParserFactory", "model/MangaParserSource", "util/CSSBackground"):
+    for name in ("MangaParserFactoryKt", "model/MangaParserSource", "util/CSSBackground"):
         if f"org/zeravrix/cataloge/rs/{name}.class" not in paths:
             raise SystemExit(f"Missing {name} in library")
     for name in paths:

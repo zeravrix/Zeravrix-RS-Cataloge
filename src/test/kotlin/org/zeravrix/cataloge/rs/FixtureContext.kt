@@ -7,7 +7,7 @@ import org.zeravrix.cataloge.rs.bitmap.Bitmap
 import org.zeravrix.cataloge.rs.model.MangaSource
 import java.util.concurrent.CopyOnWriteArrayList
 
-internal class FixtureContext(
+internal open class FixtureContext(
     private val reply: (Request) -> String = { error("Unexpected request to ${it.url.host}") },
 ) : MangaLoaderContext() {
     val requests = CopyOnWriteArrayList<Request>()
@@ -24,7 +24,7 @@ internal class FixtureContext(
             )).build()
     }.build()
 
-    override fun getConfig(source: MangaSource) = SourceConfigMock()
+    override fun getConfig(source: MangaSource): org.zeravrix.cataloge.rs.config.MangaSourceConfig = SourceConfigMock()
     override fun getDefaultUserAgent() = "Fixture/1"
     @Deprecated("Provide a base URL")
     override suspend fun evaluateJs(script: String): String = error("No script fixture")

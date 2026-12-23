@@ -1,5 +1,6 @@
 package org.zeravrix.cataloge.rs.site.wpcomics.vi
 
+import org.jsoup.nodes.Element
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import org.zeravrix.cataloge.rs.Broken
@@ -19,6 +20,9 @@ internal class NetTruyenX(context: MangaLoaderContext) :
     override fun getRequestHeaders() = super.getRequestHeaders().newBuilder()
 		.add("referer", "https://$domain/")
 		.build()
+
+    override fun coverUrl(image: Element?): String? =
+        image?.src(arrayOf("data-src", "data-original", "data-lazy-src", "src"))
 
     override val selectDesc = "div.detail-content div.shortened"
     override val selectState = "li.status p.col-xs-8"
