@@ -63,7 +63,7 @@ publishing {
 
 dependencies {
     implementation(libs.kotlinx.coroutines.core)
-    implementation(libs.okhttp)
+    api(libs.okhttp)
     implementation(libs.okio)
     implementation(libs.json)
     implementation(libs.tweetnacl)

@@ -1,6 +1,8 @@
 package org.zeravrix.cataloge.rs
 
 import kotlinx.coroutines.test.runTest
+import org.zeravrix.cataloge.rs.util.src
+import org.zeravrix.cataloge.rs.util.requireSrc
 import org.json.JSONArray
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
@@ -10,6 +12,14 @@ import org.zeravrix.cataloge.rs.model.MangaParserSource.*
 import org.zeravrix.cataloge.rs.site.mangareader.MangaReaderParser
 
 internal class BatchRecoveryTest {
+    @Test
+    fun readerSelectsLargestValidDensityWithoutUpsizingCovers() {
+        val img = org.jsoup.Jsoup.parse("""<img srcset="/small.webp 1x, /large.webp 2x, /bad.webp NaNx">""",
+            "https://fixture.invalid/").selectFirst("img")!!
+        assertEquals("https://fixture.invalid/small.webp", img.src())
+        assertEquals("https://fixture.invalid/large.webp", img.requireSrc())
+    }
+
     @Test
     fun readerUsesOneCompleteMirrorWithoutCombiningPages() = runTest {
         val context = FixtureContext {
@@ -42,7 +52,7 @@ internal class BatchRecoveryTest {
             assertEquals(listOf("/a", "/b"), items.map { it.url })
             assertTrue(items.first().coverUrl.orEmpty().endsWith("/a.jpg"))
             val chapter = MangaChapter(7, null, 1f, 0, "/read", null, 0, null, key)
-            assertEquals("/first.png", parser.getPages(chapter).single().url)
+            assertEquals("/other.png", parser.getPages(chapter).single().url)
         }
     }
 

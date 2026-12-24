@@ -161,31 +161,48 @@ public fun Element.attrOrNull(vararg names: String): String? {
 
 @InternalParsersApi
 @JvmOverloads
-public fun Element.src(
-	names: Array<String> = arrayOf(
-		"data-src",
-		"data-cfsrc",
-		"data-original",
-		"data-cdn",
-		"data-lazy-src",
-		"data-lazy-srcset",
-		"data-srcset",
-		"srcset",
-		"original-src",
-		"data-wpfc-original-src",
-		"src",
-	),
-): String? {
+public fun Element.src(names: Array<String> = imageAttributes): String? = imageSource(names, false)
+
+private val imageAttributes = arrayOf(
+	"data-src",
+	"data-cfsrc",
+	"data-original",
+	"data-cdn",
+	"data-lazy-src",
+	"data-lazy-srcset",
+	"data-srcset",
+	"srcset",
+	"original-src",
+	"data-wpfc-original-src",
+	"src",
+)
+
+private fun Element.imageSource(names: Array<String>, fullSize: Boolean): String? {
 	for (name in names) {
 		if (name == "srcset" || name.endsWith("-srcset")) {
 			// Width and density descriptors are not part of the URL.
 			val candidates = attrOrNull(name)?.trim() ?: continue
 			val base = baseUri().toHttpUrlOrNull() ?: continue
-			for (candidate in candidates.split(srcsetSeparator)) {
-				val url = candidate.trim().takeWhile { !it.isWhitespace() }
+			// Preserve the first candidate for thumbnails. Reader pages prefer the largest valid variant.
+			var best: String? = null
+			var bestSize = 0.0
+			for (candidate in candidates.splitToSequence(srcsetSeparator)) {
+				val value = candidate.trim()
+				val url = value.takeWhile { !it.isWhitespace() }
 				if (url.isBlank() || url.startsWith("data:", true) || url.startsWith('#')) continue
-				base.resolve(url)?.let { return it.toString() }
+				val descriptor = value.substring(url.length).trim()
+				val size = when {
+					descriptor.isEmpty() -> 1.0
+					descriptor.endsWith('w') || descriptor.endsWith('x') -> descriptor.dropLast(1).toDoubleOrNull() ?: continue
+					else -> continue
+				}
+				if (!size.isFinite() || size <= bestSize) continue
+				val resolved = base.resolve(url)?.toString() ?: continue
+				if (!fullSize) return resolved
+				best = resolved
+				bestSize = size
 			}
+			if (best != null) return best
 		} else {
 			val value = attrOrNull(name)?.trim() ?: continue
 			if (value.isBlank() || value.startsWith('#') || value.startsWith("data:", true)) continue
@@ -198,7 +215,7 @@ public fun Element.src(
 private val srcsetSeparator = Regex(""",\s+|(?<=[wx]),(?=\S)""")
 
 @InternalParsersApi
-public fun Element.requireSrc(): String = parseNotNull(src()) {
+public fun Element.requireSrc(): String = parseNotNull(imageSource(imageAttributes, true)) {
 	"Image src not found"
 }
 

@@ -27,8 +27,8 @@ jobs:
       - name: Compile and resolve test dependencies
         run: ./gradlew clean prepareOfflineTests --max-workers=2
       - name: Run offline checks
-        run: ./gradlew --offline check jar --max-workers=2
+        run: ./gradlew --offline check jar generatePomFileForMavenJavaPublication --max-workers=2
       - name: Verify test discovery and source count
         run: |
-          python3 tools/check_results.py
+          python3 tools/check_results.py --publication
           git diff --exit-code -- .github/summary.yaml

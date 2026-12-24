@@ -162,17 +162,56 @@ internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, Ma
 		manga.copy(chapters = chapters)
 	}
 
+	// Page models can be persisted. Keep signed URLs only in this short-lived parser cache.
+	private class Manifest(val urls: Map<Int, String>, val time: Long = System.nanoTime())
+	private val readerMutex = Mutex()
+	private val manifests = LinkedHashMap<String, Manifest>(4, 0.75f, true)
+	private val pageMarker = "#dilar-page="
+
 	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
-		val path = chapter.url
+		if (chapter.source != source) unavailable()
+		return manifest(chapter.url).keys.map { order ->
+			val id = generateUid(chapter.id.toString() + "/" + order)
+			MangaPage(id, chapter.url + pageMarker + order, null, source)
+		}
+	}
+
+	override suspend fun getPageUrl(page: MangaPage): String {
+		if (page.source != source) unavailable()
+		if (pageMarker !in page.url) {
+			// Older catalogue versions returned direct links.
+			val url = page.url.toHttpUrlOrNull() ?: unavailable()
+			if (!url.isHttps || url.host != "dilar.tube" || url.port != 443 ||
+				url.username.isNotEmpty() || url.password.isNotEmpty()) unavailable()
+			return url.toString()
+		}
+		val order = page.url.substringAfterLast(pageMarker).toIntOrNull() ?: unavailable()
+		return manifest(page.url.substringBeforeLast(pageMarker))[order] ?: unavailable()
+	}
+
+	private suspend fun manifest(path: String): Map<Int, String> = readerMutex.withLock {
+		val now = System.nanoTime()
+		val iterator = manifests.values.iterator()
+		while (iterator.hasNext()) {
+			if (now - iterator.next().time >= TimeUnit.MINUTES.toNanos(2)) iterator.remove()
+		}
+		manifests[path]?.let { return@withLock it.urls }
+		val urls = loadManifest(path)
+		if (manifests.size >= 3) manifests.remove(manifests.keys.first())
+		manifests[path] = Manifest(urls)
+		urls
+	}
+
+	private suspend fun loadManifest(path: String): Map<Int, String> {
 		if (!path.startsWith("/reader/") || path.substringAfter("/reader/").substringBefore('/').toLongOrNull() == null ||
-			path.contains("..") || '\\' in path || chapter.source != source
-		) throw ParseException("Invalid Dilar reader link", path)
+			path.contains("..") || '\\' in path
+		) throw ParseException("Invalid Dilar reader link", domain)
 		val reader = path.toAbsoluteUrl(domain)
 		val target = reader.toHttpUrlOrNull()
 		if (target == null || !target.isHttps || target.host != "dilar.tube" || target.port != 443 ||
 			target.username.isNotEmpty() || target.password.isNotEmpty() || target.pathSegments.first() != "reader" ||
 			target.pathSegments.count { it.isNotEmpty() } != 4 || target.query != null || target.fragment != null
-		) throw ParseException("Invalid Dilar reader link", path)
+		) throw ParseException("Invalid Dilar reader link", domain)
 		val doc = try {
 			webClient.httpGet(reader).parseHtml()
 		} catch (e: HttpStatusException) {
@@ -182,14 +221,14 @@ internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, Ma
 		// Only use page images explicitly published in reader markup. Never infer an asset path.
 		val images = doc.select("#readerarea img, [data-reader] img[data-page], img[itemprop=contentUrl][data-page]")
 		if (doc.selectFirst(".login-required, .content-blocked") != null) unavailable()
-		if (images.isEmpty()) return freePages(target, chapter)
+		if (images.isEmpty()) return freePages(target)
 		val seen = HashSet<String>()
-		return images.map { img ->
+		return images.withIndex().associate { (index, img) ->
 			val url = img.src()?.toHttpUrlOrNull()
 			if (url == null || !url.isHttps || url.host != domain || url.port != 443 ||
 				url.username.isNotEmpty() || url.password.isNotEmpty() || !seen.add(url.toString())
 			) unavailable()
-			MangaPage(generateUid(url.toString()), url.toString(), null, source)
+			index to url.toString()
 		}
 	}
 
@@ -202,7 +241,7 @@ internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, Ma
 			.followSslRedirects(false).cache(null).retryOnConnectionFailure(false).build(), source)
 	}
 
-	private suspend fun freePages(reader: HttpUrl, chapter: MangaChapter): List<MangaPage> {
+	private suspend fun freePages(reader: HttpUrl): Map<Int, String> {
 		val series = reader.pathSegments[1].toLongOrNull() ?: unavailable()
 		val number = reader.pathSegments[3].toBigDecimalOrNull() ?: unavailable()
 		val headers = Headers.Builder().add("Accept", "application/json")
@@ -239,9 +278,9 @@ internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, Ma
 					!files.add(file) || rowsByOrder.put(order, file) != null) unavailable()
 			}
 			if (rowsByOrder.isEmpty()) unavailable()
-			return rowsByOrder.map { (order, file) ->
+			return rowsByOrder.mapValues { (_, file) ->
 				val url = root.newBuilder().addPathSegment(file).addQueryParameter("t", media).build()
-				MangaPage(generateUid(chapter.id.toString() + "/" + order), url.toString(), null, source)
+				url.toString()
 			}
 		} catch (e: HttpStatusException) {
 			if (e.statusCode !in setOf(402, 403, 409, 423)) throw e

@@ -1,3 +1,11 @@
+# Unreleased
+
+- Keep temporary Dilar media credentials out of page records. Resolve references on demand with a bounded in-memory cache.
+- Reuse recent Mangalek previews after a denied details request. Preserve existing chapter lists.
+- Prefer the largest valid responsive image for reader pages and the first valid candidate for thumbnails.
+- Expose OkHttp to Gradle consumers because public catalogue types use its interfaces. Verify publication dependency scopes in CI.
+- Document the [native integration path](docs/native-integration.md), including page resolution and resume.
+
 # ZERAVRIX Cataloge RS 1.0.0
 
 This independent continuation of [Kotatsu Parsers](https://github.com/KotatsuApp/kotatsu-parsers) changes the package and artifact coordinates. Consumers must update their imports and rebuild.

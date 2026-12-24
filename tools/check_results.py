@@ -1,8 +1,13 @@
 """Fail CI if selection or discovery dropped a required suite."""
+import argparse
 from pathlib import Path
 from zipfile import ZipFile
 import csv
 import xml.etree.ElementTree as ET
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--publication", action="store_true", help="Also check Maven dependency scopes")
+args = parser.parse_args()
 
 required = {
     "RequestContractTest", "RegistryTest", "PilotTest", "FamilyTest", "PagingContractTest",
@@ -58,3 +63,19 @@ with ZipFile(processor) as jar:
         raise SystemExit("Unexpected KSP provider")
     jar.getinfo(provider.replace(".", "/") + ".class")
 print("Verified Java 8 bytecode, generated classes and KSP provider")
+
+if args.publication:
+    pom = ET.parse("build/publications/mavenJava/pom-default.xml")
+    scopes = {
+        (dep.findtext("{*}groupId"), dep.findtext("{*}artifactId")): dep.findtext("{*}scope", "compile")
+        for dep in pom.findall("./{*}dependencies/{*}dependency")
+    }
+    for group, artifact, scope in (
+        ("com.squareup.okhttp3", "okhttp-jvm", "compile"),
+        ("org.jsoup", "jsoup", "compile"),
+        ("io.github.neodix42", "tweetnacl-java-8", "runtime"),
+        ("at.favre.lib", "hkdf", "runtime"),
+    ):
+        if scopes.get((group, artifact)) != scope:
+            raise SystemExit(f"Expected {group}:{artifact} in Maven {scope} scope")
+    print("Verified published reader dependencies")

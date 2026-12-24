@@ -33,9 +33,9 @@ internal abstract class ArabicArchive(
 	// Keep only the latest public page. Never replace an existing full chapter list.
 	private data class Recent(val host: String, val books: List<Manga>, val time: Long = System.nanoTime(), val denied: Boolean = false)
 	@Volatile private var recent: Recent? = null
-	private fun recentBooks() = recent?.takeIf {
+	private fun recentArchive() = recent?.takeIf {
 		it.host == domain && System.nanoTime() - it.time < java.util.concurrent.TimeUnit.MINUTES.toNanos(10)
-	}?.books.orEmpty()
+	}
 
 	private fun latestLinks(card: Element, series: String): List<MangaChapter> {
 		val prefix = series.trimEnd('/') + "/"
@@ -67,23 +67,29 @@ internal abstract class ArabicArchive(
 		}
 	}
 
-	override suspend fun getDetails(manga: Manga): Manga = try {
-		super.getDetails(manga)
-	} catch (e: HttpStatusException) {
-		if (e.statusCode != 403) throw e
-		recent = recent?.copy(denied = true)
-		val cached = recentBooks().find { it.id == manga.id && !it.chapters.isNullOrEmpty() } ?: throw e
-		if (manga.chapters.isNullOrEmpty()) manga.copy(chapters = cached.chapters) else manga
+	override suspend fun getDetails(manga: Manga): Manga {
+		val archive = recentArchive()
+		val preview = archive?.books?.find { it.id == manga.id && !it.chapters.isNullOrEmpty() }
+		val fallback = if (manga.chapters.isNullOrEmpty()) preview?.let { manga.copy(chapters = it.chapters) } else manga
+		if (archive?.denied == true && preview != null && fallback != null) return fallback
+		return try {
+			super.getDetails(manga)
+		} catch (e: HttpStatusException) {
+			if (e.statusCode != 403 || archive == null || preview == null || fallback == null) throw e
+			if (recent === archive) recent = archive.copy(denied = true)
+			fallback
+		}
 	}
 
 	override suspend fun getListPage(page: Int, order: SortOrder, filter: MangaListFilter): List<Manga> {
 		val path = if (page == 1) "/" else "/page/$page/"
-		val query = filter.query?.trim()?.takeIf { it.isNotEmpty() }?.let { "?s=${it.urlEncoded()}" }.orEmpty()
 		val term = filter.query?.trim().orEmpty()
+		val query = if (term.isEmpty()) "" else "?s=" + term.urlEncoded()
+		val archive = recentArchive()
 		val matches = if (term.isNotEmpty() && page == 1) {
-			recentBooks().filter { it.title.contains(term, ignoreCase = true) }.map { it.copy(chapters = null) }
+			archive?.books.orEmpty().filter { it.title.contains(term, ignoreCase = true) }
 		} else emptyList()
-		if (recent?.denied == true && matches.isNotEmpty()) return matches
+		if (archive?.denied == true && matches.isNotEmpty()) return matches
 		val doc = try {
 			webClient.httpGet("https://$domain$path$query").parseHtml()
 		} catch (e: HttpStatusException) {
@@ -92,15 +98,12 @@ internal abstract class ArabicArchive(
 		}
 		val cards = doc.select("div.page-item-detail")
 		if (cards.isEmpty() || doc.selectFirst("div.row.c-tabs-item__content") != null) return parseMangaList(doc)
-		val previews = mutableMapOf<String, List<MangaChapter>>()
+		val remember = domain == "mangaleknet.com" && page == 1 && query.isEmpty()
 		val books = cards.mapNotNull { card ->
 			val link = card.selectFirst(".post-title a[href]") ?: card.selectFirst("a[href^=/manga/]") ?: return@mapNotNull null
 			val href = link.attrAsRelativeUrl("href")
 			if (!href.startsWith("/manga/") || href.trim('/').count { it == '/' } != 1) return@mapNotNull null
 			val title = card.selectFirst(".post-title")?.textOrNull() ?: return@mapNotNull null
-			if (domain == "mangaleknet.com" && page == 1 && query.isEmpty()) {
-				previews[href] = latestLinks(card, href)
-			}
 			val score = card.selectFirst(".score")?.text()?.toFloatOrNull()?.takeIf { it in 0f..5f }
 			Manga(
 				id = generateUid(href), url = href, publicUrl = href.toAbsoluteUrl(domain), title = title,
@@ -108,13 +111,10 @@ internal abstract class ArabicArchive(
 				altTitles = emptySet(), tags = emptySet(), state = null, authors = emptySet(),
 				contentRating = if (card.selectFirst(".adult-confirm") != null) ContentRating.ADULT else null,
 				source = source,
+				chapters = if (remember) latestLinks(card, href).takeIf { it.isNotEmpty() } else null,
 			)
 		}.distinctBy { it.id }
-		if (domain == "mangaleknet.com" && page == 1 && query.isEmpty()) {
-			val listed = books.map { it.copy(chapters = previews[it.url]?.takeIf { links -> links.isNotEmpty() }) }
-			recent = Recent(domain, listed)
-			return listed
-		}
+		if (remember) recent = Recent(domain, books)
 		return books
 	}
 }

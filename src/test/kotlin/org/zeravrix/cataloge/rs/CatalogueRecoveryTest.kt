@@ -1,5 +1,7 @@
 package org.zeravrix.cataloge.rs
 
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.test.runTest
 import org.json.JSONArray
 import org.json.JSONObject
@@ -150,9 +152,32 @@ internal class CatalogueRecoveryTest {
         val parser = context.newParserInstance(DILAR)
         assertEquals("أمل جديد", parser.getList(0, SortOrder.UPDATED, MangaListFilter(query = "امل جـديد")).single().title)
         val chapter = MangaChapter(7, null, 1f, 0, "/reader/41/book/1", null, 0, null, DILAR)
-        assertEquals(listOf("https://dilar.tube/one.png", "https://dilar.tube/two.png"), parser.getPages(chapter).map { it.url })
+        assertEquals(listOf("https://dilar.tube/one.png", "https://dilar.tube/two.png"), parser.getPages(chapter).map { parser.getPageUrl(it) })
         html = """<div id=readerarea><img src="https://other.invalid/one.png"></div>"""
-        assertTrue(runCatching { parser.getPages(chapter) }.exceptionOrNull() is ContentUnavailableException)
+        assertTrue(runCatching { context.newParserInstance(DILAR).getPages(chapter) }.exceptionOrNull() is ContentUnavailableException)
+    }
+
+    @Test
+    fun dilarRestoresPagesWithoutSavingAccessParameters() = runTest {
+        var generation = 0
+        val ctx = FixtureContext {
+            generation++
+            """<div id=readerarea><img src="/page.webp?t=$generation"></div>"""
+        }
+        val chapter = MangaChapter(12, null, 1f, 0, "/reader/42/book/1", null, 0, null, DILAR)
+        val parser = ctx.newParserInstance(DILAR)
+        val page = parser.getPages(chapter).single()
+        assertFalse(page.url.contains('?'))
+        assertEquals("https://dilar.tube/page.webp?t=1", parser.getPageUrl(page))
+        val restored = ctx.newParserInstance(DILAR)
+        val resolved = List(8) { async { restored.getPageUrl(page) } }.awaitAll()
+        assertEquals(setOf("https://dilar.tube/page.webp?t=2"), resolved.toSet())
+        assertEquals(page, restored.getPages(chapter).single())
+        assertEquals(2, generation)
+        for (i in 2..4) restored.getPages(chapter.copy(id = i.toLong(), url = "/reader/42/book/$i"))
+        assertEquals("https://dilar.tube/page.webp?t=6", restored.getPageUrl(page))
+        assertTrue(runCatching { restored.getPageUrl(page.copy(url = "https://other.invalid/p")) }.isFailure)
+        assertEquals(6, generation)
     }
 
     @Test
@@ -169,6 +194,9 @@ internal class CatalogueRecoveryTest {
         val item = parser.getList(0, SortOrder.UPDATED, MangaListFilter.EMPTY).single()
         val details = parser.getDetails(item)
         assertEquals(listOf(7f, 8f), details.chapters.orEmpty().map { it.number })
+        assertEquals(details.chapters, parser.getDetails(item.copy(chapters = null)).chapters)
+        val saved = listOf(details.chapters!!.first().copy(id = 1, number = 1f)) + details.chapters.orEmpty()
+        assertEquals(saved, parser.getDetails(item.copy(chapters = saved)).chapters)
         assertEquals(item.id, parser.getList(0, SortOrder.UPDATED, MangaListFilter(query = "Exam")).single().id)
         assertEquals(2, context.requests.size)
     }
