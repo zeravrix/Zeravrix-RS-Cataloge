@@ -1,7 +1,10 @@
 package org.zeravrix.cataloge.rs.site.iken
 
 import org.jsoup.nodes.Document
+import org.json.JSONException
 import org.json.JSONObject
+import org.json.JSONTokener
+import org.zeravrix.cataloge.rs.exception.ParseException
 import org.json.JSONArray
 import org.zeravrix.cataloge.rs.MangaLoaderContext
 import org.zeravrix.cataloge.rs.config.ConfigKey
@@ -135,58 +138,88 @@ internal abstract class IkenParser(
 	protected open val datePattern = "yyyy-MM-dd"
 
 	override suspend fun getDetails(manga: Manga): Manga {
-		val seriesId = manga.id
-		val url = "https://$defaultDomain/api/chapters?postId=$seriesId&skip=0&take=900&order=desc&userid="
-		val json = webClient.httpGet(url).parseJson().getJSONObject("post")
-		val slug = json.getStringOrNull("slug")
-		val data = json.getJSONArray("chapters").asTypedList<JSONObject>()
-			.filter { !it.optBoolean("isLocked") && it.optBoolean("isAccessible", true) }
+		val chapters = ArrayList<MangaChapter>()
 		val dateFormat = SimpleDateFormat(datePattern, Locale.ENGLISH)
-		return manga.copy(
-			chapters = data.mapChapters(reversed = true) { i, it ->
-				val slugName = if (slug.isNullOrEmpty()) {
-					it.getJSONObject("mangaPost").getString("slug")
-				} else {
-					slug
-				}
-				val chapterUrl = "/series/$slugName/${it.getString("slug")}"
-				MangaChapter(
-					id = it.getLong("id"),
-					title = null,
-					number = it.getFloatOrDefault("number", 0f),
-					volume = 0,
-					url = chapterUrl,
-					scanlator = null,
-					uploadDate = dateFormat.parseSafe(it.getString("createdAt").substringBefore("T")),
-					branch = null,
-					source = source,
-				)
-			},
-		)
+		val seen = HashSet<Long>()
+		var offset = 0
+		do {
+			val url = "https://$defaultDomain/api/chapters?postId=${manga.id}&skip=$offset&take=900&order=desc&userid="
+			val response = webClient.httpGet(url).parseJson()
+			val post = response.getJSONObject("post")
+			val rows = post.getJSONArray("chapters")
+			val total = response.optInt("totalChapterCount", offset + rows.length())
+			if (offset + rows.length() > total || (rows.length() == 0 && offset < total)) {
+				throw ParseException("Inconsistent chapter count", url)
+			}
+			for (index in 0 until rows.length()) {
+				val row = rows.getJSONObject(index)
+				if (row.optBoolean("isLocked") || !row.optBoolean("isAccessible", true)) continue
+				val id = row.getLong("id")
+				if (!seen.add(id)) throw ParseException("Repeated chapter", url)
+				val series = post.getStringOrNull("slug") ?: row.optJSONObject("mangaPost")?.getStringOrNull("slug")
+					?: manga.url.trimEnd('/').substringAfterLast('/')
+				chapters.add(MangaChapter(
+					id = id, title = row.getStringOrNull("title"), number = row.getFloatOrDefault("number", 0f),
+					volume = 0, url = "/series/$series/${row.getString("slug")}",
+					scanlator = null, uploadDate = dateFormat.parseSafe(row.optString("createdAt").substringBefore('T')),
+					branch = null, source = source,
+				))
+			}
+			// Locked rows still count toward the provider's next offset.
+			offset += rows.length()
+		} while (offset < total)
+		return manga.copy(chapters = chapters.asReversed())
 	}
 
 	protected open val selectPages = "main section img"
 
 	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
-		val fullUrl = chapter.url.toAbsoluteUrl(domain)
-		val doc = webClient.httpGet(fullUrl).parseHtml()
-
-		if (doc.selectFirst("svg.lucide-lock") != null) {
-			throw ContentUnavailableException("Chapter is locked")
-		}
-
-		val imagesJson = doc.getNextJson("images")
-		val images = parseImagesJson(imagesJson)
-
-		return images.map { p ->
-			MangaPage(
-				id = generateUid(p),
-				url = p,
-				preview = null,
-				source = source,
-			)
+		val doc = webClient.httpGet(chapter.url.toAbsoluteUrl(domain)).parseHtml()
+		if (doc.selectFirst("svg.lucide-lock") != null) throw ContentUnavailableException("Chapter is locked")
+		val panels = doc.select("img[data-reader-page-image]")
+		val urls = if (panels.isNotEmpty()) {
+			panels.mapIndexed { index, panel ->
+				if (panel.hasAttr("data-reader-index") && panel.attr("data-reader-index").toIntOrNull() != index) {
+					doc.parseFailed("Unexpected reader image order")
+				}
+				panel.requireSrc()
+			}
+		} else doc.readerImages()
+		val seen = HashSet<String>()
+		return urls.map { url ->
+			if (url.isBlank() || !seen.add(url)) doc.parseFailed("Invalid or repeated image")
+			MangaPage(id = generateUid(url), url = url, preview = null, source = source)
 		}
 	}
+
+	// Next can split one JSON field between script tags. Decode string chunks without executing them.
+	private fun Document.readerImages(): List<String> {
+		val chunks = StringBuilder()
+		fun images(text: String): List<String>? {
+			for (match in imageField.findAll(text)) {
+				val rows = try {
+					JSONTokener(text.substring(match.range.last + 1)).nextValue() as? JSONArray
+				} catch (_: JSONException) {
+					null
+				} ?: continue
+				if (rows.length() == 0 || rows.optJSONObject(0)?.has("url") != true) continue
+				return List(rows.length()) { rows.getJSONObject(it).getString("url") }
+			}
+			return null
+		}
+		for (script in select("script")) {
+			val data = script.data().trim()
+			if (data.startsWith("self.__next_f.push([1,")) {
+				val chunk = JSONArray(data.substringAfter("push(").substringBeforeLast(')'))
+				chunks.append(chunk.getString(1))
+			} else {
+				images(data)?.let { return it }
+			}
+		}
+		return images(chunks.toString()) ?: parseFailed("Missing public reader images")
+	}
+
+	private val imageField = Regex("""\"images\"\s*:\s*(?=\[)""")
 
 	protected open suspend fun fetchAvailableTags(): Set<MangaTag> {
 		val doc = webClient.httpGet("https://$domain/series").parseHtml()
@@ -197,54 +230,6 @@ internal abstract class IkenParser(
                 title = it.text().ifBlank { key }.toTitleCase(sourceLocale),
                 source = source,
 			)
-		}
-	}
-
-	protected fun Document.getNextJson(key: String): String {
-		val scripts = select("script")
-		val scriptData = scripts.find { script ->
-            script.data().contains(key)
-		}?.data() ?: throw Exception("Unable to retrieve NEXT data")
-
-		val keyIndex = scriptData.indexOf(key)
-		if (keyIndex == -1) throw Exception("Key $key not found in script data")
-
-		val start = scriptData.indexOf('[', keyIndex)
-		if (start == -1) {
-			val objStart = scriptData.indexOf('{', keyIndex)
-			if (objStart == -1) throw Exception("No JSON data found after key")
-
-			var depth = 1
-			var i = objStart + 1
-			while (i < scriptData.length && depth > 0) {
-				when (scriptData[i]) {
-					'{' -> depth++
-					'}' -> depth--
-				}
-				i++
-			}
-			return scriptData.substring(objStart, i)
-		}
-
-		var depth = 1
-		var i = start + 1
-		while (i < scriptData.length && depth > 0) {
-			when (scriptData[i]) {
-				'[' -> depth++
-				']' -> depth--
-			}
-			i++
-		}
-
-		val jsonStr = scriptData.substring(start, i)
-		return jsonStr.replace("\\/", "/").replace("\\\"", "\"")
-	}
-
-	private fun parseImagesJson(json: String): List<String> {
-		val jsonArray = JSONArray(json)
-		return List(jsonArray.length()) { index ->
-			val item = jsonArray.getJSONObject(index)
-			item.getString("url")
 		}
 	}
 }

@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 required = {
     "RequestContractTest", "RegistryTest", "PilotTest", "FamilyTest", "PagingContractTest",
     "PageValidationTest", "PaginatorTest", "ArabicSourceTest", "RecoveryTest", "CatalogueRecoveryTest",
+    "BatchRecoveryTest",
 }
 total = 0
 for path in Path("build/test-results/test").glob("TEST-*.xml"):

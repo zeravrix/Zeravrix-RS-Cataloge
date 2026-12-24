@@ -9,4 +9,6 @@ import org.zeravrix.cataloge.rs.site.madara.MadaraParser
 @Broken ("Not dead, changed template")
 @MangaSourceParser("MANGASORIGINESUNOFFICIAL", "CrunchyScan", "fr")
 internal class MangasOriginesUnofficial(context: MangaLoaderContext) :
-	MadaraParser(context, MangaParserSource.MANGASORIGINESUNOFFICIAL, "crunchyscan.fr")
+	MadaraParser(context, MangaParserSource.MANGASORIGINESUNOFFICIAL, "crunchyscan.fr") {
+	override val withoutAjax = true
+}

@@ -251,7 +251,7 @@ internal abstract class MadaraParser(
 				if (filter.tags.isNotEmpty()) {
 					filter.tags.forEach {
 						append("&genre[]=")
-						append(it.key)
+						append(it.key.urlEncoded())
 					}
 				}
 
@@ -287,7 +287,7 @@ internal abstract class MadaraParser(
 					filter.author.let {
 						append("&author=")
 						// should be like "minamida-usuke"
-						append(it.lowercase().replace(" ", "-"))
+						append(it.lowercase(Locale.ROOT).replace(" ", "-").urlEncoded())
 					}
 				}
 

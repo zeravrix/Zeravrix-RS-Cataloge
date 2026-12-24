@@ -10,5 +10,6 @@ import org.zeravrix.cataloge.rs.Broken
 @MangaSourceParser("TECNOPROJECTS", "TecnoProjects", "es")
 internal class TecnoProjects(context: MangaLoaderContext) :
 	MadaraParser(context, MangaParserSource.TECNOPROJECTS, "tecnoprojects.xyz") {
+	override val withoutAjax = true
 	override val datePattern = "dd 'de' MMMM 'de' yyyy"
 }

@@ -2,6 +2,10 @@ package org.zeravrix.cataloge.rs.site.mangareader.en
 
 import androidx.collection.ArrayMap
 import kotlinx.coroutines.sync.withLock
+import org.json.JSONArray
+import org.json.JSONObject
+import org.json.JSONTokener
+import org.zeravrix.cataloge.rs.exception.ParseException
 import org.zeravrix.cataloge.rs.MangaLoaderContext
 import org.zeravrix.cataloge.rs.MangaSourceParser
 import org.zeravrix.cataloge.rs.model.*
@@ -45,7 +49,7 @@ internal class RizzComic(context: MangaLoaderContext) :
 	private suspend fun getRandomPart(): String {
 		val response = webClient.httpGet("https://$domain$listUrl").parseHtml()
 		val url = response
-			.selectFirst(searchMangaSelector)!!
+			.selectFirstOrThrow(searchMangaSelector)
 			.select("a").attr("href")
 
 		val slug = url
@@ -91,17 +95,24 @@ internal class RizzComic(context: MangaLoaderContext) :
 				form
 			}
 		}
-		val response = if (payload != null) {
+		val body = if (payload != null) {
 			webClient.httpPost(url, payload)
 		} else {
 			webClient.httpGet(url)
-		}.parseJsonArray()
+		}.parseRaw()
+		val response = when (val result = JSONTokener(body).nextValue()) {
+			is JSONArray -> result
+			is JSONObject -> result.optJSONArray("data") ?: result.optJSONArray("results")
+			else -> null
+		} ?: throw ParseException("Missing RizzComic results", url)
 		return response.mapJSON { j ->
 			val title = j.getString("title")
-			val urlManga = "https://$domain$listUrl/${randomPartCache.get()}-" + title.trim().lowercase()
+			// The prefix already includes the trailing hyphen.
+			val urlManga = "https://$domain$listUrl/${randomPartCache.get()}" + title.trim().lowercase()
 				.replace(slugRegex, "-")
 				.replace("-s-", "s-")
 				.replace("-ll-", "ll-")
+				.trim('-')
 			val author = j.getStringOrNull("author")
 
 			val manga = Manga(
@@ -110,11 +121,15 @@ internal class RizzComic(context: MangaLoaderContext) :
 				altTitles = emptySet(), //j.getString("description"), TODO check
 				url = urlManga.toRelativeUrl(domain),
 				publicUrl = urlManga,
-				rating = j.getFloatOrDefault("rating", RATING_UNKNOWN) / 10f,
+				rating = j.getFloatOrDefault("rating", -1f).takeIf { it in 0f..10f }?.div(10f) ?: RATING_UNKNOWN,
 				contentRating = null,
-				coverUrl = "https://$domain/assets/images/" + j.getString("image_url"),
+				coverUrl = j.getStringOrNull("image_url")?.takeIf { it.isNotBlank() }?.let {
+					if (it.startsWith("/") || it.startsWith("https://") || it.startsWith("http://")) {
+						it.toAbsoluteUrl(domain)
+					} else "https://$domain/assets/images/$it"
+				},
 				tags = setOf(),
-				state = when (j.getString("status")) {
+				state = when (j.optString("status")) {
 					"ongoing" -> MangaState.ONGOING
 					"completed" -> MangaState.FINISHED
 					"hiatus" -> MangaState.PAUSED
@@ -122,7 +137,7 @@ internal class RizzComic(context: MangaLoaderContext) :
 				},
 				authors = setOfNotNull(author),
 				source = source,
-				description = j.getString("long_description"),
+				description = j.getStringOrNull("long_description"),
 			)
 			manga
 

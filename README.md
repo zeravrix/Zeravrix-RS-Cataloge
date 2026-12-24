@@ -59,6 +59,8 @@ The [Phone integration guide](docs/phone-integration.md) shows how to test a pin
 
 ## Verification status
 
+The [December 24 batch](docs/catalogue-batch.csv) covers 26 live sources. Nine sampled titles reached a decoded first page. This includes previously working adapters. A listing result covers metadata only, and references indicate page URLs without image verification. The full offline suite passed 59 tests with the changed Kotlin classes compiled against the existing catalogue build. The [batch fixtures](src/test/kotlin/org/zeravrix/cataloge/rs/BatchRecoveryTest.kt) cover archive GET requests, script parsing, chapter pagination and RizzComic search data. The original availability flags remain unchanged.
+
 See the [Arabic source checks](docs/arabic-recovery.md), [original audit of 374 flagged registrations](docs/live-2026-12-23.md) and [follow-up image tests](docs/live-follow-up.csv).
 
 The [registry](src/test/resources/registry.tsv) retains all 1,256 original keys in their original order. The original snapshot has 374 flagged entries and 882 unflagged entries. DILAR is appended as a flagged, catalogue-only source, bringing the current total to 1,257 keys and 375 flags. Its public chapter links open on Dilar. In-library page images are unavailable.

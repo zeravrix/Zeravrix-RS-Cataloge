@@ -1,0 +1,27 @@
+key,utc,stage,result,http_codes,sample,location
+AFRODITSCANS,2026-12-24T12:18:18.172590Z,sample,decoded,"200,200,200,200,200,200","list=20,next=17,search=1,chapters=56,pages=37,size=35909,read=35909,image=AVIF 900 2048",-
+ANIKIGA,2026-12-24T12:18:16.787833400Z,sample,decoded,"200,200,200,200,200,200,200","list=12,next=7,search=1,chapters=53,pages=4,size=685021,read=685021,image=JPEG 732 1024",-
+AZORAMOON,2026-12-24T12:18:06.596234Z,sample,decoded,"200,200,200,200,200,200","list=11,next=18,search=1,chapters=4,pages=15,size=3489278,read=3489278,image=JPEG 500 14072",-
+DILAR,2026-12-24T12:17:58.551548800Z,pages,ContentUnavailableException,"200,200,200","list=30,next=30,search=1,chapters=2,ordered=true",Dilar.kt:149
+DOMALFANSB,2026-12-24T12:17:50.851030900Z,list,http-429,429,,-
+DRAKESCANS,2026-12-24T12:18:07.510713Z,sample,decoded,"200,200,200,200,200,200","list=24,next=24,search=1,chapters=100,pages=11,size=673218,read=673218,image=WEBP 800 9485",-
+HIVECOMIC,2026-12-24T12:17:59.506853200Z,pages,redirect,"200,200,200,200,307,307,307","list=18,next=18,search=1,chapters=2",-
+HOUSEMANGAS,2026-12-24T12:18:08.895465Z,image,image-http-301,"200,200,200,200,200,301","list=28,next=28,search=1,chapters=38,pages=18,size=166",-
+KOMIKLOKAL,2026-12-24T12:18:11.886920400Z,pages,adult,"200,200,200,200,301,200","list=40,next=40,search=1,chapters=95",-
+MAGUSMANGA,2026-12-24T12:17:51.861877Z,list,http-404,404,,-
+MANGAEFFECT,2026-12-24T12:18:19.929139200Z,sample,decoded,"200,200,200,200,200,200","list=12,next=12,search=1,chapters=378,pages=15,size=4731038,read=4731038,image=JPEG 800 14500",-
+MANGAGALAXY,2026-12-24T12:17:57.603776100Z,pages,ParseException,"200,200,200,200,200","list=18,next=18,search=1,chapters=53",IkenParser.kt:219
+MANGALEK,2026-12-24T12:17:51.307870100Z,archive,listing,200,"list=30,covers=30,rated=30",-
+MANGARBIC,2026-12-24T12:18:12.423612700Z,archive,listing,200,"list=30,covers=30,rated=30",-
+MANGARUHU,2026-12-24T12:18:07.848488600Z,pages,ContentUnavailableException,"200,200,200,200,200,200","list=48,next=48,search=1,chapters=55",MangaRuhu.kt:71
+MANGASORIGINESUNOFFICIAL,2026-12-24T12:17:50.918992400Z,list,http-429,429,,-
+MANGASPARK,2026-12-24T12:17:59.012088100Z,archive,listing,200,"list=20,covers=20,rated=0",-
+NORMOYUN,2026-12-24T12:18:02.445866800Z,sample,decoded,"200,200,200,200,200,200,200","list=20,next=20,search=2,chapters=154,pages=24,size=660820,read=660820,image=WEBP 690 9975",-
+PHILIASCANS,2026-12-24T12:17:52.019786600Z,list,http-404,404,,-
+RIZZCOMIC,2026-12-24T12:17:50.956072800Z,list,ParseException,200,,RizzComic.kt:107
+SPIDERSCANS,2026-12-24T12:18:17.163618600Z,sample,decoded,"200,200,200,200,200,200","list=24,next=24,search=1,chapters=50,pages=23,size=619432,read=619432,image=WEBP 800 6500",-
+SUSHISCAN,2026-12-24T12:18:18.346490700Z,sample,decoded,"200,200,200,200,301,200,200,200","list=30,next=30,search=2,chapters=59,pages=184,size=266244,read=266244,image=WEBP 1920 3014",-
+TEAMXNOVEL,2026-12-24T12:18:00.628212Z,sample,decoded,"200,200,200,200,200,200","list=40,next=40,search=1,chapters=35,pages=6,size=1039770,read=1039770,image=JPEG 800 13962",-
+TECNOPROJECTS,2026-12-24T12:17:50.957071400Z,list,empty,200,list=0,-
+TEMPESTFANSUB,2026-12-24T12:18:08.067423700Z,sample,references,"301,200,200,200,200","list=18,next=0,chapters=2,pages=11",-
+VORTEXSCANS,2026-12-24T12:18:03.070320Z,pages,ParseException,"200,200,200,200,200","list=18,next=18,search=1,chapters=53",IkenParser.kt:219

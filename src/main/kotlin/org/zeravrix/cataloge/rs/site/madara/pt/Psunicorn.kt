@@ -10,4 +10,6 @@ import org.zeravrix.cataloge.rs.site.madara.MadaraParser
 @Broken
 @MangaSourceParser("PSUNICORN", "PsUnicorn", "pt", ContentType.HENTAI)
 internal class Psunicorn(context: MangaLoaderContext) :
-	MadaraParser(context, MangaParserSource.PSUNICORN, "psunicorn.com")
+	MadaraParser(context, MangaParserSource.PSUNICORN, "psunicorn.com") {
+	override val withoutAjax = true
+}

@@ -8,6 +8,7 @@ import okhttp3.*
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.internal.closeQuietly
 import org.json.JSONObject
+import org.json.JSONTokener
 import org.jsoup.nodes.Document
 import org.zeravrix.cataloge.rs.MangaLoaderContext
 import org.zeravrix.cataloge.rs.config.ConfigKey
@@ -305,60 +306,45 @@ internal abstract class MangaReaderParser(
 
 	protected open val selectTestScript = "script:containsData(ts_reader)"
 	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
-		val chapterUrl = chapter.url.toAbsoluteUrl(domain)
-		val docs = webClient.httpGet(chapterUrl).parseHtml()
-
-		val test = docs.select(selectTestScript)
-		if (test.isNullOrEmpty() and !encodedSrc) {
-			return docs.select(selectPage).map { img ->
+		val docs = webClient.httpGet(chapter.url.toAbsoluteUrl(domain)).parseHtml()
+		val scripts = docs.select(selectTestScript)
+		if (scripts.isEmpty() && !encodedSrc) {
+			return docs.selectOrThrow(selectPage).map { img ->
 				val url = img.requireSrc().toRelativeUrl(domain)
-				MangaPage(
-					id = generateUid(url),
-					url = url,
-					preview = null,
-					source = source,
-				)
+				MangaPage(id = generateUid(url), url = url, preview = null, source = source)
 			}
-		} else {
-			val images = if (encodedSrc) {
-				val script = docs.select(selectScript)
-				var decode = ""
-				for (i in script) {
-					if (i.attr("src").startsWith("data:text/javascript;base64,")) {
-						decode = Base64.getDecoder().decode(i.attr("src").replace("data:text/javascript;base64,", ""))
-							.decodeToString()
-						if (decode.startsWith("ts_reader.run")) {
-							break
-						}
-					}
-				}
-				JSONObject(decode.substringAfter('(').substringBeforeLast(')'))
-					.getJSONArray("sources")
-					.getJSONObject(0)
-					.getJSONArray("images")
-
-			} else {
-				val script = docs.selectFirstOrThrow(selectTestScript)
-				JSONObject(script.data().substringAfter('(').substringBeforeLast(')'))
-					.getJSONArray("sources")
-					.getJSONObject(0)
-					.getJSONArray("images")
-			}
-
-			val pages = ArrayList<MangaPage>(images.length())
-			for (i in 0 until images.length()) {
-				pages.add(
-					MangaPage(
-						id = generateUid(images.getString(i)),
-						url = images.getString(i),
-						preview = null,
-						source = source,
-					),
-				)
-			}
-			return pages
 		}
+		val candidates = if (encodedSrc) {
+			docs.select(selectScript).asSequence().mapNotNull { script ->
+				val src = script.attr("src")
+				if (!src.startsWith("data:text/javascript;base64,")) return@mapNotNull null
+				try {
+					Base64.getDecoder().decode(src.substringAfter(',')).decodeToString()
+				} catch (_: IllegalArgumentException) {
+					null
+				}
+			}
+		} else scripts.asSequence().map { it.data() }
+
+		for (data in candidates) {
+			val call = readerCall.find(data) ?: continue
+			val payload = JSONTokener(data.substring(call.range.last + 1)).nextValue() as? JSONObject ?: continue
+			val sources = payload.optJSONArray("sources") ?: continue
+			for (index in 0 until sources.length()) {
+				val images = sources.optJSONObject(index)?.optJSONArray("images") ?: continue
+				if (images.length() == 0) continue
+				val seen = HashSet<String>()
+				return List(images.length()) { i ->
+					val url = (images.opt(i) as? String)?.trim().orEmpty()
+					if (url.isEmpty() || !seen.add(url)) docs.parseFailed("Missing or repeated reader image")
+					MangaPage(id = generateUid(url), url = url, preview = null, source = source)
+				}
+			}
+		}
+		docs.parseFailed("No reader image source")
 	}
+
+	private val readerCall = Regex("""(?:ts_reader\s*\.\s*run|ts_rea_der_\._run)\s*\(""")
 
 	protected open suspend fun getOrCreateTagMap(): Map<String, MangaTag> = mutex.withLock {
 		tagCache?.let { return@withLock it }

@@ -10,6 +10,7 @@ import org.zeravrix.cataloge.rs.site.madara.MadaraParser
 @MangaSourceParser("DOMALFANSB", "DomalFansub", "tr")
 internal class DomalFansb(context: MangaLoaderContext) :
 	MadaraParser(context, MangaParserSource.DOMALFANSB, "domalfansb.com.tr") {
+	override val withoutAjax = true
 	override val datePattern = "d MMMM yyyy"
 	override val tagPrefix = "manga-turleri/"
 }
