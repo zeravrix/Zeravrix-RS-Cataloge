@@ -59,7 +59,25 @@ The [Phone integration guide](docs/phone-integration.md) shows how to test a pin
 
 ## Verification status
 
-The [December 24 batch](docs/catalogue-batch.csv) covers 26 live sources. Nine sampled titles reached a decoded first page. This includes previously working adapters. A listing result covers metadata only, and references indicate page URLs without image verification. The full offline suite passed 59 tests with the changed Kotlin classes compiled against the existing catalogue build. The [batch fixtures](src/test/kotlin/org/zeravrix/cataloge/rs/BatchRecoveryTest.kt) cover archive GET requests, script parsing, chapter pagination and RizzComic search data. The original availability flags remain unchanged.
+The [December 24 full batch](docs/live-374-followup.csv) records all 374 original flagged sources and five additional checks. The runner attempted 378 sources. MANGARBIC shared a host that had already denied access. The 62 offline tests passed using the changed Kotlin classes compiled against the existing catalogue build. The [fixtures](src/test/kotlin/org/zeravrix/cataloge/rs/BatchRecoveryTest.kt) cover nested cards, chapter query parameters, responsive images and reader markup.
+
+| Last outcome | Original 374 | Additional 5 |
+| --- | ---: | ---: |
+| First image decoded | 10 | 3 |
+| Page references only | 1 | 0 |
+| Listing only | 4 | 0 |
+| DNS or TLS failure | 183 | 0 |
+| Other transport failure | 18 | 0 |
+| HTTP error | 44 | 1 |
+| Redirect or other check boundary | 58 | 0 |
+| Empty result | 47 | 0 |
+| Other incomplete checks | 9 | 1 |
+
+Swat Manga (NORMOYUN), Team X (TEAMXNOVEL) and Azora (AZORAMOON) each returned a matching search result, chapters and a decodable first image. MANGALEK returned 30 titles before HTTP 403 on page two. DILAR returned two chapters for the sampled title but no reader pages.
+
+Each check stopped at the first blocking stage. The runner limited image downloads to selected sources and restricted adult listings to metadata. The boundary group includes 55 redirects, one challenge, one adult content stop and the shared host skip. Of the 47 empty results, 45 had no image tags in the listing response. The CSV includes HTML element counts where available. JSON responses may also have zero tags.
+
+A decoded image verifies one sample. The counts include previously working sources and do not measure new recoveries. Source flags remain unchanged. The [earlier 26-source batch](docs/catalogue-batch.csv) is retained for comparison.
 
 See the [Arabic source checks](docs/arabic-recovery.md), [original audit of 374 flagged registrations](docs/live-2026-12-23.md) and [follow-up image tests](docs/live-follow-up.csv).
 

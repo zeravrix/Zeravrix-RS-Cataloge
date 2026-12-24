@@ -153,19 +153,26 @@ internal abstract class MangaReaderParser(
 
 	protected open fun parseMangaList(docs: Document): List<Manga> {
 		return docs.select(selectMangaList).mapNotNull {
-			val a = it.selectFirst("a") ?: return@mapNotNull null
+			val a = it.select("a[href]").firstOrNull { link ->
+				val href = link.attr("href").trim()
+				href.isNotEmpty() && !href.startsWith('#') && link.attrAsAbsoluteUrlOrNull("href") != null
+			} ?: return@mapNotNull null
+			val cover = it.selectFirst(selectMangaListImg) ?: a.selectFirst("img")
+			val title = it.selectFirst(selectMangaListTitle)?.text().orEmpty()
+				.ifBlank { a.attr("title") }.ifBlank { cover?.attr("alt").orEmpty() }
+			if (title.isBlank()) return@mapNotNull null
 			val relativeUrl = a.attrAsRelativeUrl("href")
 			val rating = it.selectFirst(".numscore")?.text()
 				?.toFloatOrNull()?.div(10) ?: RATING_UNKNOWN
 			Manga(
 				id = generateUid(relativeUrl),
 				url = relativeUrl,
-				title = it.selectFirst(selectMangaListTitle)?.text() ?: a.attr("title"),
+				title = title,
 				altTitles = emptySet(),
 				publicUrl = a.attrAsAbsoluteUrl("href"),
 				rating = rating,
 				contentRating = if (isNsfwSource) ContentRating.ADULT else null,
-				coverUrl = it.selectFirst(selectMangaListImg)?.src(),
+				coverUrl = cover?.src(),
 				tags = emptySet(),
 				state = null,
 				authors = emptySet(),
@@ -308,7 +315,7 @@ internal abstract class MangaReaderParser(
 	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
 		val docs = webClient.httpGet(chapter.url.toAbsoluteUrl(domain)).parseHtml()
 		val scripts = docs.select(selectTestScript)
-		if (scripts.isEmpty() && !encodedSrc) {
+		if (!encodedSrc && scripts.none { readerCall.containsMatchIn(it.data()) }) {
 			return docs.selectOrThrow(selectPage).map { img ->
 				val url = img.requireSrc().toRelativeUrl(domain)
 				MangaPage(id = generateUid(url), url = url, preview = null, source = source)

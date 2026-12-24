@@ -167,22 +167,35 @@ public fun Element.src(
 		"data-cfsrc",
 		"data-original",
 		"data-cdn",
-		"data-sizes",
 		"data-lazy-src",
+		"data-lazy-srcset",
 		"data-srcset",
+		"srcset",
 		"original-src",
 		"data-wpfc-original-src",
 		"src",
 	),
 ): String? {
 	for (name in names) {
-		val value = attrAsAbsoluteUrlOrNull(name)
-		if (value != null) {
-			return value
+		if (name == "srcset" || name.endsWith("-srcset")) {
+			// Width and density descriptors are not part of the URL.
+			val candidates = attrOrNull(name)?.trim() ?: continue
+			val base = baseUri().toHttpUrlOrNull() ?: continue
+			for (candidate in candidates.split(srcsetSeparator)) {
+				val url = candidate.trim().takeWhile { !it.isWhitespace() }
+				if (url.isBlank() || url.startsWith("data:", true) || url.startsWith('#')) continue
+				base.resolve(url)?.let { return it.toString() }
+			}
+		} else {
+			val value = attrOrNull(name)?.trim() ?: continue
+			if (value.isBlank() || value.startsWith('#') || value.startsWith("data:", true)) continue
+			baseUri().toHttpUrlOrNull()?.resolve(value)?.let { return it.toString() }
 		}
 	}
 	return null
 }
+
+private val srcsetSeparator = Regex(""",\s+|(?<=[wx]),(?=\S)""")
 
 @InternalParsersApi
 public fun Element.requireSrc(): String = parseNotNull(src()) {

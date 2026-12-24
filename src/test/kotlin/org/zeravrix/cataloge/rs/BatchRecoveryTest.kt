@@ -11,6 +11,51 @@ import org.zeravrix.cataloge.rs.site.mangareader.MangaReaderParser
 
 internal class BatchRecoveryTest {
     @Test
+    fun nestedCardsAndUnwrappedPagesKeepRealImageUrls() = runTest {
+        for (key in listOf(TECNOPROJECTS, DOMALFANSB)) {
+            val context = FixtureContext { request ->
+                if (request.url.encodedPath == "/read") {
+                    """<div class=reading-content><img class=wp-manga-chapter-img data-sizes=auto
+                        data-srcset="/first.png 800w, /other.png 1200w"></div>"""
+                } else {
+                    """<div class="row c-tabs-item__content">
+                        <div class=page-item-detail><a href="#"></a><div class=post-title><a href="/a">A</a></div>
+                        <img data-sizes="auto" data-lazy-src="/a.jpg"></div>
+                        <div class=page-item-detail><a href="/b"><img alt="B" src="/b.jpg"></a></div>
+                        </div>"""
+                }
+            }
+            val parser = context.newParserInstance(key)
+            val items = parser.getList(0, SortOrder.UPDATED, MangaListFilter.EMPTY)
+            assertEquals(listOf("/a", "/b"), items.map { it.url })
+            assertTrue(items.first().coverUrl.orEmpty().endsWith("/a.jpg"))
+            val chapter = MangaChapter(7, null, 1f, 0, "/read", null, 0, null, key)
+            assertEquals("/first.png", parser.getPages(chapter).single().url)
+        }
+    }
+
+    @Test
+    fun readerBootstrapDoesNotHideHtmlPages() = runTest {
+        val context = FixtureContext {
+            """<script>var ts_reader = {};</script><div id=readerarea><img data-sizes=auto src="/one.jpg"></div>"""
+        }
+        val parser = object : MangaReaderParser(context, MANHWAINDO, "fixture.invalid", 20, 10) {}
+        val chapter = MangaChapter(7, null, 1f, 0, "/read", null, 0, null, parser.source)
+        assertEquals("/one.jpg", parser.getPages(chapter).single().url)
+    }
+
+    @Test
+    fun chapterQueryKeepsOtherParameters() = runTest {
+        val parser = object : org.zeravrix.cataloge.rs.site.madara.MadaraParser(FixtureContext(), TECNOPROJECTS, "fixture.invalid") {
+            suspend fun chapters() = getChapters(
+                parseMangaList(org.jsoup.Jsoup.parse("""<div class=page-item-detail><a href="/a" title="A"></a></div>""", "https://fixture.invalid/")).single(),
+                org.jsoup.Jsoup.parse("""<li class=wp-manga-chapter><a href="/read?v=1&amp;style=paged#p">One</a></li>""", "https://fixture.invalid/")
+            )
+        }
+        assertEquals("/read?v=1&style=list#p", parser.chapters().single().url)
+    }
+
+    @Test
     fun archivesRejectingPostUsePagedGet() = runTest {
         for (key in listOf(TECNOPROJECTS, DOMALFANSB, MANGASORIGINESUNOFFICIAL, PSUNICORN)) {
             val context = FixtureContext { "<div class=page-item-detail><a href='/manga/a/'></a><div class=post-title>A</div></div>" }

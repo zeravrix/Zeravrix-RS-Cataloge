@@ -467,26 +467,31 @@ internal abstract class MadaraParser(
 	}
 
 	protected open fun parseMangaList(doc: Document): List<Manga> {
-		val elements = doc.select("div.row.c-tabs-item__content").ifEmpty {
-			doc.select("div.page-item-detail")
-		}
+		val elements = doc.select("div.page-item-detail, div.row.c-tabs-item__content:not(:has(div.page-item-detail))")
 
 		// Avoid "Content not found or removed" errors
 		if (elements.isEmpty()) {
 			return emptyList()
 		}
 
-		return elements.map { div ->
-			val href = div.selectFirstOrThrow("a").attrAsRelativeUrl("href")
+		return elements.mapNotNull { div ->
 			val summary = div.selectFirst(".tab-summary") ?: div.selectFirst(".item-summary")
+			val heading = summary?.selectFirst("h3, h4") ?: div.selectFirst(".manga-name, .post-title")
+			val link = sequenceOf(heading?.selectFirst("a[href]"), div.selectFirst(".item-thumb a[href], .tab-thumb a[href]"))
+				.filterNotNull().plus(div.select("a[href]").asSequence())
+				.firstOrNull { it.attr("href").trim().let { url -> url.isNotEmpty() && !url.startsWith('#') } &&
+					it.attrAsAbsoluteUrlOrNull("href") != null } ?: return@mapNotNull null
+			val href = link.attrAsRelativeUrl("href")
+			val cover = div.selectFirst(".item-thumb img, .tab-thumb img") ?: div.selectFirst("img")
+			val title = heading?.text().orEmpty().ifBlank { link.attr("title") }.ifBlank { cover?.attr("alt").orEmpty() }
+			if (title.isBlank()) return@mapNotNull null
 			val author = summary?.selectFirst(".mg_author, .mg_artists")?.selectFirst("a")?.ownText()
 			Manga(
 				id = generateUid(href),
 				url = href,
 				publicUrl = href.toAbsoluteUrl(div.host ?: domain),
-				coverUrl = div.selectFirst("img")?.src(),
-				title = (summary?.selectFirst("h3, h4") ?: div.selectFirst(".manga-name, .post-title"))?.text()
-					.orEmpty(),
+				coverUrl = cover?.src(),
+				title = title,
 				altTitles = emptySet(),
 				rating = div.selectFirst("span.total_votes")?.ownText()?.toFloatOrNull()?.div(5f) ?: RATING_UNKNOWN,
 				tags = summary?.selectFirst(".mg_genres")?.select("a")?.mapNotNullToSet { a ->
@@ -567,8 +572,9 @@ internal abstract class MadaraParser(
 		val doc = webClient.httpGet(fullUrl).parseHtml()
 
 		val href = doc.selectFirst("head meta[property='og:url']")?.attr("content")?.toRelativeUrl(domain) ?: manga.url
-		val testCheckAsync = doc.select(selectTestAsync)
-		val chaptersDeferred = if (testCheckAsync.isEmpty()) {
+		val inline = doc.selectFirst(selectChapter) != null
+		val placeholder = doc.selectFirst("#manga-chapters-holder[data-id]") != null
+		val chaptersDeferred = if (!inline && (placeholder || doc.selectFirst(selectTestAsync) == null)) {
 			async { loadChapters(href, doc) }
 		} else {
 			async { getChapters(manga, doc) }
@@ -609,6 +615,14 @@ internal abstract class MadaraParser(
 
 
 	protected open val selectDate = "span.chapter-release-date i"
+	private fun chapterLink(href: String): String {
+		if (stylePage.isEmpty()) return href
+		val path = href.substringBefore('#')
+		val fragment = href.removePrefix(path)
+		val params = path.substringAfter('?', "").split('&').filter { it.isNotBlank() && it.substringBefore('=') != "style" }
+		return path.substringBefore('?') + "?" + (params + stylePage.removePrefix("?")).joinToString("&") + fragment
+	}
+
 	protected open val selectChapter = "li.wp-manga-chapter"
 
 	protected open suspend fun getChapters(manga: Manga, doc: Document): List<MangaChapter> {
@@ -616,7 +630,7 @@ internal abstract class MadaraParser(
 		return doc.body().select(selectChapter).mapChapters(reversed = true) { i, li ->
 			val a = li.selectFirstOrThrow("a")
 			val href = a.attrAsRelativeUrl("href")
-			val link = href + stylePage
+			val link = chapterLink(href)
 			val dateText = li.selectFirst("a.c-new-tag")?.attr("title") ?: li.selectFirst(selectDate)?.text()
 			val name = a.selectFirst("p")?.text() ?: a.ownText()
 			MangaChapter(
@@ -645,14 +659,14 @@ internal abstract class MadaraParser(
 			val postData = postDataReq + mangaId
 			webClient.httpPost(url, postData).parseHtml()
 		} else {
-			val url = mangaUrl.toAbsoluteUrl(domain).removeSuffix('/') + "/ajax/chapters/"
+			val url = mangaUrl.toAbsoluteUrl(domain).substringBefore('#').substringBefore('?').removeSuffix('/') + "/ajax/chapters/"
 			webClient.httpPost(url, emptyMap()).parseHtml()
 		}
 		val dateFormat = SimpleDateFormat(datePattern, sourceLocale)
 		return doc.select(selectChapter).mapChapters(reversed = true) { i, li ->
 			val a = li.selectFirstOrThrow("a")
 			val href = a.attrAsRelativeUrl("href")
-			val link = href + stylePage
+			val link = chapterLink(href)
 			val dateText = li.selectFirst("a.c-new-tag")?.attr("title") ?: li.selectFirst(selectDate)?.text()
 			val name = a.selectFirst("p")?.text() ?: a.ownText()
 			MangaChapter(
@@ -704,24 +718,16 @@ internal abstract class MadaraParser(
 		val doc = webClient.httpGet(fullUrl).parseHtml()
 		val chapterProtector = doc.getElementById("chapter-protector-data")
 		if (chapterProtector == null) {
-			throw if (doc.selectFirst(selectRequiredLogin) != null) {
-				AuthRequiredException(source)
-			} else {
-				val root = doc.body().selectFirst(selectBodyPage) ?: throw ParseException(
-					"No image found, try to log in",
-					fullUrl,
-				)
-				return root.select(selectPage).flatMap { div ->
-					div.selectOrThrow("img").map { img ->
-						val url = img.requireSrc().toRelativeUrl(domain)
-						MangaPage(
-							id = generateUid(url),
-							url = url,
-							preview = null,
-							source = source,
-						)
-					}
-				}
+			if (doc.selectFirst(selectRequiredLogin) != null) throw AuthRequiredException(source)
+			val root = doc.body().selectFirst(selectBodyPage)
+				?: doc.selectFirst("div.reading-content:has(img.wp-manga-chapter-img)")
+				?: throw ParseException("No image found, try to log in", fullUrl)
+			val images = root.select(selectPage).select("img").ifEmpty {
+				root.selectOrThrow("img.wp-manga-chapter-img")
+			}
+			return images.map { img ->
+				val url = img.requireSrc().toRelativeUrl(domain)
+				MangaPage(id = generateUid(url), url = url, preview = null, source = source)
 			}
 		} else {
 
