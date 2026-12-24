@@ -12,6 +12,29 @@ import org.zeravrix.cataloge.rs.model.MangaParserSource.*
 
 internal class CatalogueRecoveryTest {
     @Test
+    fun officialReaderFallbackIsRestrictedToChapterLinks() = runTest {
+        class Handoff(val url: String) : RuntimeException()
+        val context = object : FixtureContext({
+            if (it.url.host == "mangaleknet.com") throw org.jsoup.HttpStatusException("Forbidden", 403, it.url.toString())
+            "<div id=app></div>"
+        }) {
+            override fun requestBrowserAction(parser: MangaParser, url: String): Nothing = throw Handoff(url)
+        }
+        for ((key, host, path) in listOf(
+            Triple(MANGALEK, "mangaleknet.com", "/manga/series/5/"),
+            Triple(DILAR, "dilar.tube", "/reader/42/name/1")
+        )) {
+            val parser = context.newParserInstance(key)
+            val chapter = MangaChapter(1L, null, 1f, 0, path, null, 0, null, key)
+            val error = runCatching { parser.getPages(chapter) }.exceptionOrNull()
+            assertEquals("https://$host$path", (error as Handoff).url)
+            val unsafe = chapter.copy(url = "https://other.invalid$path")
+            assertTrue(runCatching { parser.getPages(unsafe) }.exceptionOrNull() is ParseException)
+        }
+        assertEquals(2, context.requests.size)
+    }
+
+    @Test
     fun ruhMangaCombinesChapterBatchesAndReportsLockedReaders() = runTest {
         val context = FixtureContext {
             when (it.url.encodedPath) {

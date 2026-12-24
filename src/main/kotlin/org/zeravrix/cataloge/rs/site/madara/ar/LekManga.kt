@@ -1,6 +1,9 @@
 package org.zeravrix.cataloge.rs.site.madara.ar
 
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.jsoup.HttpStatusException
+import org.zeravrix.cataloge.rs.exception.ContentUnavailableException
+import org.zeravrix.cataloge.rs.exception.ParseException
 import org.jsoup.nodes.Element
 import org.zeravrix.cataloge.rs.MangaLoaderContext
 import org.zeravrix.cataloge.rs.MangaSourceParser
@@ -46,6 +49,32 @@ internal abstract class ArabicArchive(
 			if (!number.isFinite() || number < 0) return@mapNotNull null
 			MangaChapter(generateUid(path), label, number, 0, path, null, 0, null, source)
 		}.distinctBy { it.id }.sortedBy { it.number }
+	}
+
+	// A denied details request can still leave a public chapter link in the archive.
+	// Ask the host to open only the exact chapter, never a redirect supplied by an error page.
+	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
+		if (domain != "mangaleknet.com") return super.getPages(chapter)
+		val reader = chapter.url.toAbsoluteUrl(domain).toHttpUrlOrNull()
+		if (reader == null || chapter.source != source || !reader.isHttps || reader.host != domain ||
+			reader.port != 443 || reader.username.isNotEmpty() || reader.password.isNotEmpty() ||
+			reader.pathSegments.firstOrNull() != "manga" || reader.pathSegments.count { it.isNotEmpty() } < 3
+		) throw ParseException("Invalid Mangalek chapter", chapter.url)
+		val cached = recent?.denied == true && recentBooks().any { book ->
+			book.chapters.orEmpty().any { it.url == chapter.url }
+		}
+		if (!cached) {
+			try {
+				return super.getPages(chapter)
+			} catch (e: HttpStatusException) {
+				if (e.statusCode != 403) throw e
+			}
+		}
+		try {
+			context.requestBrowserAction(this, reader.toString())
+		} catch (_: UnsupportedOperationException) {
+			throw ContentUnavailableException("Read this chapter on Mangalek: $reader")
+		}
 	}
 
 	override suspend fun getDetails(manga: Manga): Manga = try {

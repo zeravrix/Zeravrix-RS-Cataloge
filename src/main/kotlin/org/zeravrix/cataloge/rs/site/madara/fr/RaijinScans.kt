@@ -1,9 +1,15 @@
+// Adapted for ZERAVRIX from Kotatsu-Redo/kotatsu-parsers-redo e3c7c00 (GPL-3.0).
 package org.zeravrix.cataloge.rs.site.madara.fr
 
-import org.jsoup.nodes.Document
-import org.zeravrix.cataloge.rs.Broken
+import okhttp3.HttpUrl
+import org.json.JSONArray
+import org.json.JSONObject
 import org.zeravrix.cataloge.rs.MangaLoaderContext
 import org.zeravrix.cataloge.rs.MangaSourceParser
+import org.zeravrix.cataloge.rs.config.ConfigKey
+import org.zeravrix.cataloge.rs.core.PagedMangaParser
+import org.zeravrix.cataloge.rs.exception.NotFoundException
+import org.zeravrix.cataloge.rs.exception.ParseException
 import org.zeravrix.cataloge.rs.model.ContentRating
 import org.zeravrix.cataloge.rs.model.ContentType
 import org.zeravrix.cataloge.rs.model.Manga
@@ -17,280 +23,564 @@ import org.zeravrix.cataloge.rs.model.MangaState
 import org.zeravrix.cataloge.rs.model.MangaTag
 import org.zeravrix.cataloge.rs.model.RATING_UNKNOWN
 import org.zeravrix.cataloge.rs.model.SortOrder
-import org.zeravrix.cataloge.rs.model.YEAR_UNKNOWN
-import org.zeravrix.cataloge.rs.site.madara.MadaraParser
-import org.zeravrix.cataloge.rs.util.attrAsRelativeUrl
+import org.zeravrix.cataloge.rs.util.LinkResolver
 import org.zeravrix.cataloge.rs.util.generateUid
-import org.zeravrix.cataloge.rs.util.mapChapters
-import org.zeravrix.cataloge.rs.util.mapNotNullToSet
-import org.zeravrix.cataloge.rs.util.parseHtml
-import org.zeravrix.cataloge.rs.util.selectFirstOrThrow
-import org.zeravrix.cataloge.rs.util.selectLast
-import org.zeravrix.cataloge.rs.util.src
-import org.zeravrix.cataloge.rs.util.textOrNull
-import org.zeravrix.cataloge.rs.util.toAbsoluteUrl
+import org.zeravrix.cataloge.rs.util.json.getBooleanOrDefault
+import org.zeravrix.cataloge.rs.util.json.getFloatOrDefault
+import org.zeravrix.cataloge.rs.util.json.getIntOrDefault
+import org.zeravrix.cataloge.rs.util.json.getStringOrNull
+import org.zeravrix.cataloge.rs.util.json.mapJSON
+import org.zeravrix.cataloge.rs.util.json.mapJSONNotNull
+import org.zeravrix.cataloge.rs.util.json.toJSONArrayOrNull
+import org.zeravrix.cataloge.rs.util.json.toJSONObjectOrNull
+import org.zeravrix.cataloge.rs.util.json.unescapeJson
+import org.zeravrix.cataloge.rs.util.nl2br
+import org.zeravrix.cataloge.rs.util.oneOrThrowIfMany
+import org.zeravrix.cataloge.rs.util.parseJson
+import org.zeravrix.cataloge.rs.util.parseRaw
+import org.zeravrix.cataloge.rs.util.runCatchingCancellable
 import org.zeravrix.cataloge.rs.util.toTitleCase
-import org.zeravrix.cataloge.rs.util.urlEncoded
+import org.zeravrix.cataloge.rs.util.urlBuilder
+import java.text.DateFormat
 import java.text.SimpleDateFormat
-import java.util.Base64
-import java.util.Calendar
 import java.util.EnumSet
 import java.util.Locale
+import java.util.TimeZone
 
-@Broken("Needs to be fixed.")
+/**
+ * Aniverse (aniverse.fr), formerly RaijinScans: raijin-scans.fr redirects there and most slugs were kept,
+ * so manga urls keep RaijinScans' `/manga/{slug}/` format and the ids of library entries don't change.
+ *
+ * The site (Next.js) has public JSON APIs:
+ *  - `/api/manga?page=N[&genre=X]`: catalogue ordered by latest chapter, one genre at most;
+ *  - `/api/anime/search?media=manga`: search, sorts and filters (genres, status, origin, format);
+ *  - `/api/manga/reader?manga={slug}&chapter={uuid}`: pages of a chapter, plus the whole chapter list.
+ * Details and the chapter list come from the RSC payload of `/manga/{slug}`.
+ */
+@org.zeravrix.cataloge.rs.Broken
 @MangaSourceParser("RAIJINSCANS", "RaijinScans", "fr")
 internal class RaijinScans(context: MangaLoaderContext) :
-	MadaraParser(context, MangaParserSource.RAIJINSCANS, "raijin-scans.fr", 21) {
+	PagedMangaParser(context, MangaParserSource.RAIJINSCANS, pageSize = PAGE_SIZE) {
 
-	override val datePattern = "dd/MM/yyyy"
-	override val withoutAjax = true
-	override val listUrl = ""
-	override val tagPrefix = "genre/"
-	override val selectBodyPage = "div.protected-image-data"
-	override val selectChapter = "ul.scroll-sm li.item"
-	override val selectDate = "span:nth-of-type(2)"
-	override val selectPage = "div.protected-image-data"
-	override val selectGenre = "div.genre-list div.genre-link"
-	override val selectDesc = "div.description-content"
-	override val selectState = "div.stat-item:has(span:contains(État du titre)) span.manga"
+	override val configKeyDomain = ConfigKey.Domain("aniverse.fr")
 
 	override val availableSortOrders: Set<SortOrder> = EnumSet.of(
 		SortOrder.UPDATED,
 		SortOrder.POPULARITY,
+		SortOrder.RATING,
+		SortOrder.NEWEST,
 		SortOrder.ALPHABETICAL,
+		SortOrder.RELEVANCE,
 	)
 
 	override val filterCapabilities: MangaListFilterCapabilities
 		get() = MangaListFilterCapabilities(
-			isSearchSupported = true,
 			isMultipleTagsSupported = true,
-			isYearSupported = true,
+			isSearchSupported = true,
 			isSearchWithFiltersSupported = true,
 		)
 
-	private lateinit var tagMap: Map<String, String>
+	private val genres: Set<MangaTag> = GENRES.mapTo(LinkedHashSet()) { (key, title) ->
+		MangaTag(title = title, key = key, source = source)
+	}
 
-	override suspend fun getFilterOptions(): MangaListFilterOptions {
-		val availableTags = fetchAvailableTags()
-		tagMap = availableTags.associateBy({ it.title }, { it.key })
+	override suspend fun getFilterOptions(): MangaListFilterOptions = MangaListFilterOptions(
+		availableTags = genres,
+		availableStates = EnumSet.of(
+			MangaState.ONGOING,
+			MangaState.FINISHED,
+			MangaState.PAUSED,
+			MangaState.ABANDONED,
+		),
+		availableContentTypes = EnumSet.of(
+			ContentType.MANGA,
+			ContentType.MANHWA,
+			ContentType.MANHUA,
+			ContentType.ONE_SHOT,
+		),
+	)
 
-		return MangaListFilterOptions(
-			availableTags = availableTags,
-			availableStates = EnumSet.of(MangaState.ONGOING, MangaState.FINISHED),
-			availableContentTypes = EnumSet.of(
-				ContentType.MANGA,
-				ContentType.MANHWA,
-				ContentType.MANHUA,
+	// ---------------------------------------------------------------- list
+
+	override suspend fun getListPage(page: Int, order: SortOrder, filter: MangaListFilter): List<Manga> {
+		val query = filter.query?.trim().orEmpty()
+		val isCatalogue = order == SortOrder.UPDATED && query.isEmpty() && filter.tags.size <= 1 &&
+			filter.states.isEmpty() && filter.types.isEmpty()
+		if (isCatalogue) {
+			val url = urlBuilder()
+				.addPathSegments("api/manga")
+				.addQueryParameter("page", page.toString())
+			filter.tags.firstOrNull()?.let { url.addQueryParameter("genre", it.key) }
+			return webClient.httpGet(url.build()).parseJson()
+				.getJSONArray("items")
+				.mapJSON { it.toManga() }
+		}
+		val url = urlBuilder()
+			.addPathSegments("api/anime/search")
+			.addQueryParameter("media", "manga")
+			.addQueryParameter("page", page.toString())
+			.addQueryParameter("pageSize", PAGE_SIZE.toString())
+		if (query.isNotEmpty()) {
+			url.addQueryParameter("q", query)
+		}
+		// Without a sort the site orders by relevance with a query and by popularity otherwise.
+		// That is also the fallback for UPDATED, which only the catalogue (no search, one genre) supports.
+		when (order) {
+			SortOrder.POPULARITY -> "popularity"
+			SortOrder.RATING -> "rating"
+			SortOrder.NEWEST -> "newest"
+			SortOrder.ALPHABETICAL -> "title"
+			else -> null
+		}?.let { url.addQueryParameter("sort", it) }
+		filter.tags.forEach { url.addQueryParameter("genres", it.key) }
+		filter.states.forEach { state ->
+			when (state) {
+				MangaState.ONGOING -> "Ongoing"
+				MangaState.FINISHED -> "Finished"
+				MangaState.PAUSED -> "On hiatus"
+				MangaState.ABANDONED -> "Cancelled"
+				else -> null
+			}?.let { url.addQueryParameter("status", it) }
+		}
+		if (ContentType.ONE_SHOT in filter.types) {
+			url.addQueryParameter("type", "One-shot")
+		}
+		// The origin ("kind") accepts a single value.
+		val kind = filter.types.filterTo(EnumSet.noneOf(ContentType::class.java)) { it != ContentType.ONE_SHOT }
+			.oneOrThrowIfMany()
+		when (kind) {
+			ContentType.MANGA -> "manga"
+			ContentType.MANHWA -> "manhwa"
+			ContentType.MANHUA -> "manhua"
+			else -> null
+		}?.let { url.addQueryParameter("kind", it) }
+		return webClient.httpGet(url.build()).parseJson()
+			.getJSONArray("data")
+			.mapJSON { it.toManga() }
+	}
+
+	/** An item of the catalogue or of the search results. */
+	private fun JSONObject.toManga(): Manga {
+		val slug = getString("slug")
+		val url = "/manga/$slug/"
+		val title = getString("title")
+		val rating = getFloatOrDefault("rating", 0f)
+		return Manga(
+			id = generateUid(url),
+			title = title,
+			altTitles = setOfNotNull(
+				getStringOrNull("titleEnglish"),
+				getStringOrNull("titleRomaji"),
+				getStringOrNull("titleNative"),
+			).filterNotTo(LinkedHashSet()) { it.equals(title, ignoreCase = true) },
+			url = url,
+			publicUrl = "https://$domain/manga/$slug",
+			rating = if (rating > 0f) (rating / 10f).coerceAtMost(1f) else RATING_UNKNOWN,
+			contentRating = null,
+			coverUrl = getStringOrNull("image"),
+			tags = emptySet(),
+			state = parseState(getStringOrNull("status")),
+			authors = emptySet(),
+			source = source,
+		)
+	}
+
+	// -------------------------------------------------------------- details
+
+	override suspend fun getDetails(manga: Manga): Manga {
+		val (slug, html) = loadMangaPage(manga)
+		val pageUrl = "https://$domain/manga/$slug"
+		val flight = buildFlightText(html)
+		val obj = findMangaObject(flight, slug) ?: throw ParseException("Manga data not found", pageUrl)
+		val chapters = findChaptersArray(flight)?.takeIf { it.length() > 0 }
+			?: fetchChaptersFromReader(slug, obj.getString("databaseId"))
+		val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.ROOT).apply {
+			timeZone = TimeZone.getTimeZone("UTC")
+		}
+		val now = System.currentTimeMillis()
+		val title = obj.titleAsString() ?: manga.title
+		val score = obj.getFloatOrDefault("averageScore", 0f)
+		return manga.copy(
+			title = title,
+			publicUrl = pageUrl,
+			altTitles = obj.altTitles(title).ifEmpty { manga.altTitles },
+			description = obj.descriptionOrNull(),
+			coverUrl = obj.optJSONObject("coverImage")?.getStringOrNull("large") ?: manga.coverUrl,
+			rating = if (score > 0f) (score / 100f).coerceAtMost(1f) else manga.rating,
+			contentRating = if (obj.getBooleanOrDefault("isAdult", false)) ContentRating.ADULT else manga.contentRating,
+			tags = obj.genreTags(),
+			state = parseState(obj.getStringOrNull("status")) ?: manga.state,
+			authors = obj.peopleOrEmpty(),
+			// Premium chapters can't be read until premiumUntil (the reader answers "locked").
+			chapters = chapters?.mapJSONNotNull { jo ->
+				if (parseDate(dateFormat, jo.getStringOrNull("premiumUntil")) > now) {
+					null
+				} else {
+					jo.toChapter(slug, dateFormat)
+				}
+			}.orEmpty(),
+		)
+	}
+
+	override suspend fun resolveLink(resolver: LinkResolver, link: HttpUrl): Manga? {
+		val segments = link.pathSegments.filter { it.isNotEmpty() }
+		if (segments.size < 2 || segments[0] !in LINK_PREFIXES) {
+			return null
+		}
+		val slug = segments[1]
+		val url = "/manga/$slug/"
+		return getDetails(
+			Manga(
+				id = generateUid(url),
+				title = slug,
+				altTitles = emptySet(),
+				url = url,
+				publicUrl = "https://$domain/manga/$slug",
+				rating = RATING_UNKNOWN,
+				contentRating = null,
+				coverUrl = null,
+				tags = emptySet(),
+				state = null,
+				authors = emptySet(),
+				source = source,
 			),
 		)
 	}
 
-	override suspend fun getListPage(page: Int, order: SortOrder, filter: MangaListFilter): List<Manga> {
-		val url = buildString {
-			append("https://$domain")
-			if (page > 0) append("/page/${page + 1}")
+	// ---------------------------------------------------------------- pages
 
-			append("?post_type=wp-manga&s=")
-			filter.query?.let { append(it.urlEncoded()) }
-
-			if (filter.year != YEAR_UNKNOWN) append("&release[]=${filter.year}")
-			if (!filter.tags.isEmpty()) {
-				append("&genre_mode=and")
-				filter.tags.forEach { append("&genre[]=${it.key}") }
-			}
-
-			filter.states.forEach {
-				val status = when (it) {
-					MangaState.ONGOING -> "on-going"
-					MangaState.FINISHED -> "end"
-					else -> ""
-				}
-				if (status.isNotEmpty()) append("&status[]=$status")
-			}
-
-			val sortOrder = when (order) {
-				SortOrder.POPULARITY -> "most_viewed"
-				SortOrder.UPDATED -> "recently_added"
-				SortOrder.ALPHABETICAL -> "title_az"
-				else -> "recently_added"
-			}
-			if (sortOrder.isNotEmpty()) append("&sort=$sortOrder")
+	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
+		// "/read/{slug}/{uuid}"
+		val segments = chapter.url.split('/').filter { it.isNotEmpty() }
+		if (segments.size < 3) {
+			throw ParseException("Invalid chapter url", chapter.url)
 		}
-
-		val doc = webClient.httpGet(url).parseHtml()
-		return parseMangaList(doc)
-	}
-
-
-	override fun parseMangaList(doc: Document): List<Manga> {
-		val elements = doc.select("div.original.card-lg div.unit")
-		return elements.map { element ->
-			val linkElement =
-				element.selectFirst("a.c-title") ?: element.selectFirst("div.info > a") ?: element.selectFirst("a")
-				?: error("link not found")
-
-			val href = linkElement.attrAsRelativeUrl("href")
-			val title = linkElement.text()
-			val cover = element.selectLast("div.poster-image-wrapper > img")?.src()
-
-			Manga(
-				id = generateUid(href),
-				url = href,
-				publicUrl = href.toAbsoluteUrl(domain),
-				coverUrl = cover,
-				title = title,
-				altTitles = emptySet(),
-				rating = RATING_UNKNOWN,
-				tags = emptySet(),
-				authors = emptySet(),
-				state = null,
-				source = source,
-				contentRating = ContentRating.SAFE,
-			)
-		}
-	}
-
-	override suspend fun getDetails(manga: Manga): Manga {
-		val doc = webClient.httpGet(manga.url.toAbsoluteUrl(domain)).parseHtml()
-
-		val title = doc.selectFirst("h1.serie-title")?.text() ?: manga.title
-		val cover = doc.selectFirst("img.cover")?.src() ?: manga.coverUrl
-
-		val author = doc.selectFirst("div.stat-item:has(span:contains(Auteur)) span.stat-value")?.text()
-
-		val description = doc.selectFirst(selectDesc)?.text()
-
-		val genres = doc.select(selectGenre).mapNotNullToSet { a ->
-			val href = a.attr("href")
-			val genreSlug = href.substringAfter("/manga-genre/").substringBefore("/").toTitleCase()
-			val genreId = tagMap[genreSlug]
-
-			if (genreId != null) {
-				MangaTag(
-					key = genreId,
-					title = a.text(),
+		return fetchReader(segments[1], segments[2])
+			.getJSONArray("pages")
+			.mapJSON { jo ->
+				val src = jo.getString("src")
+				MangaPage(
+					id = generateUid(jo.getStringOrNull("id") ?: src),
+					url = src,
+					preview = null,
 					source = source,
 				)
+			}
+	}
+
+	// ------------------------------------------------------------- internals
+
+	private suspend fun fetchReader(slug: String, chapterId: String): JSONObject {
+		val url = urlBuilder()
+			.addPathSegments("api/manga/reader")
+			.addQueryParameter("manga", slug)
+			.addQueryParameter("chapter", chapterId)
+			.build()
+		return webClient.httpGet(url).parseJson()
+	}
+
+	/**
+	 * The manga page is cached by the site for a few minutes, so right after an import its payload can have
+	 * no chapters yet: ask the reader, which always returns the full list, starting from the first chapter.
+	 */
+	private suspend fun fetchChaptersFromReader(slug: String, mangaId: String): JSONArray? = runCatchingCancellable {
+		val cardUrl = urlBuilder()
+			.addPathSegments("api/manga/card-info")
+			.addQueryParameter("id", mangaId)
+			.build()
+		val readHref = webClient.httpGet(cardUrl).parseJson().getStringOrNull("readHref")
+			?: return@runCatchingCancellable null
+		fetchReader(slug, readHref.trimEnd('/').substringAfterLast('/')).optJSONArray("chapters")
+	}.getOrNull()
+
+	private fun slugOf(url: String): String =
+		url.substringAfter("/manga/").substringBefore('?').trim('/')
+
+	/** Returns the slug and the html of the manga page. */
+	private suspend fun loadMangaPage(manga: Manga): Pair<String, String> {
+		val slug = slugOf(manga.url)
+		return try {
+			slug to webClient.httpGet("https://$domain/manga/$slug").parseRaw()
+		} catch (e: NotFoundException) {
+			val renamed = findRenamedSlug(manga) ?: throw e
+			renamed to webClient.httpGet("https://$domain/manga/$renamed").parseRaw()
+		}
+	}
+
+	/**
+	 * Most RaijinScans slugs were kept by Aniverse, but some changed (a numeric suffix dropped, a new title).
+	 * Library entries keep their url (and id), and are looked up by title: only an unambiguous match counts.
+	 */
+	private suspend fun findRenamedSlug(manga: Manga): String? {
+		val titles = (manga.altTitles + manga.title).mapNotNullTo(HashSet()) { it.normalizedTitle().ifEmpty { null } }
+		val matches = getListPage(1, SortOrder.RELEVANCE, MangaListFilter(query = manga.title)).filter {
+			it.title.normalizedTitle() in titles
+		}
+		return matches.singleOrNull()?.let { slugOf(it.url) }?.takeUnless { it == slugOf(manga.url) }
+	}
+
+	private fun String.normalizedTitle(): String = lowercase(Locale.ROOT).filter { it.isLetterOrDigit() }
+
+	/**
+	 * Extracts and joins the RSC payloads (`self.__next_f.push([1, "..."])`), unescaping the JavaScript
+	 * strings. Scanned by hand: big payloads overflow the java.util.regex stack.
+	 */
+	private fun buildFlightText(html: String): String {
+		val sb = StringBuilder(html.length)
+		var searchFrom = 0
+		while (true) {
+			val marker = html.indexOf(NEXT_F_PREFIX, searchFrom)
+			if (marker == -1) {
+				break
+			}
+			var i = marker + NEXT_F_PREFIX.length
+			if (i >= html.length || html[i] != '"') {
+				searchFrom = i
+				continue
+			}
+			i++ // opening quote
+			val start = i
+			var escaped = false
+			var end = -1
+			while (i < html.length) {
+				val c = html[i]
+				if (escaped) {
+					escaped = false
+				} else if (c == '\\') {
+					escaped = true
+				} else if (c == '"') {
+					end = i
+					break
+				}
+				i++
+			}
+			if (end == -1) {
+				break
+			}
+			val payload = html.substring(start, end)
+			sb.append(
+				try {
+					payload.unescapeJson()
+				} catch (_: IllegalArgumentException) {
+					payload
+				},
+			)
+			searchFrom = end + 1
+		}
+		return sb.toString()
+	}
+
+	private fun findMangaObject(flight: String, slug: String): JSONObject? {
+		val needle = "\"slug\":\"$slug\""
+		var index = flight.indexOf(needle)
+		while (index != -1) {
+			val start = flight.lastIndexOf('{', index)
+			if (start != -1) {
+				val end = findJsonEnd(flight, start, '{', '}')
+				if (end != -1) {
+					val json = flight.substring(start, end + 1).toJSONObjectOrNull()
+					if (json != null && json.has("databaseId") && json.has("genres")) {
+						return json
+					}
+				}
+			}
+			index = flight.indexOf(needle, index + 1)
+		}
+		return null
+	}
+
+	/**
+	 * The page props hold the chapter list as a reference to another RSC row (`"chapters":"$@3a"`,
+	 * then a `3a:[...]` row), or inline.
+	 */
+	private fun findChaptersArray(flight: String): JSONArray? {
+		for (match in CHAPTERS_REGEX.findAll(flight)) {
+			val ref = match.groupValues[1]
+			val start = if (ref.isEmpty()) {
+				match.range.last
 			} else {
-				error("Error: Genre '$genreSlug' from detail page not found in filter options map.")
+				val row = "\n$ref:"
+				val rowIndex = flight.indexOf(row)
+				if (rowIndex == -1) {
+					continue
+				}
+				rowIndex + row.length
+			}
+			if (flight.getOrNull(start) != '[') {
+				continue
+			}
+			val end = findJsonEnd(flight, start, '[', ']')
+			if (end == -1) {
+				continue
+			}
+			val array = flight.substring(start, end + 1).toJSONArrayOrNull() ?: continue
+			val first = array.optJSONObject(0)
+			if (array.length() == 0 || (first != null && first.has("id") && first.has("number"))) {
+				return array
 			}
 		}
+		return null
+	}
 
-		val state = doc.selectFirst(selectState)?.text()?.lowercase()?.let { stateText ->
-			when {
-				"en cours" in stateText -> MangaState.ONGOING
-				"terminé" in stateText -> MangaState.FINISHED
-				else -> null
+	/** Finds the end of the JSON object or array opened at [start], skipping strings. */
+	private fun findJsonEnd(text: String, start: Int, open: Char, close: Char): Int {
+		var depth = 0
+		var inString = false
+		var escaped = false
+		for (i in start until text.length) {
+			val c = text[i]
+			if (inString) {
+				when {
+					escaped -> escaped = false
+					c == '\\' -> escaped = true
+					c == '"' -> inString = false
+				}
+			} else {
+				when (c) {
+					'"' -> inString = true
+					open -> depth++
+					close -> {
+						depth--
+						if (depth == 0) {
+							return i
+						}
+					}
+				}
 			}
 		}
+		return -1
+	}
 
-		val rating = doc.select(".vote-count").textOrNull()?.toFloat()?.div(10f) ?: RATING_UNKNOWN
-
-		return manga.copy(
-			title = title,
-			coverUrl = cover,
-			authors = setOfNotNull(author),
-			description = description,
-			tags = genres,
-			state = state,
-			chapters = getChapters(manga, doc),
-			rating = rating,
+	private fun JSONObject.toChapter(slug: String, dateFormat: DateFormat): MangaChapter {
+		val url = "/read/$slug/${getString("id")}"
+		val number = getFloatOrDefault("number", 0f)
+		val isVolume = getStringOrNull("kind") == "tome"
+		return MangaChapter(
+			id = generateUid(url),
+			title = getStringOrNull("title")?.replaceFirst(CHAPTER_PREFIX_REGEX, "")?.trim()?.ifEmpty { null }
+				?: if (isVolume) "Tome ${formatNumber(number)}" else null,
+			number = number,
+			volume = if (isVolume) number.toInt() else getIntOrDefault("volume", 0),
+			url = url,
+			scanlator = null,
+			uploadDate = parseDate(dateFormat, getStringOrNull("updatedAt")),
+			branch = null,
+			source = source,
 		)
 	}
 
-	override suspend fun getChapters(manga: Manga, doc: Document): List<MangaChapter> {
-		return doc.select(selectChapter).mapChapters(reversed = true) { i, element ->
-			val link = element.selectFirstOrThrow("a")
-			val href = link.attrAsRelativeUrl("href")
-			val name = link.attr("title").trim()
-			val dateText = link.selectFirst(selectDate)?.text()
-
-			MangaChapter(
-				id = generateUid(href),
-				title = name,
-				number = i + 1f,
-				volume = 0,
-				url = href,
-				uploadDate = parseRelativeDate(dateText ?: ""),
-				source = source,
-				scanlator = null,
-				branch = null,
-			)
-		}
+	private fun JSONObject.titleAsString(): String? {
+		val titleObj = optJSONObject("title") ?: return getStringOrNull("title")
+		return titleObj.getStringOrNull("userPreferred")
+			?: titleObj.getStringOrNull("english")
+			?: titleObj.getStringOrNull("romaji")
+			?: titleObj.getStringOrNull("native")
 	}
 
-	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
-		val doc = webClient.httpGet(chapter.url.toAbsoluteUrl(domain)).parseHtml()
-
-		return doc.select(selectPage).map { element ->
-			val encodedUrl = element.attr("data-src")
-			val imageUrl = String(Base64.getDecoder().decode(encodedUrl))
-
-			MangaPage(
-				id = generateUid(imageUrl),
-				url = imageUrl,
-				preview = null,
-				source = source,
-			)
-		}
+	private fun JSONObject.altTitles(title: String): Set<String> {
+		val titleObj = optJSONObject("title") ?: return emptySet()
+		return setOfNotNull(
+			titleObj.getStringOrNull("english"),
+			titleObj.getStringOrNull("romaji"),
+			titleObj.getStringOrNull("native"),
+		).filterNotTo(LinkedHashSet()) { it.equals(title, ignoreCase = true) }
 	}
 
-	override suspend fun fetchAvailableTags(): Set<MangaTag> {
-		val doc = webClient.httpGet("https://$domain/?post_type=wp-manga&s=").parseHtml()
+	/** Titles without an AniList entry have no description of their own, only the one of their source. */
+	private fun JSONObject.descriptionOrNull(): String? {
+		getStringOrNull("description")?.let { return it }
+		val sources = optJSONObject("savedMetadata")
+			?.optJSONObject("otherInfo")
+			?.optJSONObject("sources")
+			?: return null
+		for (key in sources.keys()) {
+			sources.optJSONObject(key)?.getStringOrNull("description")?.let { return it.trim().nl2br() }
+		}
+		return null
+	}
 
-		return doc.select("ul.dropdown-menu.c1 li input[type=checkbox][name='genre[]']").mapNotNullToSet { input ->
-			val value = input.attr("value")
-			val label = input.nextElementSibling()?.text()?.trim()
+	private fun JSONObject.genreTags(): Set<MangaTag> {
+		val array = optJSONArray("genres") ?: return emptySet()
+		val result = LinkedHashSet<MangaTag>(array.length())
+		for (i in 0 until array.length()) {
+			val name = array.optString(i).trim()
+			if (name.isEmpty()) {
+				continue
+			}
+			// AniList genres are the filter keys; titles from other sources may use the French label.
+			result += genres.find { it.key.equals(name, ignoreCase = true) || it.title.equals(name, ignoreCase = true) }
+				?: MangaTag(title = name.toTitleCase(sourceLocale), key = name, source = source)
+		}
+		return result
+	}
 
-			if (value.isNotEmpty() && !label.isNullOrEmpty()) {
-				MangaTag(
-					key = value,
-					title = label.toTitleCase(),
-					source = source,
-				)
-			} else {
-				null
+	private fun JSONObject.peopleOrEmpty(): Set<String> {
+		val result = LinkedHashSet<String>()
+		for (field in arrayOf("authors", "artists")) {
+			val array = optJSONArray(field) ?: continue
+			for (i in 0 until array.length()) {
+				array.optString(i).trim().takeIf { it.isNotEmpty() }?.let { result += it }
 			}
 		}
+		return result
 	}
 
-	private fun parseRelativeDate(date: String): Long {
-		val lcDate = date.lowercase(Locale.FRENCH).trim()
-		val cal = Calendar.getInstance()
-		val number = """(\d+)""".toRegex().find(lcDate)?.value?.toIntOrNull()
+	private fun parseState(raw: String?): MangaState? =
+		when (raw?.lowercase(Locale.ROOT)?.replace(" ", "")?.replace("_", "")) {
+			"ongoing", "releasing" -> MangaState.ONGOING
+			"finished" -> MangaState.FINISHED
+			"onhiatus", "hiatus" -> MangaState.PAUSED
+			"cancelled", "canceled" -> MangaState.ABANDONED
+			"upcoming", "notyetreleased" -> MangaState.UPCOMING
+			else -> null
+		}
 
-		return when {
-			"aujourd'hui" in lcDate -> cal.timeInMillis
-			"hier" in lcDate -> cal.apply { add(Calendar.DAY_OF_MONTH, -1) }.timeInMillis
-			number != null -> when {
-				("h" in lcDate || "heure" in lcDate) && "chapitre" !in lcDate -> cal.apply {
-					add(
-						Calendar.HOUR_OF_DAY,
-						-number,
-					)
-				}.timeInMillis
-
-				"min" in lcDate -> cal.apply { add(Calendar.MINUTE, -number) }.timeInMillis
-				"jour" in lcDate || lcDate.endsWith("j") -> cal.apply {
-					add(
-						Calendar.DAY_OF_MONTH,
-						-number,
-					)
-				}.timeInMillis
-
-				"semaine" in lcDate -> cal.apply { add(Calendar.WEEK_OF_YEAR, -number) }.timeInMillis
-				"mois" in lcDate || (lcDate.endsWith("m") && "min" !in lcDate) -> cal.apply {
-					add(
-						Calendar.MONTH,
-						-number,
-					)
-				}.timeInMillis
-
-				"an" in lcDate -> cal.apply { add(Calendar.YEAR, -number) }.timeInMillis
-				else -> 0L
-			}
-
-			else -> parseChapterDate(SimpleDateFormat(datePattern, sourceLocale), date)
+	private fun parseDate(dateFormat: DateFormat, raw: String?): Long {
+		if (raw.isNullOrEmpty()) {
+			return 0L
+		}
+		return try {
+			dateFormat.parse(raw)?.time ?: 0L
+		} catch (_: Exception) {
+			0L
 		}
 	}
+
+	private fun formatNumber(value: Float): String =
+		if (value % 1f == 0f) value.toInt().toString() else value.toString()
 }
+
+private const val PAGE_SIZE = 28
+
+private const val NEXT_F_PREFIX = "self.__next_f.push([1,"
+
+private val LINK_PREFIXES = setOf("manga", "read")
+
+private val CHAPTERS_REGEX = Regex(""""chapters":(?:"\$@?([0-9a-zA-Z]+)"|\[)""")
+
+private val CHAPTER_PREFIX_REGEX = Regex(
+	"""^\s*(?:chapitre|chapter)\s*\d+(?:[.,]\d+)?\s*(?:[-–—:.]\s*)?""",
+	RegexOption.IGNORE_CASE,
+)
+
+/** Genre keys of the site's filters (AniList genres) to their French labels on the site. */
+private val GENRES = listOf(
+	"Action" to "Action",
+	"Adventure" to "Aventure",
+	"Comedy" to "Comédie",
+	"Drama" to "Drame",
+	"Ecchi" to "Ecchi",
+	"Fantasy" to "Fantasy",
+	"Horror" to "Horreur",
+	"Mahou Shoujo" to "Mahou shoujo",
+	"Mecha" to "Mecha",
+	"Music" to "Musique",
+	"Mystery" to "Mystère",
+	"Psychological" to "Psychologique",
+	"Romance" to "Romance",
+	"Sci-Fi" to "Science-fiction",
+	"Slice of Life" to "Tranche de vie",
+	"Sports" to "Sport",
+	"Supernatural" to "Surnaturel",
+	"Thriller" to "Thriller",
+)

@@ -59,6 +59,10 @@ The [Phone integration guide](docs/phone-integration.md) shows how to test a pin
 
 ## Verification status
 
+The [reader recovery report](docs/reader-recovery.md) records 66 passing offline checks and [379 live batch outcomes](docs/reader-audit.csv). RaijinScans, LegionScans and Rawkuma now pass a first-image sample, bringing the total to 17. Mangalek and Dilar requested browser handoffs only. The report credits the adapted [Kotatsu-Redo parsers](https://github.com/Kotatsu-Redo/kotatsu-parsers-redo/tree/e3c7c00ce86d11bd4a9569c77f37496088d4eaad).
+
+### Previous domain review
+
 The [domain review](docs/domain-recovery.md) after 849204e retained seven of 16 candidate hosts. All 64 offline checks passed. The [379-entry batch](docs/domain-audit.csv) reached 14 first-image decodes including previously working sources. The seven migrated sources remain partially verified. Mangalek can recover recent links from its public listing. Dilar still has no verified reader images.
 
 ### Earlier checks

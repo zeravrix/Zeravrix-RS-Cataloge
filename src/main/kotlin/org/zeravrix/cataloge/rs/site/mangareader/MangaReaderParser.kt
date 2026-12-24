@@ -334,17 +334,25 @@ internal abstract class MangaReaderParser(
 		} else scripts.asSequence().map { it.data() }
 
 		for (data in candidates) {
-			val call = readerCall.find(data) ?: continue
-			val payload = JSONTokener(data.substring(call.range.last + 1)).nextValue() as? JSONObject ?: continue
-			val sources = payload.optJSONArray("sources") ?: continue
-			for (index in 0 until sources.length()) {
-				val images = sources.optJSONObject(index)?.optJSONArray("images") ?: continue
-				if (images.length() == 0) continue
-				val seen = HashSet<String>()
-				return List(images.length()) { i ->
-					val url = (images.opt(i) as? String)?.trim().orEmpty()
-					if (url.isEmpty() || !seen.add(url)) docs.parseFailed("Missing or repeated reader image")
-					MangaPage(id = generateUid(url), url = url, preview = null, source = source)
+			for (call in readerCall.findAll(data)) {
+				val payload = try {
+					JSONTokener(data.substring(call.range.last + 1)).nextValue() as? JSONObject
+				} catch (_: org.json.JSONException) {
+					null
+				} ?: continue
+				val sources = payload.optJSONArray("sources") ?: continue
+				for (index in 0 until sources.length()) {
+					val images = sources.optJSONObject(index)?.optJSONArray("images") ?: continue
+					if (images.length() == 0) continue
+					// A broken mirror must not discard a complete alternate or mix pages from two servers.
+					val seen = LinkedHashSet<String>()
+					for (i in 0 until images.length()) {
+						val url = (images.opt(i) as? String)?.trim().orEmpty()
+						if (url.isEmpty() || !seen.add(url)) break
+					}
+					if (seen.size == images.length()) return seen.map { url ->
+						MangaPage(id = generateUid(url), url = url, preview = null, source = source)
+					}
 				}
 			}
 		}

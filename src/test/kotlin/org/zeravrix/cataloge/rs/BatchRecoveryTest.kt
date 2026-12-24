@@ -11,6 +11,18 @@ import org.zeravrix.cataloge.rs.site.mangareader.MangaReaderParser
 
 internal class BatchRecoveryTest {
     @Test
+    fun readerUsesOneCompleteMirrorWithoutCombiningPages() = runTest {
+        val context = FixtureContext {
+            """<script>ts_reader.run(config);ts_reader.run({"sources":[
+                {"images":["partial.png",null]}, {"images":["x","x"]}, {"images":["one","two"]}]});</script>"""
+        }
+        for (key in listOf(NEKOSCANS, STRAYFANSUB)) {
+            val chapter = MangaChapter(7, null, 1f, 0, "/read", null, 0, null, key)
+            assertEquals(listOf("one", "two"), context.newParserInstance(key).getPages(chapter).map { it.url })
+        }
+    }
+
+    @Test
     fun nestedCardsAndUnwrappedPagesKeepRealImageUrls() = runTest {
         for (key in listOf(TECNOPROJECTS, DOMALFANSB)) {
             val context = FixtureContext { request ->

@@ -1,5 +1,7 @@
 # Catalogue recovery after 650b8ca
 
+The [latest reader checks](reader-recovery.md) verified the browser handoff request for Mangalek and Dilar. Reading in the browser remains unverified. The results below are historical.
+
 All requests used public endpoints. No accounts, challenge workarounds, credentials or cookies were used. The [previous 57 samples](live-follow-up.csv) and [original 374-source audit](live-2026-12-23.md) remain historical records.
 
 ## Priority sources

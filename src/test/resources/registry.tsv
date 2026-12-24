@@ -214,7 +214,7 @@ ERO18X	Ero18x		HENTAI	false	ero18x.com	site.madara.all.Ero18x
 EROMANHWA	EroManhwa		HENTAI	true	eromanhwa.org	site.madara.all.EroManhwa
 MANGA18FX	Manga18Fx		HENTAI	false	manga18fx.com	site.madara.all.Manga18Fx
 MANGACRAZY	MangaCrazy		HENTAI	false	mangacrazy.net	site.madara.all.MangaCrazy
-MANGATOP	MangaTop		HENTAI	true	mangatop.site	site.madara.all.MangaTop
+MANGATOP	MangaTop		HENTAI	true	mangatop.org	site.madara.all.MangaTop
 MANHWA18CC	Manhwa18.cc		HENTAI	false	manhwa18.cc	site.madara.all.Manhwa18Cc
 MANHWARAW	ManhwaRaw		HENTAI	false	manhwa-raw.com	site.madara.all.ManhwaRaw
 MANYTOON_CLUB	ManyToon.club		HENTAI	false	manytoon.club	site.madara.all.ManyToonClub
@@ -546,7 +546,7 @@ MANGA_SCANTRAD	MangaScantrad.io	fr	MANGA	false	manga-scantrad.io	site.madara.fr.
 MANGASORIGINES	MangasOrigines.fr	fr	MANGA	false	mangas-origines.fr	site.madara.fr.MangasOrigines
 MANGASORIGINESUNOFFICIAL	CrunchyScan	fr	MANGA	true	crunchyscan.fr	site.madara.fr.MangasOriginesUnofficial
 PANTHEONSCAN	PantheonScan.com	fr	MANGA	false	pantheon-scan.com	site.madara.fr.PantheonScan
-RAIJINSCANS	RaijinScans	fr	MANGA	true	raijin-scans.fr	site.madara.fr.RaijinScans
+RAIJINSCANS	RaijinScans	fr	MANGA	true	aniverse.fr	site.madara.fr.RaijinScans
 READERGEN	ReaderGen	fr	MANGA	true	fr.readergen.fr	site.madara.fr.Readergen
 SCANHENTAI	ScanHentai	fr	HENTAI	true	scan-hentai.fr	site.madara.fr.ScanHentai
 SCANHENTAIMENU	ScanHentai.Menu	fr	HENTAI	false	x-manga.org	site.madara.fr.ScanHentaiMenu
@@ -974,7 +974,7 @@ WALPURGISCAN	WalpurgiScan	it	MANGA	false	www.walpurgiscan.it	site.mangareader.it
 WITCOMICS	WitComics	it	MANGA	true	www.witcomics.net	site.mangareader.it.WitComics
 MANGAJP	MangaJp	ja	MANGA	false	mangajp.top	site.mangareader.ja.MangaJp
 MANGAMATE	MangaMate	ja	MANGA	false	manga-mate.org	site.mangareader.ja.MangaMate
-RAWKUMA	Rawkuma	ja	MANGA	true	old.rawkuma.net	site.mangareader.ja.Rawkuma
+RAWKUMA	Rawkuma	ja	MANGA	true	rawkuma.net	site.mangareader.ja.Rawkuma
 SKANLACJEFENIKSY	SkanlacjeFeniksy	pl	MANGA	false	skanlacje-feniksy.pl	site.mangareader.pl.SkanlacjeFeniksy
 DEMONSECT	DemonSect	pt	MANGA	false	seitacelestial.com	site.mangareader.pt.DemonSect
 DISKUSSCAN	DiskusScan	pt	MANGA	true	diskusscan.online	site.mangareader.pt.DiskusScan

@@ -6,6 +6,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import org.jsoup.HttpStatusException
 import org.jsoup.parser.Parser
 import org.jsoup.parser.StreamParser
 import org.zeravrix.cataloge.rs.Broken
@@ -161,19 +162,35 @@ internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, Ma
 			path.contains("..") || '\\' in path || chapter.source != source
 		) throw ParseException("Invalid Dilar reader link", path)
 		val reader = path.toAbsoluteUrl(domain)
-		val doc = webClient.httpGet(reader).parseHtml()
+		val target = reader.toHttpUrlOrNull()
+		if (target == null || !target.isHttps || target.host != "dilar.tube" || target.port != 443 ||
+			target.username.isNotEmpty() || target.password.isNotEmpty() || target.pathSegments.first() != "reader" ||
+			target.pathSegments.count { it.isNotEmpty() } < 4
+		) throw ParseException("Invalid Dilar reader link", path)
+		val doc = try {
+			webClient.httpGet(reader).parseHtml()
+		} catch (e: HttpStatusException) {
+			if (e.statusCode != 403) throw e
+			openReader(reader)
+		}
 		// Only use page images explicitly published in reader markup. Never infer an asset path.
 		val images = doc.select("#readerarea img, [data-reader] img[data-page], img[itemprop=contentUrl][data-page]")
 		if (images.isEmpty() || doc.selectFirst(".login-required, .content-blocked") != null) {
-			throw ContentUnavailableException("Read this chapter on Dilar: $reader")
+			openReader(reader)
 		}
 		val seen = HashSet<String>()
 		return images.map { img ->
 			val url = img.src()?.toHttpUrlOrNull()
 			if (url == null || !url.isHttps || url.host != domain || url.port != 443 ||
 				url.username.isNotEmpty() || url.password.isNotEmpty() || !seen.add(url.toString())
-			) throw ContentUnavailableException("Read this chapter on Dilar: $reader")
+			) openReader(reader)
 			MangaPage(generateUid(url.toString()), url.toString(), null, source)
 		}
+	}
+
+	private fun openReader(reader: String): Nothing = try {
+		context.requestBrowserAction(this, reader)
+	} catch (_: UnsupportedOperationException) {
+		throw ContentUnavailableException("Read this chapter on Dilar: $reader")
 	}
 }
