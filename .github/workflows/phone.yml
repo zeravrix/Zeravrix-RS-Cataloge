@@ -40,3 +40,24 @@ jobs:
         working-directory: phone
         run: |
           ../zeravrix-cataloge-rs/gradlew --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g :app:assembleDebug :app:testDebugUnitTest --tests '*CatalogeIntegrationTest'
+      - name: Run the Phone persistence test on an Android emulator
+        working-directory: phone
+        timeout-minutes: 18
+        run: |
+          set -euo pipefail
+          # Keep the integration test independent of unrelated legacy Android test fixtures.
+          mkdir -p app/src/catalogeDevice
+          cp ../zeravrix-cataloge-rs/integration/phone/CatalogeDeviceTest.kt app/src/catalogeDevice/
+          cp app/src/androidTest/kotlin/org/koitharu/kotatsu/HiltTestRunner.kt app/src/catalogeDevice/
+          printf '\nandroid.sourceSets.androidTest.java.setSrcDirs(["src/catalogeDevice"])\nandroid.sourceSets.androidTest.kotlin.setSrcDirs(["src/catalogeDevice"])\n' >> app/build.gradle
+          sudo chmod 666 /dev/kvm
+          image="system-images;android-30;google_apis;x86_64"
+          sdkmanager "$image" "emulator" >/dev/null
+          echo no | avdmanager create avd -n cataloge -k "$image" >/dev/null
+          "$ANDROID_HOME/emulator/emulator" -avd cataloge -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 > emulator.log 2>&1 &
+          emulator=$!
+          trap 'kill "$emulator" || true' EXIT
+          timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" == 1 ]]; do sleep 3; done' || { tail -60 emulator.log; exit 1; }
+          adb shell input keyevent 82
+          ../zeravrix-cataloge-rs/gradlew --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=org.zeravrix.kotatsu.CatalogeDeviceTest
+          grep -r -l 'pinnedSourcesAndReadingPositionSurviveReopen' app/build/outputs/androidTest-results/connected --include='*.xml'
