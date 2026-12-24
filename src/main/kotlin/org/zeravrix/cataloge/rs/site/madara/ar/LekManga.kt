@@ -1,5 +1,7 @@
 package org.zeravrix.cataloge.rs.site.madara.ar
 
+import org.jsoup.HttpStatusException
+import org.jsoup.nodes.Element
 import org.zeravrix.cataloge.rs.MangaLoaderContext
 import org.zeravrix.cataloge.rs.MangaSourceParser
 import org.zeravrix.cataloge.rs.model.*
@@ -25,17 +27,61 @@ internal abstract class ArabicArchive(
 	override val filterCapabilities = MangaListFilterCapabilities(isSearchSupported = true)
 	override suspend fun getFilterOptions() = MangaListFilterOptions()
 
+	// Keep only the latest public page. Never replace an existing full chapter list.
+	private data class Recent(val host: String, val books: List<Manga>, val time: Long = System.nanoTime(), val denied: Boolean = false)
+	@Volatile private var recent: Recent? = null
+	private fun recentBooks() = recent?.takeIf {
+		it.host == domain && System.nanoTime() - it.time < java.util.concurrent.TimeUnit.MINUTES.toNanos(10)
+	}?.books.orEmpty()
+
+	private fun latestLinks(card: Element, series: String): List<MangaChapter> {
+		val prefix = series.trimEnd('/') + "/"
+		return card.select(".chapter-item a.btn-link[href], .chapter-item .chapter a[href]").mapNotNull { a ->
+			val path = a.attrAsRelativeUrlOrNull("href")?.substringBefore('#') ?: return@mapNotNull null
+			if (!path.startsWith(prefix)) return@mapNotNull null
+			val slug = path.removePrefix(prefix).substringBefore('?').trimEnd('/')
+			if (slug.isBlank() || '/' in slug || slug == "." || slug == "..") return@mapNotNull null
+			val label = a.text().ifBlank { slug }
+			val number = label.toFloatOrNull() ?: slug.toFloatOrNull() ?: return@mapNotNull null
+			if (!number.isFinite() || number < 0) return@mapNotNull null
+			MangaChapter(generateUid(path), label, number, 0, path, null, 0, null, source)
+		}.distinctBy { it.id }.sortedBy { it.number }
+	}
+
+	override suspend fun getDetails(manga: Manga): Manga = try {
+		super.getDetails(manga)
+	} catch (e: HttpStatusException) {
+		if (e.statusCode != 403 || !manga.chapters.isNullOrEmpty()) throw e
+		recent = recent?.copy(denied = true)
+		val cached = recentBooks().find { it.id == manga.id && !it.chapters.isNullOrEmpty() } ?: throw e
+		manga.copy(chapters = cached.chapters)
+	}
+
 	override suspend fun getListPage(page: Int, order: SortOrder, filter: MangaListFilter): List<Manga> {
 		val path = if (page == 1) "/" else "/page/$page/"
 		val query = filter.query?.trim()?.takeIf { it.isNotEmpty() }?.let { "?s=${it.urlEncoded()}" }.orEmpty()
-		val doc = webClient.httpGet("https://$domain$path$query").parseHtml()
+		val term = filter.query?.trim().orEmpty()
+		val matches = if (term.isNotEmpty() && page == 1) {
+			recentBooks().filter { it.title.contains(term, ignoreCase = true) }.map { it.copy(chapters = null) }
+		} else emptyList()
+		if (recent?.denied == true && matches.isNotEmpty()) return matches
+		val doc = try {
+			webClient.httpGet("https://$domain$path$query").parseHtml()
+		} catch (e: HttpStatusException) {
+			if (e.statusCode != 403 || matches.isEmpty()) throw e
+			return matches
+		}
 		val cards = doc.select("div.page-item-detail")
 		if (cards.isEmpty() || doc.selectFirst("div.row.c-tabs-item__content") != null) return parseMangaList(doc)
-		return cards.mapNotNull { card ->
+		val previews = mutableMapOf<String, List<MangaChapter>>()
+		val books = cards.mapNotNull { card ->
 			val link = card.selectFirst(".post-title a[href]") ?: card.selectFirst("a[href^=/manga/]") ?: return@mapNotNull null
 			val href = link.attrAsRelativeUrl("href")
 			if (!href.startsWith("/manga/") || href.trim('/').count { it == '/' } != 1) return@mapNotNull null
 			val title = card.selectFirst(".post-title")?.textOrNull() ?: return@mapNotNull null
+			if (domain == "mangaleknet.com" && page == 1 && query.isEmpty()) {
+				previews[href] = latestLinks(card, href)
+			}
 			val score = card.selectFirst(".score")?.text()?.toFloatOrNull()?.takeIf { it in 0f..5f }
 			Manga(
 				id = generateUid(href), url = href, publicUrl = href.toAbsoluteUrl(domain), title = title,
@@ -45,5 +91,9 @@ internal abstract class ArabicArchive(
 				source = source,
 			)
 		}.distinctBy { it.id }
+		if (domain == "mangaleknet.com" && page == 1 && query.isEmpty()) {
+			recent = Recent(domain, books.map { it.copy(chapters = previews[it.url]) })
+		}
+		return books
 	}
 }

@@ -4,9 +4,9 @@ import org.zeravrix.cataloge.rs.Broken
 import org.zeravrix.cataloge.rs.MangaLoaderContext
 import org.zeravrix.cataloge.rs.MangaSourceParser
 import org.zeravrix.cataloge.rs.model.MangaParserSource
-import org.zeravrix.cataloge.rs.site.mangareader.MangaReaderParser
+import org.zeravrix.cataloge.rs.site.iken.IkenParser
 
-@Broken("Redirect to HiveComic")
+@Broken
 @MangaSourceParser("VOIDSCANS", "HiveToon", "en")
 internal class VoidScans(context: MangaLoaderContext) :
-	MangaReaderParser(context, MangaParserSource.VOIDSCANS, "hivetoon.com", pageSize = 15, searchPageSize = 10)
+	IkenParser(context, MangaParserSource.VOIDSCANS, "hivetoons.org", 18, true)

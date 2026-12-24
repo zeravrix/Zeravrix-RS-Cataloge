@@ -9,4 +9,4 @@ import org.zeravrix.cataloge.rs.site.madara.MadaraParser
 @Broken
 @MangaSourceParser("HOUSEOFOTAKUS", "HouseOfOtakus", "es")
 internal class HouseOfOtakus(context: MangaLoaderContext) :
-	MadaraParser(context, MangaParserSource.HOUSEOFOTAKUS, "houseofotakus.xyz")
+	MadaraParser(context, MangaParserSource.HOUSEOFOTAKUS, "houseofotakusv2.xyz")

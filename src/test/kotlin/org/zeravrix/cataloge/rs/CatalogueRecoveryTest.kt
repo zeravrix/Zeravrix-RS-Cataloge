@@ -71,6 +71,7 @@ internal class CatalogueRecoveryTest {
                         <sitemap><loc>https://dilar.tube/sitemaps/sitemap-reader-2.xml</loc></sitemap>
                     </sitemapindex>
                 """
+                "/reader/50/name/1" -> "<div id=app></div>"
                 "/sitemaps/sitemap-reader-2.xml" -> sitemap("/reader/50/name/3", "/reader/51/other/1")
                 "/sitemaps/sitemap-reader-1.xml" -> sitemap(
                     "/reader/1/other/7", "/reader/50/name/1", "/reader/50/name/2.5", "/reader/50/name/3"
@@ -89,7 +90,43 @@ internal class CatalogueRecoveryTest {
         assertEquals(listOf(1f, 2.5f, 3f), chapters.map { it.number })
         assertEquals(3, chapters.map { it.id }.distinct().size)
         assertTrue(runCatching { parser.getPages(chapters.first()) }.exceptionOrNull() is ContentUnavailableException)
-        assertEquals(4, context.requests.size)
+        assertEquals(5, context.requests.size)
+    }
+
+    @Test
+    fun dilarNormalizesArabicSlugsAndOnlyReadsPublicPages() = runTest {
+        var html = """<div id=readerarea><img data-src="/one.png"><img src="/two.png"></div>"""
+        val context = FixtureContext {
+            when (it.url.encodedPath) {
+                "/sitemaps/sitemap-series.xml" -> "<urlset><url><loc>https://dilar.tube/series/41/%D8%A3%D9%85%D9%84_جديد/</loc></url></urlset>"
+                "/reader/41/book/1" -> html
+                else -> error("Unexpected route")
+            }
+        }
+        val parser = context.newParserInstance(DILAR)
+        assertEquals("أمل جديد", parser.getList(0, SortOrder.UPDATED, MangaListFilter(query = "امل جـديد")).single().title)
+        val chapter = MangaChapter(7, null, 1f, 0, "/reader/41/book/1", null, 0, null, DILAR)
+        assertEquals(listOf("https://dilar.tube/one.png", "https://dilar.tube/two.png"), parser.getPages(chapter).map { it.url })
+        html = """<div id=readerarea><img src="https://other.invalid/one.png"></div>"""
+        assertTrue(runCatching { parser.getPages(chapter) }.exceptionOrNull() is ContentUnavailableException)
+    }
+
+    @Test
+    fun mangalekRetainsOnlyAdvertisedChaptersWhenDetailsAreDenied() = runTest {
+        val context = FixtureContext {
+            if (it.url.encodedPath != "/") throw org.jsoup.HttpStatusException("Forbidden", 403, it.url.toString())
+            """<div class=page-item-detail>
+                <div class=post-title><a href="/manga/a/">Example</a></div>
+                <div class=chapter-item><a class=btn-link href="/manga/a/8/">8</a>
+                  <a class=btn-link href="/manga/b/4/">4</a><a class=btn-link href="/manga/a/7/">7</a></div>
+            </div>"""
+        }
+        val parser = context.newParserInstance(MANGALEK)
+        val item = parser.getList(0, SortOrder.UPDATED, MangaListFilter.EMPTY).single()
+        val details = parser.getDetails(item)
+        assertEquals(listOf(7f, 8f), details.chapters.orEmpty().map { it.number })
+        assertEquals(item.id, parser.getList(0, SortOrder.UPDATED, MangaListFilter(query = "Exam")).single().id)
+        assertEquals(2, context.requests.size)
     }
 
     @Test

@@ -484,7 +484,7 @@ HADESNOFANSUB	HadesNoFansub	es	MANGA	false	hadesnofansub.com	site.madara.es.Hade
 HAREMSCANN	HaremScann	es	MANGA	true	haremscann.es	site.madara.es.HaremScann
 HERENSCAN	HerenScan	es	MANGA	false	herenscan.com	site.madara.es.HerenScan
 HOUSEMANGAS	HouseMangas	es	MANGA	true	visormanga.com	site.madara.es.HouseMangas
-HOUSEOFOTAKUS	HouseOfOtakus	es	MANGA	true	houseofotakus.xyz	site.madara.es.HouseOfOtakus
+HOUSEOFOTAKUS	HouseOfOtakus	es	MANGA	true	houseofotakusv2.xyz	site.madara.es.HouseOfOtakus
 INFRAFANDUB	InfraFandub	es	MANGA	false	infrafandub.com	site.madara.es.Infrafandub
 INMORALNOFANSUB	InmoralNoFansub	es	MANGA	true	inmoralnofansub.xyz	site.madara.es.InmoralNoFansub
 JEAZTWOBLUESCANS	Lector HUB	es	MANGA	false	lectorhub.j5z.xyz	site.madara.es.JeazTwoBlueScans
@@ -700,7 +700,7 @@ JIANGZAITOON	JiangzaiToon	tr	HENTAI	false	jiangzaitoon.top	site.madara.tr.Jiangz
 KABUSMANGA	KabusManga	tr	MANGA	false	kabusmanga.com	site.madara.tr.KabusManga
 KEDI	Kedi	tr	MANGA	true	kedi.to	site.madara.tr.Kedi
 KORELISCANS	KoreliScans	tr	MANGA	false	koreliscans.com	site.madara.tr.KoreliScans
-KUROIMANGA	KuroiManga	tr	HENTAI	true	www.kuroimanga.com	site.madara.tr.KuroiManga
+KUROIMANGA	KuroiManga	tr	HENTAI	true	www.kuroimanga.site	site.madara.tr.KuroiManga
 LAVINIAFANSUB	LaviniaFansub	tr	HENTAI	false	laviniafansub.site	site.madara.tr.LaviniaFansub
 LICHSUBS	LichSubs	tr	MANGA	true	www.kuroimanga.com	site.madara.tr.LichSubs
 LILYUMFANSUB	LilyumFansub	tr	MANGA	false	lilyumfansub.com.tr	site.madara.tr.LilyumFansub
@@ -729,7 +729,7 @@ RAGNARSCANS	Ragnarscans	tr	MANGA	true	ragnarscans.com	site.madara.tr.Ragnarscans
 ROMANTIKMANGA	RomantikManga	tr	MANGA	false	webtoonhatti.club	site.madara.tr.RomantikManga
 RUYAMANGA	RuyaManga	tr	MANGA	false	ruyamanga.net	site.madara.tr.RuyaManga
 SARCASMSCANS	SarcasmScans	tr	HENTAI	false	sarcasmscans.com	site.madara.tr.SarcasmScans
-STRAYFANSUB	StrayFansub	tr	MANGA	true	strayfansub.com	site.madara.tr.StrayFansub
+STRAYFANSUB	StrayFansub	tr	MANGA	true	strayfansub.buzz	site.madara.tr.StrayFansub
 TILKISCANS	TilkiScans	tr	MANGA	false	www.tilkiscans.com	site.madara.tr.TilkiScans
 TIMENAIGHT	TimeNaight	tr	MANGA	false	timenaight.org	site.madara.tr.Timenaight
 TITANMANGA	TitanManga	tr	MANGA	false	titanmanga.com	site.madara.tr.TitanManga
@@ -850,7 +850,7 @@ SNOWSCANS	SnowScans	en	MANGA	true	flixscans.net	site.mangareader.en.SnowScans
 SPIDERSCANS	SpiderScans	en	MANGA	true	spiderscans.xyz	site.mangareader.en.SpiderScans
 TECNOSCANS	TecnoScans	en	MANGA	false	olyteconscans.xyz	site.mangareader.en.TecnoScans
 VARNASCAN	VarnaScan	en	MANGA	false	varnascan.xyz	site.mangareader.en.VarnaScan
-VOIDSCANS	HiveToon	en	MANGA	true	hivetoon.com	site.mangareader.en.VoidScans
+VOIDSCANS	HiveToon	en	MANGA	true	hivetoons.org	site.mangareader.en.VoidScans
 VOIDSCANS_CO	VoidScans	en	MANGA	true	voidscans.co	site.mangareader.en.VoidScansCo
 WITCHSCANS	WitchScans	en	MANGA	false	altayscans.com	site.mangareader.en.WitchScans
 XCALIBRSCANS	XCalibrScans	en	MANGA	false	xcalibrscans.com	site.mangareader.en.XCalibrScans
@@ -922,7 +922,7 @@ KOMIKDEWASA	komikRemaja.icu	id	HENTAI	false	komikremaja.icu	site.mangareader.id.
 KOMIKGO	KomikGo	id	HENTAI	false	komikgo.xyz	site.mangareader.id.KomikGo
 KOMIKINDO_MOE	KomikIndo.org	id	HENTAI	true	komikindo.ch	site.mangareader.id.KomikIndo
 KOMIKINDO	KomikIndo	id	MANGA	false	komiksin.id	site.mangareader.id.KomikIndoParser
-KOMIKLOKALCFD	KomikLokal.mom	id	HENTAI	true	komikmu.icu	site.mangareader.id.KomiklokalCfd
+KOMIKLOKALCFD	KomikLokal.mom	id	HENTAI	true	komikmu.top	site.mangareader.id.KomiklokalCfd
 KOMIKLOKAL	KomikLokal	id	MANGA	true	komikmu.top	site.mangareader.id.KomikLokalParser
 KOMIKLOVERS	KomikLovers	id	MANGA	true	komiklovers.com	site.mangareader.id.KomikLovers
 KOMIKMAMA	KomikMama	id	MANGA	false	komikmama.lat	site.mangareader.id.KomikMama
@@ -1128,7 +1128,7 @@ HENTAILIB	HentaiLib	ru	HENTAI	true	v1.hentailib.org|hentailib.me	site.ru.rulib.H
 MANGALIB	MangaLib	ru	MANGA	false	mangalib.org|mangalib.me	site.ru.rulib.MangaLibParser
 YAOILIB	SlashLib	ru	MANGA	false	v2.slashlib.me	site.ru.rulib.SlashLibParser
 WAMANGA	WaManga	ru	MANGA	false	wamanga.ru	site.ru.WaMangaParser
-ZENMANGA	ZenManga	ru	MANGA	true	inkstory.me	site.ru.ZenMangaParser
+ZENMANGA	ZenManga	ru	MANGA	true	inkstory.net	site.ru.ZenMangaParser
 MANGAFR	MangaFr	fr	MANGA	false	www.mangafr.org	site.scan.fr.MangaFr
 SCANTRAD	ScanTrad	fr	MANGA	false	scan-trad.com	site.scan.fr.ScanTrad
 SCANVFORG	ScanVf.org	fr	MANGA	false	scanvf.org	site.scan.fr.ScanVfOrg
@@ -1209,7 +1209,7 @@ YURIMOONSUB	Yurimoonsub.blogspot.com	ar	HENTAI	false	yurimoonsub.blogspot.com	si
 AIYUMANGASCANLATION	AiyuManhua	es	MANGA	true	www.aiyumanhua.com	site.zeistmanga.es.AiyuMangaScanlation
 DATGARSCANLATION	DatgarScanlation	es	MANGA	false	datgarscanlation.blogspot.com	site.zeistmanga.es.DatgarScanlation
 GISTAMISHOUSEFANSUB	GistamisHouseFansub	es	MANGA	false	gistamishousefansub.blogspot.com	site.zeistmanga.es.GistamisHouseFansub
-NEKOSCANS	NekoScans	es	MANGA	true	www.nekoscans.org	site.zeistmanga.es.NekoScans
+NEKOSCANS	NekoScans	es	MANGA	true	nekoproject.org	site.zeistmanga.es.NekoScans
 ASUPANKOMIK	AsupanKomik	id	MANGA	true	www.asupankomik.my.id	site.zeistmanga.id.AsupanKomik
 ICHIROMANGA	IchiroManga	id	MANGA	false	ichiromanga.my.id	site.zeistmanga.id.IchiroManga
 KISHISAN	Kishisan	id	MANGA	true	www.kishisan.site	site.zeistmanga.id.Kishisan

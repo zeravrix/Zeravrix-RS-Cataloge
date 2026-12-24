@@ -5,6 +5,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.jsoup.parser.Parser
 import org.jsoup.parser.StreamParser
 import org.zeravrix.cataloge.rs.Broken
@@ -16,6 +17,8 @@ import org.zeravrix.cataloge.rs.exception.ContentUnavailableException
 import org.zeravrix.cataloge.rs.exception.ParseException
 import org.zeravrix.cataloge.rs.model.*
 import org.zeravrix.cataloge.rs.util.generateUid
+import org.zeravrix.cataloge.rs.util.parseHtml
+import org.zeravrix.cataloge.rs.util.src
 import org.zeravrix.cataloge.rs.util.toAbsoluteUrl
 import java.util.concurrent.TimeUnit
 
@@ -27,7 +30,12 @@ internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, Ma
 	override val filterCapabilities = MangaListFilterCapabilities(isSearchSupported = true)
 	override suspend fun getFilterOptions() = MangaListFilterOptions()
 
-	private data class Series(val id: Long, val path: String, val title: String)
+	private val separators = Regex("""[-_\s]+""")
+	private val marks = Regex("""[\u0640\u064B-\u065F\u0670]""")
+	private fun searchable(text: String) = text.replace(marks, "").replace(separators, " ").trim()
+		.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي')
+
+	private data class Series(val id: Long, val path: String, val title: String, val search: String)
 	private val mutex = Mutex()
 	private var loadedAt = 0L
 	private var series = emptyList<Series>()
@@ -74,16 +82,18 @@ internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, Ma
 		if (series.isEmpty()) {
 			val titles = LinkedHashMap<Long, Series>()
 			locations("/sitemaps/sitemap-series.xml") { path ->
-				val parts = path.split('/')
+				val parts = path.trimEnd('/').split('/')
 				if (parts.size != 4 || parts[1] != "series" || parts[3].isBlank()) return@locations
 				val id = parts[2].toLongOrNull() ?: return@locations
-				titles[id] = Series(id, path, parts[3].replace('-', ' '))
+				val slug = ("https://$domain$path").toHttpUrlOrNull()?.pathSegments?.getOrNull(2) ?: return@locations
+				val title = slug.replace(separators, " ").trim()
+				if (title.isNotEmpty()) titles[id] = Series(id, path, title, searchable(title))
 			}
 			if (titles.isEmpty()) throw ParseException("Missing Dilar series", domain)
 			series = titles.values.toList()
 		}
-		val query = filter.query.orEmpty().trim().replace('-', ' ')
-		series.asSequence().filter { it.title.contains(query, ignoreCase = true) }
+		val query = searchable(filter.query.orEmpty())
+		series.asSequence().filter { it.search.contains(query, ignoreCase = true) }
 			.drop((page - 1) * pageSize).take(pageSize).map {
 				Manga(
 					id = generateUid(it.id), url = it.path, publicUrl = it.path.toAbsoluteUrl(domain),
@@ -136,7 +146,7 @@ internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, Ma
 			if (id > bounds.first) break
 		}
 		val chapters = links.map { path ->
-			val label = path.substringAfterLast('/')
+			val label = path.trimEnd('/').substringAfterLast('/')
 			MangaChapter(
 				id = generateUid(path), url = path, number = label.toFloatOrNull() ?: 0f, title = label,
 				volume = 0, scanlator = null, uploadDate = 0, branch = null, source = source,
@@ -145,6 +155,25 @@ internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, Ma
 		manga.copy(chapters = chapters)
 	}
 
-	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> =
-		throw ContentUnavailableException("Read this chapter on Dilar: ${chapter.url.toAbsoluteUrl(domain)}")
+	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
+		val path = chapter.url
+		if (!path.startsWith("/reader/") || path.substringAfter("/reader/").substringBefore('/').toLongOrNull() == null ||
+			path.contains("..") || '\\' in path || chapter.source != source
+		) throw ParseException("Invalid Dilar reader link", path)
+		val reader = path.toAbsoluteUrl(domain)
+		val doc = webClient.httpGet(reader).parseHtml()
+		// Only use page images explicitly published in reader markup. Never infer an asset path.
+		val images = doc.select("#readerarea img, [data-reader] img[data-page], img[itemprop=contentUrl][data-page]")
+		if (images.isEmpty() || doc.selectFirst(".login-required, .content-blocked") != null) {
+			throw ContentUnavailableException("Read this chapter on Dilar: $reader")
+		}
+		val seen = HashSet<String>()
+		return images.map { img ->
+			val url = img.src()?.toHttpUrlOrNull()
+			if (url == null || !url.isHttps || url.host != domain || url.port != 443 ||
+				url.username.isNotEmpty() || url.password.isNotEmpty() || !seen.add(url.toString())
+			) throw ContentUnavailableException("Read this chapter on Dilar: $reader")
+			MangaPage(generateUid(url.toString()), url.toString(), null, source)
+		}
+	}
 }

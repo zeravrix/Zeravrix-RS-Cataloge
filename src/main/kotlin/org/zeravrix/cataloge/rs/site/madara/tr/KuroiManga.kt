@@ -10,6 +10,6 @@ import org.zeravrix.cataloge.rs.site.madara.MadaraParser
 @Broken
 @MangaSourceParser("KUROIMANGA", "KuroiManga", "tr", ContentType.HENTAI)
 internal class KuroiManga(context: MangaLoaderContext) :
-	MadaraParser(context, MangaParserSource.KUROIMANGA, "www.kuroimanga.com") {
+	MadaraParser(context, MangaParserSource.KUROIMANGA, "www.kuroimanga.site") {
 	override val datePattern = "d MMMM yyyy"
 }

@@ -59,6 +59,10 @@ The [Phone integration guide](docs/phone-integration.md) shows how to test a pin
 
 ## Verification status
 
+The [domain review](docs/domain-recovery.md) after 849204e retained seven of 16 candidate hosts. All 64 offline checks passed. The [379-entry batch](docs/domain-audit.csv) reached 14 first-image decodes including previously working sources. The seven migrated sources remain partially verified. Mangalek can recover recent links from its public listing. Dilar still has no verified reader images.
+
+### Earlier checks
+
 The [December 24 full batch](docs/live-374-followup.csv) records all 374 original flagged sources and five additional checks. The runner attempted 378 sources. MANGARBIC shared a host that had already denied access. The 62 offline tests passed using the changed Kotlin classes compiled against the existing catalogue build. The [fixtures](src/test/kotlin/org/zeravrix/cataloge/rs/BatchRecoveryTest.kt) cover nested cards, chapter query parameters, responsive images and reader markup.
 
 | Last outcome | Original 374 | Additional 5 |
