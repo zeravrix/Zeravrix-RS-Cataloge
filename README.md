@@ -59,6 +59,10 @@ The [Phone integration guide](docs/phone-integration.md) shows how to test a pin
 
 ## Verification status
 
+The [native reader audit](docs/native-recovery.md) after 9399195 covers [379 source entries](docs/native-audit.csv). All 67 offline checks passed. Hwago and LuxManga reached a decoded first page, bringing the total to 19. Dilar supplied 55 page URLs but denied the sampled image. Mangalek denied the chapter request. Neither parser opens the browser.
+
+### Previous reader checks
+
 The [reader recovery report](docs/reader-recovery.md) records 66 passing offline checks and [379 live batch outcomes](docs/reader-audit.csv). RaijinScans, LegionScans and Rawkuma now pass a first-image sample, bringing the total to 17. Mangalek and Dilar requested browser handoffs only. The report credits the adapted [Kotatsu-Redo parsers](https://github.com/Kotatsu-Redo/kotatsu-parsers-redo/tree/e3c7c00ce86d11bd4a9569c77f37496088d4eaad).
 
 ### Previous domain review
@@ -89,6 +93,6 @@ A decoded image verifies one sample. The counts include previously working sourc
 
 See the [Arabic source checks](docs/arabic-recovery.md), [original audit of 374 flagged registrations](docs/live-2026-12-23.md) and [follow-up image tests](docs/live-follow-up.csv).
 
-The [registry](src/test/resources/registry.tsv) retains all 1,256 original keys in their original order. The original snapshot has 374 flagged entries and 882 unflagged entries. DILAR is appended as a flagged, catalogue-only source, bringing the current total to 1,257 keys and 375 flags. Its public chapter links open on Dilar. In-library page images are unavailable.
+The [registry](src/test/resources/registry.tsv) retains all 1,256 original keys in their original order. The original snapshot has 374 flagged entries and 882 unflagged entries. DILAR is appended as a flagged source, bringing the current total to 1,257 keys and 375 flags. Its native reader requests only free chapters. First-image verification is pending.
 
 See the [verification notes](docs/verification.md), [change log](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md). The catalogue builds independently. Consumers with a hardcoded 1,256-key assertion, including the historical Phone integration fixture, need a separate update before adopting the extended registry.

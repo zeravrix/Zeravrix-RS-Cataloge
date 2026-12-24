@@ -51,8 +51,6 @@ internal abstract class ArabicArchive(
 		}.distinctBy { it.id }.sortedBy { it.number }
 	}
 
-	// A denied details request can still leave a public chapter link in the archive.
-	// Ask the host to open only the exact chapter, never a redirect supplied by an error page.
 	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
 		if (domain != "mangaleknet.com") return super.getPages(chapter)
 		val reader = chapter.url.toAbsoluteUrl(domain).toHttpUrlOrNull()
@@ -60,30 +58,22 @@ internal abstract class ArabicArchive(
 			reader.port != 443 || reader.username.isNotEmpty() || reader.password.isNotEmpty() ||
 			reader.pathSegments.firstOrNull() != "manga" || reader.pathSegments.count { it.isNotEmpty() } < 3
 		) throw ParseException("Invalid Mangalek chapter", chapter.url)
-		val cached = recent?.denied == true && recentBooks().any { book ->
-			book.chapters.orEmpty().any { it.url == chapter.url }
-		}
-		if (!cached) {
-			try {
-				return super.getPages(chapter)
-			} catch (e: HttpStatusException) {
-				if (e.statusCode != 403) throw e
-			}
-		}
-		try {
-			context.requestBrowserAction(this, reader.toString())
-		} catch (_: UnsupportedOperationException) {
-			throw ContentUnavailableException("Read this chapter on Mangalek: $reader")
+		// Series details and published chapter URLs have independent availability.
+		return try {
+			super.getPages(chapter)
+		} catch (e: HttpStatusException) {
+			if (e.statusCode != 403) throw e
+			throw ContentUnavailableException("Mangalek denied the chapter request")
 		}
 	}
 
 	override suspend fun getDetails(manga: Manga): Manga = try {
 		super.getDetails(manga)
 	} catch (e: HttpStatusException) {
-		if (e.statusCode != 403 || !manga.chapters.isNullOrEmpty()) throw e
+		if (e.statusCode != 403) throw e
 		recent = recent?.copy(denied = true)
 		val cached = recentBooks().find { it.id == manga.id && !it.chapters.isNullOrEmpty() } ?: throw e
-		manga.copy(chapters = cached.chapters)
+		if (manga.chapters.isNullOrEmpty()) manga.copy(chapters = cached.chapters) else manga
 	}
 
 	override suspend fun getListPage(page: Int, order: SortOrder, filter: MangaListFilter): List<Manga> {
@@ -121,7 +111,9 @@ internal abstract class ArabicArchive(
 			)
 		}.distinctBy { it.id }
 		if (domain == "mangaleknet.com" && page == 1 && query.isEmpty()) {
-			recent = Recent(domain, books.map { it.copy(chapters = previews[it.url]) })
+			val listed = books.map { it.copy(chapters = previews[it.url]?.takeIf { links -> links.isNotEmpty() }) }
+			recent = Recent(domain, listed)
+			return listed
 		}
 		return books
 	}

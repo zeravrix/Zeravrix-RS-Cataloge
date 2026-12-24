@@ -66,6 +66,8 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okio)
     implementation(libs.json)
+    implementation(libs.tweetnacl)
+    implementation(libs.hkdf)
     implementation(libs.androidx.collection)
     api(libs.jsoup)
 

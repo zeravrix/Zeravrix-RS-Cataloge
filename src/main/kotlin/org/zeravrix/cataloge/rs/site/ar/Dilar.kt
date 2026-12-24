@@ -5,7 +5,13 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import okhttp3.Headers
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import org.json.JSONObject
+import org.zeravrix.cataloge.rs.network.OkHttpWebClient
+import org.zeravrix.cataloge.rs.util.parseJson
 import org.jsoup.HttpStatusException
 import org.jsoup.parser.Parser
 import org.jsoup.parser.StreamParser
@@ -23,7 +29,7 @@ import org.zeravrix.cataloge.rs.util.src
 import org.zeravrix.cataloge.rs.util.toAbsoluteUrl
 import java.util.concurrent.TimeUnit
 
-@Broken("Public catalogue and chapter links only. Read pages on Dilar.")
+@Broken("Only chapters approved for free reading are supported")
 @MangaSourceParser("DILAR", "Dilar", "ar")
 internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, MangaParserSource.DILAR, 30) {
 	override val configKeyDomain = ConfigKey.Domain("dilar.tube")
@@ -165,32 +171,87 @@ internal class Dilar(context: MangaLoaderContext) : PagedMangaParser(context, Ma
 		val target = reader.toHttpUrlOrNull()
 		if (target == null || !target.isHttps || target.host != "dilar.tube" || target.port != 443 ||
 			target.username.isNotEmpty() || target.password.isNotEmpty() || target.pathSegments.first() != "reader" ||
-			target.pathSegments.count { it.isNotEmpty() } < 4
+			target.pathSegments.count { it.isNotEmpty() } != 4 || target.query != null || target.fragment != null
 		) throw ParseException("Invalid Dilar reader link", path)
 		val doc = try {
 			webClient.httpGet(reader).parseHtml()
 		} catch (e: HttpStatusException) {
 			if (e.statusCode != 403) throw e
-			openReader(reader)
+			unavailable()
 		}
 		// Only use page images explicitly published in reader markup. Never infer an asset path.
 		val images = doc.select("#readerarea img, [data-reader] img[data-page], img[itemprop=contentUrl][data-page]")
-		if (images.isEmpty() || doc.selectFirst(".login-required, .content-blocked") != null) {
-			openReader(reader)
-		}
+		if (doc.selectFirst(".login-required, .content-blocked") != null) unavailable()
+		if (images.isEmpty()) return freePages(target, chapter)
 		val seen = HashSet<String>()
 		return images.map { img ->
 			val url = img.src()?.toHttpUrlOrNull()
 			if (url == null || !url.isHttps || url.host != domain || url.port != 443 ||
 				url.username.isNotEmpty() || url.password.isNotEmpty() || !seen.add(url.toString())
-			) openReader(reader)
+			) unavailable()
 			MangaPage(generateUid(url.toString()), url.toString(), null, source)
 		}
 	}
 
-	private fun openReader(reader: String): Nothing = try {
-		context.requestBrowserAction(this, reader)
-	} catch (_: UnsupportedOperationException) {
-		throw ContentUnavailableException("Read this chapter on Dilar: $reader")
+	private fun unavailable(): Nothing =
+		throw ContentUnavailableException("Dilar did not provide a free native chapter")
+
+	// Keep server-issued credentials out of redirects and the HTTP cache.
+	private val releases by lazy {
+		OkHttpWebClient(context.httpClient.newBuilder().followRedirects(false)
+			.followSslRedirects(false).cache(null).retryOnConnectionFailure(false).build(), source)
+	}
+
+	private suspend fun freePages(reader: HttpUrl, chapter: MangaChapter): List<MangaPage> {
+		val series = reader.pathSegments[1].toLongOrNull() ?: unavailable()
+		val number = reader.pathSegments[3].toBigDecimalOrNull() ?: unavailable()
+		val headers = Headers.Builder().add("Accept", "application/json")
+			.add("Referer", reader.toString()).add("Cache-Control", "no-store").build()
+		try {
+			val index = releases.httpGet("https://dilar.tube/api/series/$series/chapters", headers).parseJson()
+			val rows = index.optJSONArray("chapters") ?: unavailable()
+			val entry = (0 until rows.length()).asSequence().map { rows.getJSONObject(it) }
+				.firstOrNull { it.optString("chapter").toBigDecimalOrNull()?.compareTo(number) == 0 } ?: unavailable()
+			val release = entry.optJSONArray("releases")?.optJSONObject(0)?.optString("id") ?: unavailable()
+			if (!release.matches(Regex("[A-Za-z0-9_-]{1,128}")) || release == "null") unavailable()
+			val api = "https://dilar.tube/api/chapters/$release"
+			val request = headers.newBuilder().set("Referer", reader.newBuilder()
+				.addQueryParameter("release", release).build().toString()).build()
+			val grant = releases.httpPost("$api/unlock/free".toHttpUrl(), JSONObject(), request)
+				.parseJson().optString("token").takeIf { it.isNotBlank() && it != "null" } ?: unavailable()
+			val session = DilarSession()
+			val auth = request.newBuilder().add("X-DH-Pub", session.publicKey)
+				.add("X-Unlock-Free-Chapter", grant).build()
+			val (media, assets) = session.read(releases.httpGet(api, auth).parseJson(), grant)
+			val storage = assets.getString("storage_key").split('/')
+			if (storage.any { it.isBlank() || it == "." || it == ".." || '\\' in it }) unavailable()
+			val base = "https://dilar.tube/uploads/releases/".toHttpUrl().newBuilder()
+			storage.forEach { base.addPathSegment(it) }
+			val root = base.addPathSegment("hq").build()
+			val rowsByOrder = sortedMapOf<Int, String>()
+			val pages = assets.getJSONArray("pages")
+			val files = HashSet<String>()
+			for (i in 0 until pages.length()) {
+				val page = pages.getJSONObject(i)
+				val file = page.getString("url")
+				val order = page.getInt("order")
+				if (order < 0 || file.isBlank() || file == "." || file == ".." || '/' in file || '\\' in file ||
+					!files.add(file) || rowsByOrder.put(order, file) != null) unavailable()
+			}
+			if (rowsByOrder.isEmpty()) unavailable()
+			return rowsByOrder.map { (order, file) ->
+				val url = root.newBuilder().addPathSegment(file).addQueryParameter("t", media).build()
+				MangaPage(generateUid(chapter.id.toString() + "/" + order), url.toString(), null, source)
+			}
+		} catch (e: HttpStatusException) {
+			if (e.statusCode !in setOf(402, 403, 409, 423)) throw e
+			unavailable()
+		} catch (_: org.json.JSONException) {
+			unavailable()
+		} catch (_: java.security.GeneralSecurityException) {
+			throw ParseException("Dilar could not authenticate the chapter response", reader.toString())
+		} catch (_: IllegalArgumentException) {
+			throw ParseException("Invalid Dilar chapter response", reader.toString())
+		}
 	}
 }

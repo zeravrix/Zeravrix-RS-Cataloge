@@ -12,26 +12,46 @@ import org.zeravrix.cataloge.rs.model.MangaParserSource.*
 
 internal class CatalogueRecoveryTest {
     @Test
-    fun officialReaderFallbackIsRestrictedToChapterLinks() = runTest {
-        class Handoff(val url: String) : RuntimeException()
+    fun nativeReadersNeverHandOffOrFollowUntrustedChapters() = runTest {
         val context = object : FixtureContext({
-            if (it.url.host == "mangaleknet.com") throw org.jsoup.HttpStatusException("Forbidden", 403, it.url.toString())
-            "<div id=app></div>"
+            when (it.url.encodedPath) {
+                "/manga/series/5/" -> throw org.jsoup.HttpStatusException("Forbidden", 403, it.url.toString())
+                "/reader/42/name/1" -> "<div id=app></div>"
+                "/api/series/42/chapters" -> """{"chapters":[{"chapter":"1.00","releases":[{"id":"74"}]}]}"""
+                "/api/chapters/74/unlock/free" -> {
+                    assertEquals("POST", it.method)
+                    assertEquals("74", it.header("Referer")?.substringAfter("release="))
+                    throw org.jsoup.HttpStatusException("Restricted", 409, it.url.toString())
+                }
+                else -> error("Unexpected request")
+            }
         }) {
-            override fun requestBrowserAction(parser: MangaParser, url: String): Nothing = throw Handoff(url)
+            override fun requestBrowserAction(parser: MangaParser, url: String): Nothing = error("Unexpected handoff")
         }
-        for ((key, host, path) in listOf(
-            Triple(MANGALEK, "mangaleknet.com", "/manga/series/5/"),
-            Triple(DILAR, "dilar.tube", "/reader/42/name/1")
-        )) {
+        for ((key, path) in listOf(MANGALEK to "/manga/series/5/", DILAR to "/reader/42/name/1")) {
             val parser = context.newParserInstance(key)
             val chapter = MangaChapter(1L, null, 1f, 0, path, null, 0, null, key)
-            val error = runCatching { parser.getPages(chapter) }.exceptionOrNull()
-            assertEquals("https://$host$path", (error as Handoff).url)
+            assertTrue(runCatching { parser.getPages(chapter) }.exceptionOrNull() is ContentUnavailableException)
             val unsafe = chapter.copy(url = "https://other.invalid$path")
             assertTrue(runCatching { parser.getPages(unsafe) }.exceptionOrNull() is ParseException)
         }
-        assertEquals(2, context.requests.size)
+        assertEquals(4, context.requests.size)
+    }
+
+    @Test
+    fun mangalekCanReadAPublishedChapterWithoutSeriesDetails() = runTest {
+        val context = FixtureContext {
+            when (it.url.encodedPath) {
+                "/" -> """<div class=page-item-detail><div class=post-title><a href="/manga/x/">Book</a></div>
+                         <div class=chapter-item><a class=btn-link href="/manga/x/5/">5</a></div></div>"""
+                "/manga/x/5/" -> """<div class=reading-content><img class=wp-manga-chapter-img data-src="/a.png"></div>"""
+                else -> error("Unexpected series request")
+            }
+        }
+        val parser = context.newParserInstance(MANGALEK)
+        val book = parser.getList(0, SortOrder.UPDATED, MangaListFilter.EMPTY).single()
+        val pages = parser.getPages(book.chapters.orEmpty().single())
+        assertEquals("https://mangaleknet.com/a.png", parser.getPageUrl(pages.single()))
     }
 
     @Test
@@ -95,6 +115,7 @@ internal class CatalogueRecoveryTest {
                     </sitemapindex>
                 """
                 "/reader/50/name/1" -> "<div id=app></div>"
+                "/api/series/50/chapters" -> """{"chapters":[]}"""
                 "/sitemaps/sitemap-reader-2.xml" -> sitemap("/reader/50/name/3", "/reader/51/other/1")
                 "/sitemaps/sitemap-reader-1.xml" -> sitemap(
                     "/reader/1/other/7", "/reader/50/name/1", "/reader/50/name/2.5", "/reader/50/name/3"
@@ -113,7 +134,7 @@ internal class CatalogueRecoveryTest {
         assertEquals(listOf(1f, 2.5f, 3f), chapters.map { it.number })
         assertEquals(3, chapters.map { it.id }.distinct().size)
         assertTrue(runCatching { parser.getPages(chapters.first()) }.exceptionOrNull() is ContentUnavailableException)
-        assertEquals(5, context.requests.size)
+        assertEquals(6, context.requests.size)
     }
 
     @Test
