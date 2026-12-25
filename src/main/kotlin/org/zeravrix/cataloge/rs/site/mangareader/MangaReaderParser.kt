@@ -1,12 +1,10 @@
 package org.zeravrix.cataloge.rs.site.mangareader
 
 import androidx.collection.ArrayMap
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import okhttp3.*
 import okhttp3.HttpUrl.Companion.toHttpUrl
-import okhttp3.internal.closeQuietly
 import org.json.JSONObject
 import org.jsoup.nodes.Document
 import org.zeravrix.cataloge.rs.MangaLoaderContext
@@ -63,6 +61,7 @@ internal abstract class MangaReaderParser(
 
 	protected open val listUrl = "/manga"
 	protected open val datePattern = "MMMM d, yyyy"
+	// Kept for subclass compatibility; automatic remote NetShield JS execution is disabled for security.
 	protected open val isNetShieldProtected = false
 
 	protected var tagCache: ArrayMap<String, MangaTag>? = null
@@ -375,38 +374,10 @@ internal abstract class MangaReaderParser(
 		return@withLock tagMap
 	}
 
-	override fun intercept(chain: Interceptor.Chain): Response {
-		val response = chain.proceed(chain.request())
-		if (!isNetShieldProtected) {
-			return response
-		}
-		val contentType = response.mimeType
-		if (
-			contentType?.endsWith("/html") != false &&
-			context.cookieJar.getCookies(domain).none { it.name.contains("NetShield") }
-		) {
-			val cookie = runBlocking { response.copy().parseHtml().getNetShieldCookie() } ?: return response
-			context.cookieJar.insertCookie(domain, cookie)
-			return chain.proceed(response.request.newBuilder().build()).also {
-				response.closeQuietly()
-			}
-		}
-		return response
-	}
-
-	private suspend fun Document.getNetShieldCookie(): Cookie? = runCatchingCancellable {
-		val script = select("script").firstNotNullOfOrNull { s ->
-			s.html().takeIf { x -> x.contains("slowAES.decrypt") }
-		} ?: return@runCatchingCancellable null
-		val min = webClient.httpGet("https://$domain/min.js").parseRaw()
-		val res = context.evaluateJs(min + "\n\n" + script.replace(Regex("document.cookie\\s*=\\s*"), "return "))
-		res?.let {
-			Cookie.parse(baseUri().toHttpUrl(), it)
-		}
-	}.getOrNull()
+	override fun intercept(chain: Interceptor.Chain): Response = chain.proceed(chain.request())
 
 	override suspend fun resolveLink(resolver: LinkResolver, link: HttpUrl): Manga? {
-		val mangaSlug = link.pathSegments[1].nullIfEmpty() ?: return null
+		val mangaSlug = link.pathSegments.getOrNull(1)?.nullIfEmpty() ?: return null
 		val url = "/manga/$mangaSlug/"
 		return resolver.resolveManga(
 			this, url, generateUid(url),

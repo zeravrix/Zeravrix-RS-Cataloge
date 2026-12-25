@@ -25,16 +25,8 @@ public class LinkResolver internal constructor(
 	}
 
 	private suspend fun resolveSource(): MangaParserSource? = runInterruptible(Dispatchers.Default) {
-		val domains = setOfNotNull(link.host, link.topPrivateDomain())
-		for (s in MangaParserSource.entries) {
-			val parser = context.newParserInstance(s)
-			for (d in parser.configKeyDomain.presetValues) {
-				if (d in domains) {
-					return@runInterruptible s
-				}
-			}
-		}
-		null
+		val index = domainIndex(context)
+		index[link.host] ?: link.topPrivateDomain()?.let(index::get)
 	}
 
 	internal suspend fun resolveManga(
@@ -120,5 +112,32 @@ public class LinkResolver internal constructor(
 	private companion object {
 
 		const val STUB_TITLE = "Unknown manga"
+
+		private val domainIndexLock = Any()
+
+		@Volatile
+		private var cachedDomainIndex: Map<String, MangaParserSource>? = null
+
+		// Build once from static presetValues; prefer non-broken entries when domains collide.
+		private fun domainIndex(context: MangaLoaderContext): Map<String, MangaParserSource> {
+			cachedDomainIndex?.let { return it }
+			return synchronized(domainIndexLock) {
+				cachedDomainIndex ?: buildMap<String, MangaParserSource> {
+					val entries = MangaParserSource.entries
+					for (s in entries) {
+						if (s.isBroken) continue
+						for (d in context.newParserInstance(s).configKeyDomain.presetValues) {
+							if (d !in this) put(d, s)
+						}
+					}
+					for (s in entries) {
+						if (!s.isBroken) continue
+						for (d in context.newParserInstance(s).configKeyDomain.presetValues) {
+							if (d !in this) put(d, s)
+						}
+					}
+				}.also { cachedDomainIndex = it }
+			}
+		}
 	}
 }

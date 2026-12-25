@@ -11,6 +11,7 @@ import org.zeravrix.cataloge.rs.site.wpcomics.WpComicsParser
 import org.zeravrix.cataloge.rs.util.*
 import org.zeravrix.cataloge.rs.util.json.getStringOrNull
 import java.text.SimpleDateFormat
+import java.util.Locale
 
 @Broken("Need to fix coverUrl")
 @MangaSourceParser("NETTRUYENX", "NetTruyenX", "vi")
@@ -57,7 +58,7 @@ internal class NetTruyenX(context: MangaLoaderContext) :
 	private suspend fun fetchChapters(mangaUrl: String): List<MangaChapter> {
 		val slug = mangaUrl.substringAfterLast('/')
 		val chaptersUrl = "/Comic/Services/ComicService.asmx/ChapterList?slug=$slug".toAbsoluteUrl(domain)
-		val df = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+		val df = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT)
 
 		val data = webClient.httpGet(chaptersUrl).parseJson().getJSONArray("data")
 		return List(data.length()) { i ->

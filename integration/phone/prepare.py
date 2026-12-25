@@ -21,8 +21,8 @@ def write(path, text):
 
 if git("rev-parse", "HEAD") != REVISION or git("status", "--porcelain"):
     raise SystemExit("Use a clean Phone checkout at " + REVISION)
-if LIBRARY != APP.parent / "zeravrix-cataloge-rs":
-    raise SystemExit("Check out zeravrix-cataloge-rs next to the Phone directory")
+if LIBRARY.parent != APP.parent:
+    raise SystemExit("Check out this repository next to the Phone directory")
 files = [p for p in (APP / "app/src").rglob("*.kt") if OLD in p.read_text(encoding="utf-8")]
 if len(files) != 319:
     raise SystemExit(f"Expected 319 Kotlin consumers, found {len(files)}")
@@ -41,6 +41,6 @@ for p in (APP / "app/src").rglob("*.kt"):
     if OLD in text:
         write(p, text.replace(OLD, NEW))
 write(build, script)
-write(settings, settings.read_text(encoding="utf-8").rstrip() + '\nincludeBuild("../zeravrix-cataloge-rs")\n')
+write(settings, settings.read_text(encoding="utf-8").rstrip() + f'\nincludeBuild("../{LIBRARY.name}")\n')
 write(versions, versions.read_text(encoding="utf-8").replace('parsers = "4d1e521aef"\n', ''))
 print(f"Updated {len(files)} Phone Kotlin consumers and selected the local Cataloge RS composite.")

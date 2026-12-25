@@ -14,13 +14,14 @@ public object CloudFlareHelper {
     public const val PROTECTION_BLOCKED: Int = 2
 
     private const val CF_CLEARANCE = "cf_clearance"
+    private const val MAX_PEEK_BYTES = 256L * 1024L
 
     public fun checkResponseForProtection(response: Response): Int {
         if (response.code != HTTP_FORBIDDEN && response.code != HTTP_UNAVAILABLE) {
             return PROTECTION_NOT_DETECTED
         }
         val content = try {
-            response.peekBody(Long.MAX_VALUE).use {
+            response.peekBody(MAX_PEEK_BYTES).use {
                 Jsoup.parse(it.byteStream(), Charsets.UTF_8.name(), response.request.url.toString())
             }
         } catch (_: IllegalStateException) {

@@ -210,11 +210,11 @@ internal class WeebCentral(context: MangaLoaderContext) : AbstractMangaParser(co
 
 		val document = webClient.httpGet(url).parseHtml()
 
-		return document.select("article:has(section)").map { element ->
+		return document.select("article:has(section)").mapNotNull { element ->
 			val mangaId = element.selectFirstOrThrow("a")
 				.attrAsAbsoluteUrl("href")
 				.toHttpUrl()
-				.pathSegments[1]
+				.pathSegments.getOrNull(1) ?: return@mapNotNull null
 			val author = document.select("div:contains(author) a").eachText().joinToString().nullIfEmpty()
 			val title =
 				element.selectFirst("div.text-ellipsis.truncate.text-white.text-center.text-lg.z-20.w-\\[90\\%\\]")
@@ -337,7 +337,7 @@ internal class WeebCentral(context: MangaLoaderContext) : AbstractMangaParser(co
 		return document.select("div[x-data] > a").mapChapters(reversed = true) { i, element ->
 			val chapterId = element.attrAsAbsoluteUrl("href")
 				.toHttpUrl()
-				.pathSegments[1]
+				.pathSegments.getOrNull(1) ?: return@mapChapters null
 			val name = element.selectFirstOrThrow("span.flex > span").text()
 
 			MangaChapter(
@@ -389,7 +389,7 @@ internal class WeebCentral(context: MangaLoaderContext) : AbstractMangaParser(co
 	}
 
 	override suspend fun resolveLink(resolver: LinkResolver, link: HttpUrl): Manga? {
-		val mangaId = link.pathSegments[1]
+		val mangaId = link.pathSegments.getOrNull(1)?.nullIfEmpty() ?: return null
 
 		return resolver.resolveManga(this, mangaId)
 	}

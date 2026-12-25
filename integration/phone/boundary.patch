@@ -3,7 +3,7 @@ new file mode 100644
 index 0000000..3f0a966
 --- /dev/null
 +++ b/app/src/main/kotlin/org/koitharu/kotatsu/core/parser/CatalogeGuards.kt
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,67 @@
 +package org.zeravrix.kotatsu.core.parser
 +
 +import kotlinx.coroutines.currentCoroutineContext
@@ -24,6 +24,7 @@ index 0000000..3f0a966
 +internal class MirrorTrials(private val now: () -> Long = System::nanoTime) {
 +    private val mutex = Mutex()
 +    private var failedAt: Long? = null
++    private var failedHost: String? = null
 +
 +    suspend fun <T : Any> load(
 +        current: () -> String,
@@ -40,7 +41,7 @@ index 0000000..3f0a966
 +        }
 +        return mutex.withLock {
 +            if (current() != original) throw failure
-+            if (failedAt?.let { now() - it < 30_000_000_000L } == true) throw failure
++            if (failedHost == original && failedAt?.let { now() - it < 30_000_000_000L } == true) throw failure
 +            for (candidate in hosts.distinct()) {
 +                if (candidate == original) continue
 +                currentCoroutineContext().ensureActive()
@@ -53,10 +54,13 @@ index 0000000..3f0a966
 +                }
 +                currentCoroutineContext().ensureActive()
 +                if (current() != original) throw failure
++                failedAt = null
++                failedHost = null
 +                if (result !is Collection<*> || result.isNotEmpty()) commit(candidate)
 +                return@withLock result
 +            }
 +            failedAt = now()
++            failedHost = original
 +            throw failure
 +        }
 +    }
@@ -454,7 +458,7 @@ new file mode 100644
 index 0000000..2f17e0d
 --- /dev/null
 +++ b/app/src/test/kotlin/org/zeravrix/kotatsu/core/parser/CatalogeIntegrationTest.kt
-@@ -0,0 +1,105 @@
+@@ -0,0 +1,109 @@
 +package org.zeravrix.kotatsu.core.parser
 +
 +import kotlinx.coroutines.CompletableDeferred
@@ -551,6 +555,10 @@ index 0000000..2f17e0d
 +        now = 31_000_000_000L
 +        failWith(SocketTimeoutException())
 +        assertEquals(6, calls)
++        saved = hosts[1]
++        val before = calls
++        failWith(SocketTimeoutException())
++        assertEquals(before + 2, calls)
 +    }
 +
 +    @Test

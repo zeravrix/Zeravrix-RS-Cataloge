@@ -69,7 +69,7 @@ public class FaviconParser(
 		return icons.mapJSON { jo ->
 			Favicon(
 				url = jo.getString("src").resolveLink(),
-				size = parseSize(jo.getString("sizes")),
+				size = parseSize(jo.optString("sizes")),
 				rel = null,
 			)
 		}
@@ -86,6 +86,7 @@ public class FaviconParser(
 
 	private fun String.resolveLink(): String = when {
 		startsWith("http:") || startsWith("https:") -> this
+		startsWith("//") -> "https:$this"
 		startsWith('/') -> "https://$domain$this"
 		else -> "https://$domain/$this"
 	}

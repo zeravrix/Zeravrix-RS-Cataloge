@@ -46,7 +46,13 @@ with ZipFile("build/libs/zeravrix-cataloge-rs-1.0.0.jar") as jar:
             raise SystemExit(f"Old package in {name}")
         if int.from_bytes(data[6:8], "big") > 52:
             raise SystemExit(f"Bytecode newer than Java 8 in {name}")
-processor, = Path("zeravrix-cataloge-rs-ksp/build/libs").glob("*.jar")
+processor_jars = [
+    p for p in Path("zeravrix-cataloge-rs-ksp/build/libs").glob("*.jar")
+    if not p.name.endswith(("-sources.jar", "-javadoc.jar"))
+]
+if len(processor_jars) != 1:
+    raise SystemExit(f"Expected 1 KSP processor jar, found {processor_jars}")
+processor = processor_jars[0]
 with ZipFile(processor) as jar:
     service = "META-INF/services/com.google.devtools.ksp.processing.SymbolProcessorProvider"
     provider = jar.read(service).decode().strip()

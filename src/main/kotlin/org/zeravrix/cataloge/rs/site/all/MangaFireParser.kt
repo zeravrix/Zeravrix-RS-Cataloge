@@ -46,21 +46,14 @@ import org.zeravrix.cataloge.rs.util.toAbsoluteUrl
 import org.zeravrix.cataloge.rs.util.toTitleCase
 import org.zeravrix.cataloge.rs.util.urlEncoded
 import java.text.SimpleDateFormat
-import java.security.SecureRandom
-import java.security.cert.X509Certificate
 import java.util.Base64
 import java.util.EnumSet
 import java.util.Locale
-import javax.net.ssl.SSLContext
-import javax.net.ssl.SSLSocketFactory
-import javax.net.ssl.TrustManager
-import javax.net.ssl.X509TrustManager
 import kotlin.math.min
 
 private const val PIECE_SIZE = 200
 private const val MIN_SPLIT_COUNT = 5
 
-@Suppress("CustomX509TrustManager")
 internal abstract class MangaFireParser(
 	context: MangaLoaderContext,
 	source: MangaParserSource,
@@ -69,8 +62,6 @@ internal abstract class MangaFireParser(
 
     private val client: WebClient by lazy {
         val newHttpClient = context.httpClient.newBuilder()
-            .sslSocketFactory(SSLUtils.sslSocketFactory!!, SSLUtils.trustManager)
-            .hostnameVerifier { _, _ -> true }
             .addInterceptor { chain ->
                 val request = chain.request()
                 val response = chain.proceed(request.newBuilder()
@@ -731,19 +722,4 @@ private object VrfGenerator {
             .replace("/", "_")
             .replace("=", "")
     }
-}
-
-public object SSLUtils {
-    public val trustAllCerts: Array<TrustManager> = arrayOf(@Suppress("CustomX509TrustManager")
-    object : X509TrustManager {
-        override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
-        override fun checkClientTrusted(certs: Array<X509Certificate>, authType: String) = Unit
-        override fun checkServerTrusted(certs: Array<X509Certificate>, authType: String) = Unit
-    })
-
-    public val sslSocketFactory: SSLSocketFactory? = SSLContext.getInstance("SSL").apply {
-        init(null, trustAllCerts, SecureRandom())
-    }.socketFactory
-
-    public val trustManager: X509TrustManager = trustAllCerts[0] as X509TrustManager
 }

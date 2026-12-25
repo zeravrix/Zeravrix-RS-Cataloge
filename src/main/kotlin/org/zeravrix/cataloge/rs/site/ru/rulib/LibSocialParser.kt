@@ -77,6 +77,7 @@ internal abstract class LibSocialParser(
 	)
 
 	final override fun intercept(chain: Interceptor.Chain): Response {
+		// shortcut: getAuthData() reads WebView localStorage via suspend helper; move token lookup into suspend callers when refactoring LibSocial auth.
 		val token = runBlocking { getAuthData() }?.optJSONObject("token")?.getStringOrNull("access_token")
 		val requestBuilder = chain.request().newBuilder()
 		if (!token.isNullOrEmpty()) {

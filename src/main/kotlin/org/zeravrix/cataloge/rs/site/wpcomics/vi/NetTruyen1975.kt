@@ -1,9 +1,5 @@
 package org.zeravrix.cataloge.rs.site.wpcomics.vi
 
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
-import org.jsoup.nodes.Element
 import androidx.collection.ArrayMap
 import kotlinx.coroutines.sync.withLock
 import org.zeravrix.cataloge.rs.MangaLoaderContext
@@ -16,7 +12,12 @@ import java.util.EnumSet
 
 @MangaSourceParser("NETTRUYEN1975", "NetTruyen1975", "vi")
 internal class NetTruyen1975(context: MangaLoaderContext) :
-	WpComicsParser(context, MangaParserSource.NETTRUYEN1975, GLOBAL_NETTRUYEN_DOMAIN, 20) {
+	NetTruyenGlobalParser(context, MangaParserSource.NETTRUYEN1975)
+
+internal abstract class NetTruyenGlobalParser(
+	context: MangaLoaderContext,
+	source: MangaParserSource,
+) : WpComicsParser(context, source, GLOBAL_NETTRUYEN_DOMAIN, 20) {
 
 	override val listUrl = "/tim-kiem-nang-cao"
 
@@ -138,27 +139,25 @@ internal class NetTruyen1975(context: MangaLoaderContext) :
 	override suspend fun getPages(chapter: MangaChapter): List<MangaPage> {
 		val fullUrl = chapter.url.toAbsoluteUrl(domain)
 		val doc = webClient.httpGet(fullUrl).parseHtml()
-		val parentDiv = doc.select("div.page-chapter#page_2").firstOrNull()?.parent() ?: return emptyList()
-		return coroutineScope {
-			parentDiv.select("div.page-chapter img").map { img ->
-				async { fetchPage(img) }
-			}.awaitAll().filterNotNull()
+		val parentDiv = doc.select("div.page-chapter#page_2").firstOrNull()?.parent()
+			?: doc.parseFailed("NetTruyen reader container not found")
+		val images = parentDiv.select("div.page-chapter img")
+		if (images.isEmpty()) doc.parseFailed("NetTruyen reader contains no page images")
+		// Avoid HEAD probes; image CDNs frequently reject HEAD with 405.
+		val attributes = arrayOf("data-original", "data-src", "data-lazy-src", "src")
+		val encountered = HashSet<String>(images.size)
+		return images.mapIndexed { index, img ->
+			val url = attributes.firstNotNullOfOrNull { attr ->
+				img.attrOrNull(attr)?.takeUnless { it.startsWith('#') || it.startsWith('?') }
+					?.let { img.attrAsRelativeUrlOrNull(attr) }
+			} ?: img.parseFailed("NetTruyen missing page URL at position ${index + 1}")
+			if (!encountered.add(url)) img.parseFailed("NetTruyen duplicate page at position ${index + 1}")
+			MangaPage(
+				id = generateUid(url),
+				url = url,
+				preview = null,
+				source = source,
+			)
 		}
 	}
-
-	private suspend fun fetchPage(img: Element): MangaPage? = runCatchingCancellable {
-		val url = img.attrAsRelativeUrlOrNull("data-original") ?: return@runCatchingCancellable null
-		webClient.httpHead(url).use { response ->
-			if (response.mimeType?.startsWith("image/") == true) {
-				MangaPage(
-					id = generateUid(url),
-					url = url,
-					preview = null,
-					source = source,
-				)
-			} else {
-				null
-			}
-		}
-	}.getOrNull()
 }

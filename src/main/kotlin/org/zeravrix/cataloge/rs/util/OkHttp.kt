@@ -29,8 +29,11 @@ public fun Headers.Builder.mergeWith(other: Headers, replaceExisting: Boolean): 
     return this
 }
 
+private const val DEFAULT_COPY_LIMIT_BYTES = 2L * 1024L * 1024L
+
+// Cap buffered copies to avoid OOM on oversized HTTP responses.
 public fun Response.copy(): Response = newBuilder()
-    .body(peekBody(Long.MAX_VALUE))
+    .body(peekBody(DEFAULT_COPY_LIMIT_BYTES))
     .build()
 
 public fun Response.Builder.setHeader(name: String, value: String?): Response.Builder = if (value == null) {

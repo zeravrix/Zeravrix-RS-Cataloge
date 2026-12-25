@@ -215,7 +215,7 @@ internal class ComickFunParser(context: MangaLoaderContext) :
 		val ja = webClient.httpGet(
 			url = "https://api.${domain}/comic/$hid/chapters?limit=$CHAPTERS_LIMIT",
 		).parseJson().getJSONArray("chapters")
-		val dateFormat = SimpleDateFormat("yyyy-MM-dd")
+		val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT)
 		return ja.asTypedList<JSONObject>().reversed().mapChapters { _, jo ->
 			val vol = jo.getIntOrDefault("vol", 0)
 			val chap = jo.getFloatOrDefault("chap", 0f)

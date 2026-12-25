@@ -240,7 +240,6 @@ internal class PhenixscansParser(context: MangaLoaderContext) :
 
 		val chapterData = response.getJSONObject("chapter")
 		val imagesArray = chapterData.getJSONArray("images")
-		println(imagesArray)
 		return (0 until imagesArray.length()).map { i ->
 			val imageUrl = imagesArray.getString(i)
 			val url = "/api/$imageUrl"

@@ -189,14 +189,17 @@ class ParserProcessor(
                             .find { it.name?.asString() == "message" }
                             ?.value
                             ?.toString() ?: "Unknown reason"
-                    "@Deprecated(\"$reason\") "
+                    "@Deprecated(\"${reason.escapeKotlinString()}\") "
                 } else {
                     ""
                 }
             val localeComment = localeTitle?.toTitleCase(localeObj)?.let { " /* $it */" }.orEmpty()
             sourcesWriter?.write(
-                "\t$deprecationString$name(\"$title\", $localeString$localeComment, $type, $isBroken),\n",
+                "\t$deprecationString$name(\"${title.escapeKotlinString()}\", $localeString$localeComment, $type, $isBroken),\n",
             )
         }
+
+        private fun String.escapeKotlinString(): String =
+            replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$")
     }
 }

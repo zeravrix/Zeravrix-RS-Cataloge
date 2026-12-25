@@ -266,6 +266,10 @@ internal abstract class YuriGardenParser(
 		return context.redrawImageResponse(response) { bitmap ->
 			val url = fragment.substringBefore("KEY=")
 			val key = fragment.substringAfter("KEY=")
+			if (!KEY_PATTERN.matches(key)) {
+				throw IOException("Invalid unscrambling key")
+			}
+			// shortcut: evaluateJs is suspend inside OkHttp's sync callback, move to QuickJS or Kotlin decoder if contention grows.
             runBlocking {
                 unscrambleImage(url, bitmap, key)
             }
@@ -306,6 +310,9 @@ internal abstract class YuriGardenParser(
 				source = source,
 			)
 		}
+	}
+	private companion object {
+		val KEY_PATTERN = Regex("^[A-Za-z0-9_-]{4}H[1-9A-HJ-NP-Za-km-z]+$")
 	}
 }
 

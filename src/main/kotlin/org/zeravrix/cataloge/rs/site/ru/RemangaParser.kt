@@ -14,6 +14,7 @@ import org.zeravrix.cataloge.rs.config.ConfigKey
 import org.zeravrix.cataloge.rs.core.PagedMangaParser
 import org.zeravrix.cataloge.rs.exception.ContentUnavailableException
 import org.zeravrix.cataloge.rs.exception.ParseException
+import org.zeravrix.cataloge.rs.exception.TooManyRequestExceptions
 import org.zeravrix.cataloge.rs.model.*
 import org.zeravrix.cataloge.rs.util.*
 import org.zeravrix.cataloge.rs.util.json.*
@@ -73,9 +74,9 @@ internal class RemangaParser(
 	override fun intercept(chain: Interceptor.Chain): Response {
 		val response = chain.proceed(chain.request())
 		if (response.code == TOO_MANY_REQUESTS) {
+			val retryUrl = response.request.url.toString()
 			response.closeQuietly()
-			Thread.sleep(1000)
-			return chain.proceed(chain.request().newBuilder().build())
+			throw TooManyRequestExceptions(retryUrl, 1000L)
 		}
 		return response
 	}

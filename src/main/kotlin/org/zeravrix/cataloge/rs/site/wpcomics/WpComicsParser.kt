@@ -147,7 +147,8 @@ internal abstract class WpComicsParser(
 
 	protected open val coverDiv = "div.image a img"
 
-	protected open fun coverUrl(image: Element?): String? = image?.findImageUrl().orEmpty()
+	protected open fun coverUrl(image: Element?): String? =
+		image?.src(arrayOf("data-src", "data-original", "data-lazy-src", "src"))
 
 	protected open fun parseMangaList(doc: Document, tagMap: ArrayMap<String, MangaTag>): List<Manga> {
 		return doc.select("div.items div.item").mapNotNull { item ->

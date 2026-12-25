@@ -137,26 +137,24 @@ internal class NHentaiXxxParser(context: MangaLoaderContext) :
 	}
 
 	private suspend fun hasError(url: String): Boolean {
-		return try {
-			webClient.httpHead(url)
+		return runCatchingCancellable {
+			webClient.httpHead(url).use { }
 			false
-		} catch (e: Exception) {
-			true
-		}
+		}.getOrDefault(true)
 	}
 
 	private suspend fun findAlternativeUrl(originalUrl: String): String? {
 		val lastSegment = originalUrl.substringAfterLast("/")
 		val oldFormat = lastSegment.substringAfterLast(".", "")
+		if (oldFormat.isEmpty()) return null
+		val base = originalUrl.substringBeforeLast('.')
 
 		return supportedImageFormats.firstNotNullOfOrNull { format ->
-			val newUrl = originalUrl.replace(".$oldFormat", ".$format")
-			try {
-				webClient.httpHead(newUrl)
+			val newUrl = "$base.$format"
+			runCatchingCancellable {
+				webClient.httpHead(newUrl).use { }
 				newUrl
-			} catch (e: Exception) {
-				null // Skip errors and continue checking other formats
-			}
+			}.getOrNull()
 		}
 	}
 

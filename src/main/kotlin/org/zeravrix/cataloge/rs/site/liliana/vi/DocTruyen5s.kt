@@ -71,12 +71,11 @@ internal class DocTruyen5s(context: MangaLoaderContext) :
 	}
 
 	private suspend fun checkMangaImgs(url: String): Boolean {
-		return try {
-			val response = webClient.httpHead(url)
-			val contentType = response.header("Content-Type") ?: ""
-			contentType.startsWith("image/")
-		} catch (e: Exception) {
-			false
-		}
+		return runCatchingCancellable {
+			webClient.httpHead(url).use { response ->
+				val contentType = response.header("Content-Type") ?: ""
+				contentType.startsWith("image/")
+			}
+		}.getOrDefault(false)
 	}
 }

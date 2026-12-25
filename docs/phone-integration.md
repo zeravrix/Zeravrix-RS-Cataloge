@@ -4,15 +4,15 @@ The [integration workflow](../.github/workflows/phone.yml) tests [ZERAVRIX Phone
 
 ## Reproduce
 
-Use a fresh sibling checkout. From the directory containing `zeravrix-cataloge-rs`, run the following with Python 3, JDK 17, the JDK 8 toolchain and the Android SDK installed.
+Use a fresh sibling checkout. From the directory containing `Zeravrix-RS-Cataloge` (any sibling folder name works), run the following with Python 3, JDK 17, the JDK 8 toolchain and the Android SDK installed.
 
 ```sh
 git clone https://github.com/zeravrix/ZERAVRIX-Phone.git phone
 git -C phone checkout --detach 80f5badb94577f3c5d6750cd53fb205a3f9930e9
-python3 zeravrix-cataloge-rs/integration/phone/prepare.py phone
+python3 Zeravrix-RS-Cataloge/integration/phone/prepare.py phone
 cd phone
-../zeravrix-cataloge-rs/gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency zeravrix-cataloge-rs
-../zeravrix-cataloge-rs/gradlew :app:assembleDebug :app:testDebugUnitTest --tests '*CatalogeIntegrationTest'
+../Zeravrix-RS-Cataloge/gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency zeravrix-cataloge-rs
+../Zeravrix-RS-Cataloge/gradlew :app:assembleDebug :app:testDebugUnitTest --tests '*CatalogeIntegrationTest'
 ```
 
 `prepare.py` checks the revision and clean working tree, updates 319 Kotlin consumers and the opt-in, drops the old JitPack parser override, and substitutes the local project while retaining Android's JSON exclusion. The application ID, preference names and separate Mihon runtime stay unchanged. Keep the sibling library pinned to the commit under review.

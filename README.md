@@ -21,7 +21,7 @@ The first command downloads build dependencies. Default tests use local fixtures
 Check out this repository beside the app, pin the checkout to a reviewed commit, and add this line in the app's `settings.gradle.kts`.
 
 ```kotlin
-includeBuild("../zeravrix-cataloge-rs")
+includeBuild("../Zeravrix-RS-Cataloge")
 ```
 
 Use the matching coordinates in the app module. The exclusion is for Android, which provides its own JSON implementation. JVM consumers should omit the exclusion.
