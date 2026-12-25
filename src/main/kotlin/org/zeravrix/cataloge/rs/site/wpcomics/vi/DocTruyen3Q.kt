@@ -93,7 +93,7 @@ internal class DocTruyen3Q(context: MangaLoaderContext) :
 				id = generateUid(href),
 				url = href,
 				publicUrl = href.toAbsoluteUrl(div.host ?: domain),
-				coverUrl = div.selectFirst("div.image-item img")?.findImageUrl().orEmpty(),
+				coverUrl = coverUrl(div.selectFirst("div.image-item img")),
 				title = div.selectFirst("h3 a")?.text().orEmpty(),
 				altTitles = emptySet(),
 				rating = RATING_UNKNOWN,

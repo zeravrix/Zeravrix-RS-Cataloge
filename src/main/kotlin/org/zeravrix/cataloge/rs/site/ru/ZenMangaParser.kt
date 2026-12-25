@@ -349,7 +349,7 @@ internal class ZenMangaParser(context: MangaLoaderContext) :
 
 		val response = webClient.httpGet(fullUrl)
 
-		val protection = CloudFlareHelper.checkResponseForProtection(response.copy())
+		val protection = CloudFlareHelper.checkResponseForProtection(response)
 		if (protection != CloudFlareHelper.PROTECTION_NOT_DETECTED) {
 			response.close()
 			context.requestBrowserAction(this, fullUrl)
@@ -436,8 +436,7 @@ internal class ZenMangaParser(context: MangaLoaderContext) :
 				val overdueMap = decompress(rootArray.get(0), rootArray, cache) as? Map<*, *> ?: emptyMap<Any, Any>()
 
 				return overdueMap["@inox-tools/request-nanostores"] as? Map<*, *> ?: emptyMap<Any, Any>()
-			} catch (e: Exception) {
-				e.printStackTrace()
+			} catch (_: Exception) {
 				null
 			}
 		}

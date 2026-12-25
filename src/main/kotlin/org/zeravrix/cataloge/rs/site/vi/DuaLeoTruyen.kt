@@ -144,8 +144,16 @@ internal class DuaLeoTruyen(context: MangaLoaderContext) :
 			).closeQuietly()
 		}
 
-		return doc.select(".content_view_chap img").mapIndexed { _, img ->
-			val url = img.absUrl("data-original")
+		val images = doc.select(".content_view_chap img")
+		if (images.isEmpty()) doc.parseFailed("DuaLeoTruyen reader contains no page images")
+		val attributes = arrayOf("data-original", "data-src", "data-lazy-src", "src")
+		val encountered = HashSet<String>(images.size)
+		return images.mapIndexed { index, img ->
+			val url = attributes.firstNotNullOfOrNull { attr ->
+				img.attrOrNull(attr)?.takeUnless { it.startsWith('#') || it.startsWith('?') }
+					?.let { img.attrAsAbsoluteUrlOrNull(attr) }
+			} ?: img.parseFailed("DuaLeoTruyen missing page URL at position ${index + 1}")
+			if (!encountered.add(url)) img.parseFailed("DuaLeoTruyen duplicate page at position ${index + 1}")
 			MangaPage(
 				id = generateUid(url),
 				url = url,

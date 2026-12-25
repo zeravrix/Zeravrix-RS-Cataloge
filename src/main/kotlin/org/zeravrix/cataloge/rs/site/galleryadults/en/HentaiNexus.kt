@@ -30,6 +30,7 @@ import org.zeravrix.cataloge.rs.util.urlDecode
 import org.zeravrix.cataloge.rs.util.urlEncoded
 import java.text.SimpleDateFormat
 import java.util.Base64
+import java.util.Locale
 
 @MangaSourceParser("HENTAINEXUS", "HentaiNexus", "en", type = ContentType.HENTAI)
 internal class HentaiNexus(context: MangaLoaderContext) :
@@ -163,7 +164,7 @@ internal class HentaiNexus(context: MangaLoaderContext) :
 		mangaPages = getPagesInternal(manga.url, doc)
 		mangaInternalId = manga.url.split("/").last()
 
-		val format = SimpleDateFormat("dd MMMM yyyy")
+		val format = SimpleDateFormat("dd MMMM yyyy", Locale.US)
 
 		return manga.copy(
 			title = doc.select(selectTitle).text().cleanupTitle(),

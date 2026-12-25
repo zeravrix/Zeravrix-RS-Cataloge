@@ -1,6 +1,5 @@
 package org.zeravrix.cataloge.rs.site.vi
 
-import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response
 import org.json.JSONArray
@@ -303,9 +302,7 @@ internal class MimiHentai(context: MangaLoaderContext) :
 
 		return context.redrawImageResponse(response) { bitmap ->
 			val ori = fragment.substringAfter(GT)
-			runBlocking {
-				extractMetadata(bitmap, ori)
-			}
+			extractMetadata(bitmap, ori)
 		}
 	}
 

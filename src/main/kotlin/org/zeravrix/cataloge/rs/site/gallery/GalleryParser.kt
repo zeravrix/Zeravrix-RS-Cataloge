@@ -84,7 +84,7 @@ internal abstract class GalleryParser(
 	override suspend fun getDetails(manga: Manga): Manga {
 		val content = webClient.httpGet(manga.url.toAbsoluteUrl(domain)).parseHtml()
 		val description = content.selectFirst("div.article-info")?.text()?.trim() ?: ""
-		val df = SimpleDateFormat("HH:mm dd-MM-yyyy")
+		val df = SimpleDateFormat("HH:mm dd-MM-yyyy", Locale.ROOT)
 		val time = content.selectFirst("div.article-info > small")?.text()?.trim()
 		val chapters = content.selectFirst("nav.pagination")?.select("a.pagination-link")
 			?.mapChapters { index, element ->

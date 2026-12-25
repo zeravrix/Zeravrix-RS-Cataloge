@@ -252,7 +252,7 @@ internal class HentaiVNParser(context: MangaLoaderContext) : AbstractMangaParser
 		val id = mangaUrl.substringAfterLast("/").substringBefore('-')
 		val chaptersAjax = "/list-showchapter.php?idchapshow=$id".toAbsoluteUrl(domain)
 		val chaptersEl = webClient.httpGet(chaptersAjax).parseHtml()
-		val chapterDateFormat = SimpleDateFormat("dd/MM/yyyy")
+		val chapterDateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.ROOT)
 		return chaptersEl.select("tbody > tr").mapChapters(reversed = true) { index, element ->
 			val titleEl = element.selectFirst("td > a") ?: return@mapChapters null
 			val dateStr = element.selectLast("td")?.text()

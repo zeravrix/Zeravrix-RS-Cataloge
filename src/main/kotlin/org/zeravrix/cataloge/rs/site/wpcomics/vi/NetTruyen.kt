@@ -9,6 +9,7 @@ import org.zeravrix.cataloge.rs.site.wpcomics.WpComicsParser
 import org.zeravrix.cataloge.rs.util.*
 import org.zeravrix.cataloge.rs.util.json.getStringOrNull
 import java.text.SimpleDateFormat
+import java.util.Locale
 
 @MangaSourceParser("NETTRUYEN", "NetTruyen", "vi")
 internal class NetTruyen(context: MangaLoaderContext) :
@@ -44,7 +45,7 @@ internal class NetTruyen(context: MangaLoaderContext) :
 		val slug = mangaUrl.substringAfterLast('/').substringBeforeLast('-')
 		val id = mangaUrl.substringAfterLast('-')
 		val chaptersUrl = "/Comic/Services/ComicService.asmx/ChapterList?slug=$slug&comicId=$id".toAbsoluteUrl(domain)
-		val df = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+		val df = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT)
 
 		val data = webClient.httpGet(chaptersUrl).parseJson().getJSONArray("data")
 		return List(data.length()) { i ->
